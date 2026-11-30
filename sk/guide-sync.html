@@ -103,6 +103,22 @@
 
 <p>Vytvára sa raz, v <strong>Nastavenia › Pokročilé › Synchronizácia › Obnovovací kľúč</strong>. Je to jediná cesta späť k vašej knižnici, ak stratíte všetky spárované zariadenia. Nikto ho nemôže vydať znova.</p>
 
+<h2 id="spaces">Priestory</h2>
+
+<p>Priestor je knižnica, ktorá sa synchronizuje len medzi zariadeniami, ktoré do neho boli pozvané. Knižnica, ktorú synchronizujete od začiatku, je prvý priestor, <strong>Moje zariadenia</strong>; knižnica, ktorá sa už synchronizovala, sa ním stala bez toho, aby ste čokoľvek robili. Jeden server môže držať viac priestorov, každý s vlastným kľúčom, takže zariadenie v jednom nemôže čítať iný. Server sa nikdy nedozvie, ako sa priestor volá.</p>
+
+<p><strong>Nastavenia › Pokročilé › Synchronizácia › Priestory › Vytvoriť priestor</strong> vytvorí ďalší na tom istom serveri s názvom zadaným do poľa <strong>Názov nového priestoru</strong> a zobrazí ho. Zoznam nad poľom ukazuje všetky priestory na tomto zariadení a ten, ktorý je <strong>Zobrazený</strong>, označuje.</p>
+
+<p>Toto zariadenie ukazuje vždy jeden priestor: polica, hľadanie, počty aj čítačka patria priestoru, ktorý je zobrazený. Ak ich je viac, názov navrchu police slúži na prepínanie; ťuknite naň a vyberte iný. S jediným priestorom tam názov nie je a aplikácia vyzerá ako vždy. Kým beží zhrnutie, synchronizácia alebo kontrola, prepnutie sa odmietne so správou: zastavte prácu alebo ju nechajte dobehnúť a potom prepnite.</p>
+
+<p>Ak chcete do priestoru pridať zariadenie, zobrazte ho a vytvorte kód v <strong>Nastavenia › Pokročilé › Synchronizácia › Ďalšie zariadenie</strong>; ak je priestorov viac, sekcia uvádza ten, do ktorého kód pozýva. Ak naskenujete kód z inej knižnice na zariadení, ktorého zobrazený priestor sa už synchronizuje, tento priestor sa k zariadeniu pridá a doterajší zostane. Na zariadení, ktoré sa ešte nesynchronizuje, sa kód pripojí ku knižnici, ktorú nesie, aj keď je zadaná adresa servera, rovnako ako pri prvom párovaní. Ak naskenujete kód priestoru, ktorý zariadenie už má, znova sa pripojí a prepne naň.</p>
+
+<p>Priestory, ktoré nie sú zobrazené, sa synchronizujú na pozadí, takže sú pri prepnutí aktuálne; prepnutie na priestor, ktorý sa práve synchronizuje, sa odmietne, kým neskončí. Kontrola zdrojov a zhrnutia bežia len pre zobrazený priestor. Limity v <strong>Nastavenia › Pokročilé › Vaše údaje › Uchovávanie</strong> platia pre toto zariadenie a pre všetky jeho priestory.</p>
+
+<p>Záloha a obnova aj obnovovací kód sa týkajú zobrazeného priestoru: každý priestor má svoj kľúč, a teda aj svoj obnovovací kód. Obnova sa prejaví pri ďalšom spustení a priestor si potom znova stiahne, čo sa synchronizovalo od vytvorenia zálohy. Zašifrované prihlásenia a tokeny, ktoré môže záloha niesť, obsahujú len synchronizačný token prvého priestoru, nech je záloha ktoréhokoľvek priestoru; token iného priestoru sa do súboru nikdy nedostane. Na čerstvej inštalácii vráti obnovovací kód prvý priestor, <strong>Moje zariadenia</strong>.</p>
+
+<p>Párovacia stránka samotného servera a <strong>Spárovať zariadenie</strong> v okne SummaReader Sync fungujú, len keď server drží jediný priestor. S viacerými priestormi vytvorte kód v aplikácii, v priestore, pre ktorý je.</p>
+
 <h2 id="article-text">Text článkov</h2>
 
 <p>Stav prečítania, zvýraznenia a samotné články sa prenášajú automaticky. Ich <em>text a obrázky</em> tvoria väčšinu objemu a predvolene zostávajú za odkazom: synchronizácia oznámi tomuto zariadeniu, že kópia existuje, a stiahne sa, keď článok otvoríte.</p>
@@ -119,7 +135,7 @@
   <a href="../privacy.html">Súkromie</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Podmienky</a></p>
-  <p>Opisuje SummaReader 0.155.2, vydané 30. novembra 2026.</p>
+  <p>Opisuje SummaReader 0.156.0, vydané 30. novembra 2026.</p>
 </footer>
 
 </main>

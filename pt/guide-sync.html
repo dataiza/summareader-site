@@ -103,6 +103,22 @@
 
 <p>Cria-se uma vez, em <strong>Configuração › Avançado › Sincronização › Chave de recuperação</strong>. É a única forma de voltar a entrar na sua biblioteca se perder todos os dispositivos emparelhados. Ninguém o pode emitir de novo.</p>
 
+<h2 id="spaces">Espaços</h2>
+
+<p>Um espaço é uma biblioteca que se sincroniza apenas entre os dispositivos convidados para ele. A biblioteca que sincroniza ao início é o primeiro espaço, <strong>Os meus dispositivos</strong>; uma biblioteca que já se sincronizava passou a sê-lo, sem nada a refazer. Um servidor pode ter vários espaços, cada um com a sua própria chave, pelo que um dispositivo num deles não consegue ler outro. O servidor nunca chega a saber como se chama um espaço.</p>
+
+<p><strong>Configuração › Avançado › Sincronização › Espaços › Criar espaço</strong> cria outro no mesmo servidor, com o nome escrito em <strong>Nome do novo espaço</strong>, e põe-no à vista. A lista acima do campo mostra todos os espaços deste dispositivo e marca o que está <strong>À vista</strong>.</p>
+
+<p>Este dispositivo mostra um espaço de cada vez: a estante, a pesquisa, as contagens e o leitor são do espaço à vista. Com mais de um, o nome no topo da estante é o seletor; toque nele e escolha outro. Com um só espaço não aparece, e a aplicação fica como sempre foi. Enquanto decorre um resumo, uma sincronização ou uma verificação, a mudança é recusada com uma mensagem: pare o trabalho, ou deixe-o terminar, e mude depois.</p>
+
+<p>Para trazer um dispositivo para um espaço, ponha o espaço à vista e crie um código em <strong>Configuração › Avançado › Sincronização › Outro dispositivo</strong>; com vários espaços, a secção indica aquele para que o código convida. Se ler um código de outra biblioteca num dispositivo cujo espaço à vista já se sincroniza, esse espaço é acrescentado ao dispositivo e o que tinha mantém-se. Num dispositivo que ainda não sincroniza, mesmo com o endereço do servidor escrito, o código junta-se à biblioteca que traz, como num primeiro emparelhamento. Se ler um código de um espaço que o dispositivo já tem, volta a ligá-lo e muda para ele.</p>
+
+<p>Os espaços que não estão à vista continuam a sincronizar-se em segundo plano, para que cada um esteja atualizado quando mudar para ele; a mudança para o que está a ser sincronizado nesse momento é recusada até terminar. A verificação das fontes e os resumos decorrem apenas para o espaço à vista. Os limites em <strong>Configuração › Avançado › Os seus dados › Conservar</strong> são deste dispositivo e valem para todos os seus espaços.</p>
+
+<p>A cópia de segurança e a restauração, e o código de recuperação, atuam sobre o espaço à vista: cada espaço tem a sua própria chave e, portanto, o seu próprio código de recuperação. Uma restauração produz efeito no arranque seguinte, e esse espaço volta então a obter o que foi sincronizado desde a cópia. Os acessos e tokens cifrados que uma cópia pode levar contêm apenas o token de sincronização do primeiro espaço, seja de que espaço for a cópia; o token de outro espaço nunca vai para o ficheiro. Numa instalação nova, um código de recuperação traz de volta o primeiro espaço, <strong>Os meus dispositivos</strong>.</p>
+
+<p>A página de emparelhamento do próprio servidor e <strong>Emparelhar um dispositivo</strong> na janela do SummaReader Sync só funcionam enquanto o servidor tiver um espaço. Com mais, crie o código na aplicação, a partir do espaço a que se destina.</p>
+
 <h2 id="article-text">Texto dos artigos</h2>
 
 <p>O estado de leitura, os destaques e os próprios artigos passam automaticamente. O <em>texto e as imagens</em> deles são o grosso, e por omissão ficam atrás de uma referência: a sincronização diz a este dispositivo que existe uma cópia, e ela é obtida quando abre o artigo.</p>
@@ -119,7 +135,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.155.2, publicado a 30 de novembro de 2026.</p>
+  <p>Descreve o SummaReader 0.156.0, publicado a 30 de novembro de 2026.</p>
 </footer>
 
 </main>

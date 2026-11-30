@@ -103,6 +103,22 @@
 
 <p>Vytváří se jednou, v <strong>Nastavení › Pokročilé › Synchronizace › Obnovovací klíč</strong>. Je to jediná cesta zpět do knihovny, pokud přijdete o všechna spárovaná zařízení. Nikdo ho nemůže vydat znovu.</p>
 
+<h2 id="spaces">Prostory</h2>
+
+<p>Prostor je knihovna, která se synchronizuje jen mezi zařízeními do něj pozvanými. Knihovna, kterou synchronizujete od začátku, je první prostor, <strong>Moje zařízení</strong>; knihovna, která se už synchronizovala, se jím stala, aniž byste cokoli dělali. Jeden server může mít několik prostorů, každý s vlastním klíčem, takže zařízení v jednom nepřečte jiný. Server se nikdy nedozví, jak se prostor jmenuje.</p>
+
+<p><strong>Nastavení › Pokročilé › Synchronizace › Prostory › Vytvořit prostor</strong> vytvoří další na stejném serveru s názvem zadaným do pole <strong>Název nového prostoru</strong> a zobrazí ho. Seznam nad polem ukazuje všechny prostory na tomto zařízení a ten <strong>Zobrazený</strong> označuje.</p>
+
+<p>Toto zařízení ukazuje vždy jeden prostor: police, hledání, počty i čtečka patří prostoru, který je zobrazen. Je-li jich víc, názvem nahoře na polici se mezi nimi přepíná; klepněte na něj a vyberte jiný. S jediným prostorem tam název není a aplikace vypadá jako vždy. Dokud běží shrnutí, synchronizace nebo kontrola, přepnutí se odmítne se zprávou: zastavte práci, nebo ji nechte doběhnout, a pak přepněte.</p>
+
+<p>Chcete-li do prostoru přidat zařízení, zobrazte ho a vytvořte kód v <strong>Nastavení › Pokročilé › Synchronizace › Další zařízení</strong>; je-li prostorů víc, sekce uvádí ten, do kterého kód zve. Naskenujete-li kód z jiné knihovny na zařízení, jehož zobrazený prostor už se synchronizuje, přidá se tento prostor k zařízení a dosavadní zůstane. Na zařízení, které se ještě nesynchronizuje, se kód připojí k té knihovně, kterou nese, i když je zadaná adresa serveru, stejně jako při prvním spárování. Naskenujete-li kód prostoru, který zařízení už má, znovu se připojí a přepne se na něj.</p>
+
+<p>Prostory, které nejsou zobrazeny, se synchronizují na pozadí, takže jsou při přepnutí aktuální; přepnutí na prostor, který se právě synchronizuje, se odmítne, dokud neskončí. Kontrola zdrojů a shrnování běží jen pro zobrazený prostor. Meze v <strong>Nastavení › Pokročilé › Vaše data › Uchovávání</strong> platí pro toto zařízení a pro všechny jeho prostory.</p>
+
+<p>Záloha a obnovení i obnovovací kód se týkají zobrazeného prostoru: každý prostor má svůj klíč, a tedy i svůj obnovovací kód. Obnovení se projeví při příštím spuštění a prostor si pak znovu stáhne, co se synchronizovalo od vytvoření zálohy. Zašifrovaná přihlášení a tokeny, které záloha může nést, obsahují jen synchronizační token prvního prostoru, ať je záloha kteréhokoli prostoru; token jiného prostoru se do souboru nikdy nedostane. Na čerstvé instalaci vrátí obnovovací kód první prostor, <strong>Moje zařízení</strong>.</p>
+
+<p>Párovací stránka samotného serveru a <strong>Spárovat zařízení</strong> v okně SummaReader Sync fungují jen tehdy, když server drží jediný prostor. S více prostory vytvořte kód v aplikaci, v prostoru, pro který je.</p>
+
 <h2 id="article-text">Text článků</h2>
 
 <p>Stav přečtení, zvýraznění i samotné články se přenášejí automaticky. Jejich <em>text a obrázky</em> tvoří většinu objemu a ve výchozím stavu zůstávají za odkazem: synchronizace tomuto zařízení řekne, že kopie existuje, a stáhne se, až článek otevřete.</p>
@@ -119,7 +135,7 @@
   <a href="../privacy.html">Soukromí</a> ·
   <a href="../eula.html">Licence</a> ·
   <a href="../terms.html">Podmínky</a></p>
-  <p>Popisuje SummaReader 0.155.2, vydáno 30. listopadu 2026.</p>
+  <p>Popisuje SummaReader 0.156.0, vydáno 30. listopadu 2026.</p>
 </footer>
 
 </main>

@@ -103,6 +103,22 @@
 
 <p>Si crea una volta, in <strong>Configurazione › Avanzate › Sincronizzazione › Chiave di recupero</strong>. È l’unico modo per rientrare nella tua libreria se perdi tutti i dispositivi abbinati. Nessuno può riemetterlo.</p>
 
+<h2 id="spaces">Spazi</h2>
+
+<p>Uno spazio è una libreria che si sincronizza solo tra i dispositivi invitati al suo interno. La libreria che sincronizzi all’inizio è il primo spazio, <strong>I miei dispositivi</strong>; una libreria che già si sincronizzava lo è diventata, senza nulla da rifare. Un server può contenere più spazi, ciascuno con la propria chiave, così un dispositivo di uno non può leggerne un altro. Il server non sa mai come si chiama uno spazio.</p>
+
+<p><strong>Configurazione › Avanzate › Sincronizzazione › Spazi › Crea spazio</strong> ne crea un altro sullo stesso server, con il nome scritto in <strong>Nome del nuovo spazio</strong>, e lo mette in vista. L’elenco sopra il campo mostra tutti gli spazi di questo dispositivo e segna quello <strong>In vista</strong>.</p>
+
+<p>Questo dispositivo mostra uno spazio alla volta: lo scaffale, la ricerca, i conteggi e il lettore sono dello spazio in vista. Con più di uno, il nome in alto sullo scaffale è il selettore; toccalo e scegline un altro. Con un solo spazio non c’è, e l’app appare come sempre. Mentre è in corso un riassunto, una sincronizzazione o un controllo, il cambio viene rifiutato con un messaggio: ferma il lavoro, o lascialo finire, e cambia dopo.</p>
+
+<p>Per portare un dispositivo in uno spazio, metti lo spazio in vista e crea un codice in <strong>Configurazione › Avanzate › Sincronizzazione › Un altro dispositivo</strong>; con più spazi, la sezione indica quello in cui il codice invita. Se scansioni un codice di un’altra libreria su un dispositivo il cui spazio in vista si sincronizza già, quello spazio viene aggiunto al dispositivo e quello che aveva resta. Su un dispositivo che non si sincronizza ancora, anche con l’indirizzo del server già scritto, il codice entra nella libreria che porta, come in un primo abbinamento. Se scansioni un codice di uno spazio che il dispositivo ha già, lo riconnette e passa a quello.</p>
+
+<p>Gli spazi non in vista continuano a sincronizzarsi in secondo piano, così ognuno è aggiornato quando ci passi; il passaggio a quello che si sta sincronizzando in quel momento è rifiutato finché non ha finito. Il controllo delle fonti e i riassunti girano solo per lo spazio in vista. I limiti in <strong>Configurazione › Avanzate › I tuoi dati › Conservazione</strong> sono di questo dispositivo e valgono per tutti i suoi spazi.</p>
+
+<p>Backup e ripristino, e il codice di recupero, agiscono sullo spazio in vista: ogni spazio ha la propria chiave, e quindi il proprio codice di recupero. Un ripristino ha effetto al prossimo avvio, e lo spazio poi scarica di nuovo ciò che è stato sincronizzato dopo il backup. Gli accessi e i token cifrati che un backup può portare contengono solo il token di sincronizzazione del primo spazio, di qualunque spazio sia il backup; il token di un altro spazio non finisce mai nel file. Su un’installazione nuova, un codice di recupero riporta il primo spazio, <strong>I miei dispositivi</strong>.</p>
+
+<p>La pagina di abbinamento del server stesso e <strong>Abbina un dispositivo</strong> nella finestra di SummaReader Sync funzionano solo finché il server contiene uno spazio. Con più spazi, crea il codice nell’app, dallo spazio a cui è destinato.</p>
+
 <h2 id="article-text">Il testo degli articoli</h2>
 
 <p>Lo stato di lettura, le evidenziazioni e gli articoli stessi viaggiano automaticamente. Il loro <em>testo e le immagini</em> sono la parte più pesante, e per impostazione predefinita restano dietro un riferimento: la sincronizzazione dice a questo dispositivo che una copia esiste, e la copia viene scaricata quando apri l’articolo.</p>
@@ -119,7 +135,7 @@
   <a href="../privacy.html">Privacy</a> ·
   <a href="../eula.html">Licenza</a> ·
   <a href="../terms.html">Termini</a></p>
-  <p>Descrive SummaReader 0.155.2, pubblicato il 30 novembre 2026.</p>
+  <p>Descrive SummaReader 0.156.0, pubblicato il 30 novembre 2026.</p>
 </footer>
 
 </main>

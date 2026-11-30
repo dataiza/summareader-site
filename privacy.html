@@ -232,13 +232,13 @@
 
 <p><strong>If you lose your recovery code, nobody can recover your data</strong>, not you and not us.</p>
 
-<p><strong>On iOS, the sync key goes into the device backup.</strong> The key is in the iOS keychain in a form that is included in an encrypted device backup (iCloud or computer), so that a restored phone can read its library. Whoever can open that backup can get the key.</p>
+<p><strong>On iOS, the sync key goes into the device backup.</strong> The key, one for each sync space, is in the iOS keychain in a form that is included in an encrypted device backup (iCloud or computer), so that a restored phone can read its library. Whoever can open that backup can get the key.</p>
 
 <h2 id="backups">Backups</h2>
 
 <h3 id="the-system-backup-of-your-phone">The system backup of your phone</h3>
 
-<p>On Android and iOS, the system backup (Google's backup on Android, iCloud or a computer backup on iOS) <strong>copies the library by default</strong>: your reading history, highlights, notes and the activity trace. A new phone then gets your library back. The library is not encrypted by the app inside that backup; the backup service's own protection applies.</p>
+<p>On Android and iOS, the system backup (Google's backup on Android, iCloud or a computer backup on iOS) <strong>copies the library by default</strong>: your reading history, highlights, notes and the activity trace. A new phone then gets your library back. The library is not encrypted by the app inside that backup; the backup service's own protection applies. With several sync spaces, each space's library is a file of its own, and all of them are copied or left out together.</p>
 
 <p>To keep the library out of the system backup, switch off <strong>Configuration › Advanced › Your data › System backup › Include the library in the system backup</strong>. On Android the change takes effect at the next start of the app.</p>
 
@@ -384,7 +384,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.155.2, published 30 November 2026.</p>
+  <p>Describes SummaReader 0.156.0, published 30 November 2026.</p>
 </footer>
 
 </main>

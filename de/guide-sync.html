@@ -103,6 +103,22 @@
 
 <p>Einmal erzeugt, unter <strong>Konfiguration › Erweitert › Sync › Wiederherstellungsschlüssel</strong>. Er ist der einzige Weg zurück in Ihre Bibliothek, wenn Sie alle gekoppelten Geräte verlieren. Niemand kann ihn neu ausstellen.</p>
 
+<h2 id="spaces">Bereiche</h2>
+
+<p>Ein Bereich ist eine Bibliothek, die sich nur unter den Geräten synchronisiert, die in ihn eingeladen wurden. Die Bibliothek, die Sie zuerst synchronisieren, ist der erste Bereich, <strong>Meine Geräte</strong>; eine Bibliothek, die schon synchronisiert wurde, ist zu ihm geworden, ohne dass Sie etwas tun müssen. Ein Server kann mehrere Bereiche halten, jeder mit eigenem Schlüssel, sodass ein Gerät in einem Bereich keinen anderen lesen kann. Der Server erfährt nie, wie ein Bereich heißt.</p>
+
+<p><strong>Konfiguration › Erweitert › Sync › Bereiche › Bereich erstellen</strong> legt auf demselben Server einen weiteren an, mit dem Namen aus dem Feld <strong>Name des neuen Bereichs</strong>, und zeigt ihn an. Die Liste über dem Feld zeigt alle Bereiche auf diesem Gerät und kennzeichnet den <strong>Angezeigt</strong>en.</p>
+
+<p>Dieses Gerät zeigt jeweils einen Bereich: Regal, Suche, Zähler und Leser gehören zum angezeigten Bereich. Bei mehr als einem ist der Name oben im Regal die Umschaltung; tippen Sie darauf und wählen Sie einen anderen. Mit nur einem Bereich fehlt er ganz, und die App sieht aus wie immer. Solange eine Zusammenfassung, eine Synchronisierung oder eine Prüfung läuft, wird das Umschalten mit einer Meldung abgelehnt: Stoppen Sie die Arbeit oder lassen Sie sie fertig laufen und schalten Sie dann um.</p>
+
+<p>Um ein Gerät in einen Bereich zu holen, zeigen Sie den Bereich an und erzeugen Sie einen Code unter <strong>Konfiguration › Erweitert › Sync › Weiteres Gerät</strong>; bei mehreren Bereichen nennt der Abschnitt den, in den der Code einlädt. Scannen Sie einen Code aus einer anderen Bibliothek auf einem Gerät, dessen angezeigter Bereich schon synchronisiert, wird dieser Bereich dem Gerät hinzugefügt, und der bisherige bleibt. Auf einem Gerät, das noch nicht synchronisiert, tritt der Code auch bei eingetippter Serveradresse der Bibliothek bei, die er trägt, wie bei einer ersten Kopplung. Scannen Sie einen Code für einen Bereich, den das Gerät schon hat, verbindet er ihn wieder und schaltet auf ihn um.</p>
+
+<p>Bereiche, die nicht angezeigt sind, synchronisieren im Hintergrund weiter, sodass jeder beim Umschalten aktuell ist; das Umschalten auf den, der gerade synchronisiert wird, wird abgelehnt, bis er fertig ist. Das Prüfen der Quellen und das Zusammenfassen laufen nur für den angezeigten Bereich. Die Grenzen unter <strong>Konfiguration › Erweitert › Ihre Daten › Aufbewahren</strong> gelten für dieses Gerät und für jeden Bereich darauf.</p>
+
+<p>Sicherung und Wiederherstellung sowie der Wiederherstellungscode betreffen den angezeigten Bereich: Jeder Bereich hat seinen eigenen Schlüssel und damit seinen eigenen Wiederherstellungscode. Eine Wiederherstellung wirkt beim nächsten Start, und der Bereich holt dann nach, was seit der Sicherung synchronisiert wurde. Die verschlüsselten Anmeldungen und Tokens, die eine Sicherung tragen kann, enthalten nur das Sync-Token des ersten Bereichs, egal von welchem Bereich die Sicherung ist; das Token eines anderen Bereichs kommt nie in die Datei. Auf einer frischen Installation bringt ein Wiederherstellungscode den ersten Bereich zurück, <strong>Meine Geräte</strong>.</p>
+
+<p>Die Kopplungsseite des Servers selbst und <strong>Gerät koppeln</strong> im SummaReader-Sync- Fenster funktionieren nur, solange der Server einen Bereich hält. Erzeugen Sie bei mehreren den Code in der App, im Bereich, für den er gedacht ist.</p>
+
 <h2 id="article-text">Artikeltext</h2>
 
 <p>Lesestand, Markierungen und die Artikel selbst reisen automatisch. Ihr <em>Text und ihre Bilder</em> machen die Masse aus und bleiben standardmäßig hinter einem Verweis: Sync teilt diesem Gerät mit, dass es eine Kopie gibt, und sie wird geholt, wenn Sie den Artikel öffnen.</p>
@@ -119,7 +135,7 @@
   <a href="../privacy.html">Datenschutz</a> ·
   <a href="../eula.html">Lizenz</a> ·
   <a href="../terms.html">Bedingungen</a></p>
-  <p>Beschreibt SummaReader 0.155.2, veröffentlicht am 30. November 2026.</p>
+  <p>Beschreibt SummaReader 0.156.0, veröffentlicht am 30. November 2026.</p>
 </footer>
 
 </main>
