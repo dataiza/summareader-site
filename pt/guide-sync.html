@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sincronização — SummaReader</title>
-<meta name="description" content="Configuração › Avançado › Sincronização › Sincronização. Os seus dispositivos mantêm-se a par uns dos outros: o que leu, o que guardou, os seus destaques e…">
+<meta name="description" content="Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca. Os seus dispositivos mantêm-se a par uns dos outros: o que leu, o que guardou, os seus…">
 <link rel="canonical" href="https://summareader.dataiza.sk/pt/guide-sync.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-sync.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-sync.html">
@@ -48,7 +48,7 @@
 
 <h1 id="sync">Sincronização</h1>
 
-<p><strong>Configuração › Avançado › Sincronização › Sincronização.</strong> Os seus dispositivos mantêm-se a par uns dos outros: o que leu, o que guardou, os seus destaques e os próprios artigos.</p>
+<p><strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca.</strong> Os seus dispositivos mantêm-se a par uns dos outros: o que leu, o que guardou, os seus destaques e os próprios artigos. A sincronização liga-se por biblioteca, na página da própria biblioteca. O que fica em <strong>Configuração › Avançado › Sincronização</strong> é deste dispositivo: o interruptor <strong>Manter os meus dispositivos a par</strong>, o nome com que os seus outros dispositivos o mostram, <strong>Quando sincronizar</strong> e a secção <strong>Avançado</strong>. Valem para todas as bibliotecas do dispositivo.</p>
 
 <p>É cifrada de ponta a ponta: o servidor guarda texto cifrado e não consegue ler a sua biblioteca. Não há nenhum serviço alojado onde se registar — o endereço que define é um servidor gerido por si.</p>
 
@@ -82,42 +82,47 @@
 <h2 id="connecting-the-first-device">Ligar o primeiro dispositivo</h2>
 
 <ol>
-<li>No servidor, execute <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code> ou prima <strong>Pair a device</strong> na janela do SummaReader Sync. Mostra um token do dispositivo uma única vez e não o pode voltar a mostrar.</li>
-<li>Abra <strong>Configuração › Avançado › Sincronização › Sincronização</strong> e ative <strong>Manter os meus dispositivos a par</strong>.</li>
-<li>Preencha <strong>Endereço do servidor</strong>, que começa por <code>https://</code>. Para um servidor na mesma rede, prima antes <strong>Encontrá-lo na minha rede</strong>.</li>
-<li>Cole o token em <strong>Token do dispositivo</strong>.</li>
+<li>Abra <strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca</strong>.</li>
+<li>Para um servidor na mesma rede, prima <strong>Encontrá-lo na minha rede</strong>; ele preenche o endereço por si. Caso contrário, preencha <strong>Endereço do servidor</strong>, que começa por <code>https://</code>. Quando há um endereço, <strong>Verificar o endereço</strong> por baixo testa-o.</li>
+<li>Prima <strong>Começar a sincronizar</strong>. Também ativa <strong>Configuração › Avançado › Sincronização › Sincronização › Manter os meus dispositivos a par</strong> se estiver desligado.</li>
 <li>No primeiro contacto, a app mostra a impressão digital do certificado do servidor. Compare-a com a que o servidor mostrou e aceite-a só se forem iguais.</li>
 </ol>
+
+<p>Um servidor que ainda não guarda nada não precisa de token. Depois de aceite o certificado, este dispositivo põe nele a biblioteca à vista e sincroniza com ela. O mesmo acontece com um servidor que já guarda outra biblioteca deste dispositivo, no mesmo endereço. Isso só acontece quando prime <strong>Começar a sincronizar</strong> ou <strong>Sincronizar agora</strong>, nunca por horário; um servidor que guarda a biblioteca de outra pessoa recusa, e a app pede em vez disso um token ou um código. Quando a biblioteca sincroniza, a página indica o seu servidor e o seu tipo: por agora toda a biblioteca sincronizada está entre <strong>Os meus dispositivos</strong>, pelo que cada dispositivo nela é um seu.</p>
+
+<p>Um servidor configurado à mão continua a pedir um token. No servidor, execute <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code> ou prima <strong>Create first device</strong> na janela do SummaReader Sync. Mostra um token do dispositivo uma única vez e não o pode voltar a mostrar; cole-o em <strong>Token do dispositivo</strong>.</p>
 
 <h2 id="pairing-a-second-device">Emparelhar um segundo dispositivo</h2>
 
 <ol>
 <li>Ligue o primeiro dispositivo como descrito acima.</li>
-<li>Em <strong>Configuração › Avançado › Sincronização › Outro dispositivo</strong>, <strong>Criar um código</strong> mostra um código QR e o mesmo código em texto.</li>
-<li>No segundo dispositivo, leia-o ou cole-o por baixo de <strong>Ou juntar-se com um código</strong> e depois prima <strong>Usar o código</strong>. Um telemóvel, um Mac e um computador Linux com webcam conseguem ler o código; no Windows, cole-o.</li>
+<li>Em <strong>Configuração › Avançado › Biblioteca › Outro dispositivo</strong>, <strong>Criar um código</strong> mostra um código QR e o mesmo código em texto.</li>
+<li>No segundo dispositivo, em <strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca</strong>, por baixo de <strong>Ou juntar-se com um código</strong>, escolha <strong>Ler o código QR</strong> e leia-o, ou escolha <strong>Colar o código</strong>, cole-o e prima <strong>Usar o código</strong>. Um telemóvel, um Mac e um computador Linux com webcam conseguem ler o código; no Windows, cole-o. Um código que se junta também ativa <strong>Configuração › Avançado › Sincronização › Sincronização › Manter os meus dispositivos a par</strong> se estiver desligado.</li>
 </ol>
 
 <p>A primeira sincronização com um servidor novo pergunta antes de enviar — um servidor que nunca viu a sua biblioteca é uma decisão, não um pormenor.</p>
 
 <h2 id="the-recovery-code">O código de recuperação</h2>
 
-<p>Cria-se uma vez, em <strong>Configuração › Avançado › Sincronização › Chave de recuperação</strong>. É a única forma de voltar a entrar na sua biblioteca se perder todos os dispositivos emparelhados. Ninguém o pode emitir de novo.</p>
+<p>Cria-se uma vez, em <strong>Configuração › Avançado › Biblioteca › Chave de recuperação</strong>. É a única forma de voltar a entrar na sua biblioteca se perder todos os dispositivos emparelhados. Ninguém o pode emitir de novo. <strong>Remover a cópia no servidor</strong>, a única secção que destrói alguma coisa, é a última da mesma página.</p>
 
-<h2 id="spaces">Espaços</h2>
+<h2 id="libraries">Bibliotecas</h2>
 
-<p>Um espaço é uma biblioteca que se sincroniza apenas entre os dispositivos convidados para ele. A biblioteca que sincroniza ao início é o primeiro espaço, <strong>Os meus dispositivos</strong>; uma biblioteca que já se sincronizava passou a sê-lo, sem nada a refazer. Um servidor pode ter vários espaços, cada um com a sua própria chave, pelo que um dispositivo num deles não consegue ler outro. O servidor nunca chega a saber como se chama um espaço.</p>
+<p>Uma biblioteca tem as suas próprias fontes e artigos e sincroniza-se por si, apenas entre os dispositivos convidados para ela. A biblioteca com que começa é a primeira, <strong>A minha biblioteca</strong>; uma biblioteca que já se sincronizava passou a sê-lo, sem nada a refazer. Um servidor pode ter várias bibliotecas, cada uma com a sua própria chave, pelo que um dispositivo numa delas não consegue ler outra. O servidor nunca chega a saber como se chama uma biblioteca.</p>
 
-<p><strong>Configuração › Avançado › Sincronização › Espaços › Criar espaço</strong> cria outro no mesmo servidor, com o nome escrito em <strong>Nome do novo espaço</strong>, e põe-no à vista. A lista acima do campo mostra todos os espaços deste dispositivo e marca o que está <strong>À vista</strong>.</p>
+<p><strong>Configuração › Avançado › Biblioteca › Bibliotecas › Criar biblioteca</strong> cria outra neste dispositivo, com o nome escrito em <strong>Nome da nova biblioteca</strong>, e põe-na à vista. Não precisa de servidor: uma biblioteca nova fica neste dispositivo até a sincronização ser ligada para ela, na sua própria página, com <strong>Começar a sincronizar</strong>, se alguma vez for. A lista acima do campo mostra todas as bibliotecas deste dispositivo e marca a que está <strong>À vista</strong>. Uma biblioteca sincronizada sincroniza-se entre <strong>Os meus dispositivos</strong>, o único tipo que existe por agora.</p>
 
-<p>Este dispositivo mostra um espaço de cada vez: a estante, a pesquisa, as contagens e o leitor são do espaço à vista. Com mais de um, o nome no topo da estante é o seletor; toque nele e escolha outro. Com um só espaço não aparece, e a aplicação fica como sempre foi. Enquanto decorre um resumo, uma sincronização ou uma verificação, a mudança é recusada com uma mensagem: pare o trabalho, ou deixe-o terminar, e mude depois.</p>
+<p>Mais de uma biblioteca é Premium. Na edição gratuita, <strong>Criar biblioteca</strong> di-lo e não cria nada. Uma instalação gratuita que já criou várias bibliotecas na versão 0.156.0 mantém-nas todas e pode mudar entre elas, mas não acrescenta mais.</p>
 
-<p>Para trazer um dispositivo para um espaço, ponha o espaço à vista e crie um código em <strong>Configuração › Avançado › Sincronização › Outro dispositivo</strong>; com vários espaços, a secção indica aquele para que o código convida. Se ler um código de outra biblioteca num dispositivo cujo espaço à vista já se sincroniza, esse espaço é acrescentado ao dispositivo e o que tinha mantém-se. Num dispositivo que ainda não sincroniza, mesmo com o endereço do servidor escrito, o código junta-se à biblioteca que traz, como num primeiro emparelhamento. Se ler um código de um espaço que o dispositivo já tem, volta a ligá-lo e muda para ele.</p>
+<p>Este dispositivo mostra uma biblioteca de cada vez: a estante, a pesquisa, as contagens e o leitor são da biblioteca à vista. Com mais de uma, o nome no topo da estante é o seletor; toque nele e escolha outra. Com uma só não aparece, e a aplicação fica como sempre foi. Enquanto decorre um resumo, uma sincronização ou uma verificação, a mudança é recusada com uma mensagem: pare o trabalho, ou deixe-o terminar, e mude depois.</p>
 
-<p>Os espaços que não estão à vista continuam a sincronizar-se em segundo plano, para que cada um esteja atualizado quando mudar para ele; a mudança para o que está a ser sincronizado nesse momento é recusada até terminar. A verificação das fontes e os resumos decorrem apenas para o espaço à vista. Os limites em <strong>Configuração › Avançado › Os seus dados › Conservar</strong> são deste dispositivo e valem para todos os seus espaços.</p>
+<p>Para trazer um dispositivo para uma biblioteca, ponha a biblioteca à vista e crie um código em <strong>Configuração › Avançado › Biblioteca › Outro dispositivo</strong>; com várias bibliotecas, a secção indica aquela para que o código convida. Se ler um código de uma biblioteca que este dispositivo não tem, num dispositivo cuja biblioteca à vista já sincroniza, essa biblioteca é acrescentada ao dispositivo e a que tinha mantém-se; na edição gratuita pergunta primeiro e substitui antes a sincronização da biblioteca à vista. Num dispositivo que ainda não sincroniza, mesmo com o endereço do servidor escrito, o código junta-se à biblioteca que já tem, como num primeiro emparelhamento. Se ler um código de uma biblioteca que o dispositivo já tem, volta a ligá-la e muda para ela.</p>
 
-<p>A cópia de segurança e a restauração, e o código de recuperação, atuam sobre o espaço à vista: cada espaço tem a sua própria chave e, portanto, o seu próprio código de recuperação. Uma restauração produz efeito no arranque seguinte, e esse espaço volta então a obter o que foi sincronizado desde a cópia. Os acessos e tokens cifrados que uma cópia pode levar contêm apenas o token de sincronização do primeiro espaço, seja de que espaço for a cópia; o token de outro espaço nunca vai para o ficheiro. Numa instalação nova, um código de recuperação traz de volta o primeiro espaço, <strong>Os meus dispositivos</strong>.</p>
+<p>As bibliotecas que não estão à vista continuam a sincronizar-se em segundo plano, para que cada uma esteja atualizada quando mudar para ela; a mudança para a que está a ser sincronizada nesse momento é recusada até terminar. A verificação das fontes e os resumos decorrem apenas para a biblioteca à vista. Os limites em <strong>Configuração › Avançado › Os seus dados › Conservar</strong> são deste dispositivo e valem para todas as suas bibliotecas.</p>
 
-<p>A página de emparelhamento do próprio servidor e <strong>Emparelhar um dispositivo</strong> na janela do SummaReader Sync só funcionam enquanto o servidor tiver um espaço. Com mais, crie o código na aplicação, a partir do espaço a que se destina.</p>
+<p>A cópia de segurança e a restauração, e o código de recuperação, atuam sobre a biblioteca à vista: cada biblioteca tem a sua própria chave e, portanto, o seu próprio código de recuperação. Uma restauração produz efeito no arranque seguinte, e essa biblioteca volta então a obter o que foi sincronizado desde a cópia. Os acessos e tokens cifrados que uma cópia pode levar contêm apenas o token de sincronização da primeira biblioteca, seja de que biblioteca for a cópia; o token de outra biblioteca nunca vai para o ficheiro. Numa instalação nova, um código de recuperação traz de volta a primeira biblioteca, <strong>A minha biblioteca</strong>.</p>
+
+<p>A página de emparelhamento do próprio servidor e <strong>Add a device</strong> na janela do SummaReader Sync só funcionam enquanto o servidor tiver uma biblioteca. Com mais, crie o código na aplicação, a partir da biblioteca a que se destina.</p>
 
 <h2 id="article-text">Texto dos artigos</h2>
 
@@ -135,7 +140,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.156.0, publicado a 30 de novembro de 2026.</p>
+  <p>Descreve o SummaReader 0.157.0, publicado a 1 de dezembro de 2026.</p>
 </footer>
 
 </main>

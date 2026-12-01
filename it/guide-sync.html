@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sincronizzazione — SummaReader</title>
-<meta name="description" content="Configurazione › Avanzate › Sincronizzazione › Sincronizzazione. I tuoi dispositivi si tengono allineati a vicenda: ciò che hai letto, ciò che hai salvato,…">
+<meta name="description" content="Configurazione › Avanzate › Libreria › Sincronizza questa libreria. I tuoi dispositivi si tengono allineati a vicenda: ciò che hai letto, ciò che hai…">
 <link rel="canonical" href="https://summareader.dataiza.sk/it/guide-sync.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-sync.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-sync.html">
@@ -48,7 +48,7 @@
 
 <h1 id="sync">Sincronizzazione</h1>
 
-<p><strong>Configurazione › Avanzate › Sincronizzazione › Sincronizzazione.</strong> I tuoi dispositivi si tengono allineati a vicenda: ciò che hai letto, ciò che hai salvato, le tue evidenziazioni e gli articoli stessi.</p>
+<p><strong>Configurazione › Avanzate › Libreria › Sincronizza questa libreria.</strong> I tuoi dispositivi si tengono allineati a vicenda: ciò che hai letto, ciò che hai salvato, le tue evidenziazioni e gli articoli stessi. La sincronizzazione si attiva per libreria, dalla pagina della libreria stessa. Ciò che resta in <strong>Configurazione › Avanzate › Sincronizzazione</strong> è di questo dispositivo: l’interruttore <strong>Tieni allineati i miei dispositivi</strong>, il nome con cui lo mostrano gli altri tuoi dispositivi, <strong>Quando sincronizzare</strong> e la sezione <strong>Avanzate</strong>. Valgono per ogni libreria del dispositivo.</p>
 
 <p>È cifrata end-to-end: il server conserva testo cifrato e non può leggere la tua libreria. Non c’è un servizio ospitato a cui iscriversi: l’indirizzo che imposti è un server gestito da te.</p>
 
@@ -82,42 +82,47 @@
 <h2 id="connecting-the-first-device">Collegare il primo dispositivo</h2>
 
 <ol>
-<li>Sul server, esegui <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code> oppure premi <strong>Pair a device</strong> nella finestra di SummaReader Sync. Mostra un token del dispositivo una sola volta e non può mostrarlo di nuovo.</li>
-<li>Apri <strong>Configurazione › Avanzate › Sincronizzazione › Sincronizzazione</strong> e attiva <strong>Tieni allineati i miei dispositivi</strong>.</li>
-<li>Compila <strong>Indirizzo del server</strong>, che inizia con <code>https://</code>. Per un server nella stessa rete, premi invece <strong>Trovalo nella mia rete</strong>.</li>
-<li>Incolla il token in <strong>Token del dispositivo</strong>.</li>
+<li>Apri <strong>Configurazione › Avanzate › Libreria › Sincronizza questa libreria</strong>.</li>
+<li>Per un server nella stessa rete, premi <strong>Trovalo nella mia rete</strong>; compila l’indirizzo per te. Altrimenti compila <strong>Indirizzo del server</strong>, che inizia con <code>https://</code>. Quando c’è un indirizzo, <strong>Verifica l'indirizzo</strong> sotto di esso lo mette alla prova.</li>
+<li>Premi <strong>Avvia la sincronizzazione</strong>. Attiva anche <strong>Configurazione › Avanzate › Sincronizzazione › Sincronizzazione › Tieni allineati i miei dispositivi</strong> se è spento.</li>
 <li>Al primo contatto, l'app mostra l'impronta del certificato del server. Confrontala con quella stampata dal server e accettala solo se sono uguali.</li>
 </ol>
+
+<p>Un server che non contiene ancora nulla non richiede un token. Una volta accettato il certificato, questo dispositivo vi mette la libreria in vista e si sincronizza con essa. Lo stesso vale per un server che contiene già un’altra libreria di questo dispositivo, allo stesso indirizzo. Succede solo quando premi <strong>Avvia la sincronizzazione</strong> o <strong>Sincronizza ora</strong>, mai a intervalli; un server che contiene la libreria di qualcun altro la rifiuta, e l’app chiede invece un token o un codice. Quando la libreria si sincronizza, la pagina indica il suo server e il suo tipo: per ora ogni libreria sincronizzata è tra <strong>I miei dispositivi</strong>, quindi ogni dispositivo al suo interno è uno dei tuoi.</p>
+
+<p>Un server configurato a mano richiede ancora un token. Sul server, esegui <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code> oppure premi <strong>Create first device</strong> nella finestra di SummaReader Sync. Mostra un token del dispositivo una sola volta e non può mostrarlo di nuovo; incollalo in <strong>Token del dispositivo</strong>.</p>
 
 <h2 id="pairing-a-second-device">Abbinare un secondo dispositivo</h2>
 
 <ol>
 <li>Collega il primo dispositivo come descritto sopra.</li>
-<li>In <strong>Configurazione › Avanzate › Sincronizzazione › Un altro dispositivo</strong>, <strong>Crea un codice</strong> mostra un codice QR e lo stesso codice come testo.</li>
-<li>Sul secondo dispositivo, scansionalo o incollalo sotto <strong>Oppure unisciti con un codice</strong>, poi premi <strong>Usa il codice</strong>. Un telefono, un Mac e un computer Linux con webcam possono scansionare il codice; su Windows, incollalo.</li>
+<li>In <strong>Configurazione › Avanzate › Libreria › Un altro dispositivo</strong>, <strong>Crea un codice</strong> mostra un codice QR e lo stesso codice come testo.</li>
+<li>Sul secondo dispositivo, in <strong>Configurazione › Avanzate › Libreria › Sincronizza questa libreria</strong>, sotto <strong>Oppure unisciti con un codice</strong>, scegli <strong>Scansiona il codice QR</strong> e scansionalo, oppure scegli <strong>Incolla il codice</strong>, incollalo e premi <strong>Usa il codice</strong>. Un telefono, un Mac e un computer Linux con webcam possono scansionare il codice; su Windows, incollalo. Un codice che si unisce attiva anche <strong>Configurazione › Avanzate › Sincronizzazione › Sincronizzazione › Tieni allineati i miei dispositivi</strong> se è spento.</li>
 </ol>
 
 <p>La prima sincronizzazione verso un server nuovo chiede conferma prima di caricare: un server che non ha mai visto la tua libreria è una decisione, non un dettaglio.</p>
 
 <h2 id="the-recovery-code">Il codice di recupero</h2>
 
-<p>Si crea una volta, in <strong>Configurazione › Avanzate › Sincronizzazione › Chiave di recupero</strong>. È l’unico modo per rientrare nella tua libreria se perdi tutti i dispositivi abbinati. Nessuno può riemetterlo.</p>
+<p>Si crea una volta, in <strong>Configurazione › Avanzate › Libreria › Chiave di recupero</strong>. È l’unico modo per rientrare nella tua libreria se perdi tutti i dispositivi abbinati. Nessuno può riemetterlo. <strong>Rimuovere la copia sul server</strong>, l’unica sezione che distrugge qualcosa, è l’ultima della stessa pagina.</p>
 
-<h2 id="spaces">Spazi</h2>
+<h2 id="libraries">Librerie</h2>
 
-<p>Uno spazio è una libreria che si sincronizza solo tra i dispositivi invitati al suo interno. La libreria che sincronizzi all’inizio è il primo spazio, <strong>I miei dispositivi</strong>; una libreria che già si sincronizzava lo è diventata, senza nulla da rifare. Un server può contenere più spazi, ciascuno con la propria chiave, così un dispositivo di uno non può leggerne un altro. Il server non sa mai come si chiama uno spazio.</p>
+<p>Una libreria ha le sue fonti e i suoi articoli e si sincronizza per conto suo, solo tra i dispositivi invitati al suo interno. La libreria con cui inizi è la prima, <strong>La mia libreria</strong>; una libreria che già si sincronizzava lo è diventata, senza nulla da rifare. Un server può contenere più librerie, ciascuna con la propria chiave, così un dispositivo di una non può leggerne un’altra. Il server non sa mai come si chiama una libreria.</p>
 
-<p><strong>Configurazione › Avanzate › Sincronizzazione › Spazi › Crea spazio</strong> ne crea un altro sullo stesso server, con il nome scritto in <strong>Nome del nuovo spazio</strong>, e lo mette in vista. L’elenco sopra il campo mostra tutti gli spazi di questo dispositivo e segna quello <strong>In vista</strong>.</p>
+<p><strong>Configurazione › Avanzate › Libreria › Librerie › Crea libreria</strong> ne crea un’altra su questo dispositivo, con il nome scritto in <strong>Nome della nuova libreria</strong>, e la mette in vista. Non richiede un server: una nuova libreria resta su questo dispositivo finché la sincronizzazione non viene attivata per lei dalla sua pagina, con <strong>Avvia la sincronizzazione</strong>, se mai lo viene. L’elenco sopra il campo mostra tutte le librerie di questo dispositivo e segna quella <strong>In vista</strong>. Una libreria sincronizzata si sincronizza tra <strong>I miei dispositivi</strong>, l’unico tipo che esista per ora.</p>
 
-<p>Questo dispositivo mostra uno spazio alla volta: lo scaffale, la ricerca, i conteggi e il lettore sono dello spazio in vista. Con più di uno, il nome in alto sullo scaffale è il selettore; toccalo e scegline un altro. Con un solo spazio non c’è, e l’app appare come sempre. Mentre è in corso un riassunto, una sincronizzazione o un controllo, il cambio viene rifiutato con un messaggio: ferma il lavoro, o lascialo finire, e cambia dopo.</p>
+<p>Più di una libreria è Premium. Nell’edizione gratuita <strong>Crea libreria</strong> lo dice e non crea nulla. Un’installazione gratuita che nella versione 0.156.0 ha già creato più librerie le conserva tutte e può passare dall’una all’altra, ma non ne aggiunge altre.</p>
 
-<p>Per portare un dispositivo in uno spazio, metti lo spazio in vista e crea un codice in <strong>Configurazione › Avanzate › Sincronizzazione › Un altro dispositivo</strong>; con più spazi, la sezione indica quello in cui il codice invita. Se scansioni un codice di un’altra libreria su un dispositivo il cui spazio in vista si sincronizza già, quello spazio viene aggiunto al dispositivo e quello che aveva resta. Su un dispositivo che non si sincronizza ancora, anche con l’indirizzo del server già scritto, il codice entra nella libreria che porta, come in un primo abbinamento. Se scansioni un codice di uno spazio che il dispositivo ha già, lo riconnette e passa a quello.</p>
+<p>Questo dispositivo mostra una libreria alla volta: lo scaffale, la ricerca, i conteggi e il lettore sono della libreria in vista. Con più di una, il nome in alto sullo scaffale è il selettore; toccalo e scegline un’altra. Con una sola non c’è, e l’app appare come sempre. Mentre è in corso un riassunto, una sincronizzazione o un controllo, il cambio viene rifiutato con un messaggio: ferma il lavoro, o lascialo finire, e cambia dopo.</p>
 
-<p>Gli spazi non in vista continuano a sincronizzarsi in secondo piano, così ognuno è aggiornato quando ci passi; il passaggio a quello che si sta sincronizzando in quel momento è rifiutato finché non ha finito. Il controllo delle fonti e i riassunti girano solo per lo spazio in vista. I limiti in <strong>Configurazione › Avanzate › I tuoi dati › Conservazione</strong> sono di questo dispositivo e valgono per tutti i suoi spazi.</p>
+<p>Per portare un dispositivo in una libreria, metti la libreria in vista e crea un codice in <strong>Configurazione › Avanzate › Libreria › Un altro dispositivo</strong>; con più librerie, la sezione indica quella in cui il codice invita. Se scansioni un codice di una libreria che questo dispositivo non ha, su un dispositivo la cui libreria in vista si sincronizza già, quella libreria viene aggiunta al dispositivo e quella che aveva resta; nell’edizione gratuita chiede prima, poi sostituisce invece la sincronizzazione della libreria in vista. Su un dispositivo che non si sincronizza ancora, anche con l’indirizzo del server già scritto, il codice entra nella libreria che ha, come in un primo abbinamento. Se scansioni un codice di una libreria che il dispositivo ha già, la riconnette e passa a quella.</p>
 
-<p>Backup e ripristino, e il codice di recupero, agiscono sullo spazio in vista: ogni spazio ha la propria chiave, e quindi il proprio codice di recupero. Un ripristino ha effetto al prossimo avvio, e lo spazio poi scarica di nuovo ciò che è stato sincronizzato dopo il backup. Gli accessi e i token cifrati che un backup può portare contengono solo il token di sincronizzazione del primo spazio, di qualunque spazio sia il backup; il token di un altro spazio non finisce mai nel file. Su un’installazione nuova, un codice di recupero riporta il primo spazio, <strong>I miei dispositivi</strong>.</p>
+<p>Le librerie non in vista continuano a sincronizzarsi in secondo piano, così ognuna è aggiornata quando ci passi; il passaggio a quella che si sta sincronizzando in quel momento è rifiutato finché non ha finito. Il controllo delle fonti e i riassunti girano solo per la libreria in vista. I limiti in <strong>Configurazione › Avanzate › I tuoi dati › Conservazione</strong> sono di questo dispositivo e valgono per tutte le sue librerie.</p>
 
-<p>La pagina di abbinamento del server stesso e <strong>Abbina un dispositivo</strong> nella finestra di SummaReader Sync funzionano solo finché il server contiene uno spazio. Con più spazi, crea il codice nell’app, dallo spazio a cui è destinato.</p>
+<p>Backup e ripristino, e il codice di recupero, agiscono sulla libreria in vista: ogni libreria ha la propria chiave, e quindi il proprio codice di recupero. Un ripristino ha effetto al prossimo avvio, e la libreria poi scarica di nuovo ciò che è stato sincronizzato dopo il backup. Gli accessi e i token cifrati che un backup può portare contengono solo il token di sincronizzazione della prima libreria, di qualunque libreria sia il backup; il token di un’altra libreria non finisce mai nel file. Su un’installazione nuova, un codice di recupero riporta la prima libreria, <strong>La mia libreria</strong>.</p>
+
+<p>La pagina di abbinamento del server stesso e <strong>Add a device</strong> nella finestra di SummaReader Sync funzionano solo finché il server contiene una libreria. Con più librerie, crea il codice nell’app, dalla libreria a cui è destinato.</p>
 
 <h2 id="article-text">Il testo degli articoli</h2>
 
@@ -135,7 +140,7 @@
   <a href="../privacy.html">Privacy</a> ·
   <a href="../eula.html">Licenza</a> ·
   <a href="../terms.html">Termini</a></p>
-  <p>Descrive SummaReader 0.156.0, pubblicato il 30 novembre 2026.</p>
+  <p>Descrive SummaReader 0.157.0, pubblicato il 1 dicembre 2026.</p>
 </footer>
 
 </main>

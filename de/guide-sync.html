@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sync — SummaReader</title>
-<meta name="description" content="Konfiguration › Erweitert › Sync › Sync. Ihre Geräte halten sich gegenseitig auf demselben Stand: was Sie gelesen haben, was Sie gespeichert haben, Ihre…">
+<meta name="description" content="Konfiguration › Erweitert › Bibliothek › Diese Bibliothek synchronisieren. Ihre Geräte halten sich gegenseitig auf demselben Stand: was Sie gelesen haben,…">
 <link rel="canonical" href="https://summareader.dataiza.sk/de/guide-sync.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-sync.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-sync.html">
@@ -48,7 +48,7 @@
 
 <h1 id="sync">Sync</h1>
 
-<p><strong>Konfiguration › Erweitert › Sync › Sync.</strong> Ihre Geräte halten sich gegenseitig auf demselben Stand: was Sie gelesen haben, was Sie gespeichert haben, Ihre Markierungen und die Artikel selbst.</p>
+<p><strong>Konfiguration › Erweitert › Bibliothek › Diese Bibliothek synchronisieren.</strong> Ihre Geräte halten sich gegenseitig auf demselben Stand: was Sie gelesen haben, was Sie gespeichert haben, Ihre Markierungen und die Artikel selbst. Sync wird je Bibliothek eingeschaltet, auf der eigenen Seite der Bibliothek. Auf <strong>Konfiguration › Erweitert › Sync</strong> bleibt, was zu diesem Gerät gehört: der Schalter <strong>Meine Geräte im Gleichschritt halten</strong>, der Name, unter dem Ihre anderen Geräte es zeigen, <strong>Wann synchronisieren</strong> und der Abschnitt <strong>Erweitert</strong>. Sie gelten für jede Bibliothek auf dem Gerät.</p>
 
 <p>Die Verbindung ist Ende-zu-Ende-verschlüsselt: Der Server speichert nur Chiffretext und kann Ihre Bibliothek nicht lesen. Es gibt keinen gehosteten Dienst, für den Sie sich anmelden — die Adresse, die Sie eintragen, ist ein Server, den Sie betreiben.</p>
 
@@ -82,42 +82,47 @@
 <h2 id="connecting-the-first-device">Das erste Gerät verbinden</h2>
 
 <ol>
-<li>Führen Sie auf dem Server <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code> aus oder drücken Sie im Fenster von SummaReader Sync auf <strong>Pair a device</strong>. Er zeigt ein Geräte-Token einmal an und kann es nicht noch einmal zeigen.</li>
-<li>Öffnen Sie <strong>Konfiguration › Erweitert › Sync › Sync</strong> und schalten Sie <strong>Meine Geräte im Gleichschritt halten</strong> ein.</li>
-<li>Tragen Sie die <strong>Serveradresse</strong> ein, die mit <code>https://</code> beginnt. Für einen Server im selben Netz drücken Sie stattdessen <strong>Im eigenen Netz finden</strong>.</li>
-<li>Fügen Sie das Token in <strong>Geräte-Token</strong> ein.</li>
+<li>Öffnen Sie <strong>Konfiguration › Erweitert › Bibliothek › Diese Bibliothek synchronisieren</strong>.</li>
+<li>Für einen Server im selben Netz drücken Sie <strong>Im eigenen Netz finden</strong>; die Adresse wird für Sie eingetragen. Sonst tragen Sie die <strong>Serveradresse</strong> ein, die mit <code>https://</code> beginnt. Sobald es eine Adresse gibt, testet <strong>Adresse prüfen</strong> darunter sie.</li>
+<li>Drücken Sie <strong>Synchronisierung starten</strong>. Das schaltet auch <strong>Konfiguration › Erweitert › Sync › Sync › Meine Geräte im Gleichschritt halten</strong> ein, falls es aus ist.</li>
 <li>Beim ersten Kontakt zeigt die App den Fingerabdruck des Serverzertifikats. Vergleichen Sie ihn mit dem, den der Server ausgegeben hat, und bestätigen Sie ihn nur, wenn beide gleich sind.</li>
 </ol>
+
+<p>Ein Server, der noch nichts hält, braucht kein Token. Sobald das Zertifikat bestätigt ist, legt dieses Gerät die angezeigte Bibliothek dort ab und synchronisiert zu ihr. Das gilt auch für einen Server, der unter derselben Adresse schon eine andere Bibliothek dieses Geräts hält. Das geschieht nur, wenn Sie <strong>Synchronisierung starten</strong> oder <strong>Jetzt synchronisieren</strong> drücken, nie nach Zeitplan; ein Server, der die Bibliothek eines anderen hält, lehnt ab, und die App fragt stattdessen nach einem Token oder einem Code. Sobald die Bibliothek synchronisiert, nennt die Seite ihren Server und ihre Art: Jede synchronisierte Bibliothek gehört vorerst zu <strong>Meine Geräte</strong>, also ist jedes Gerät darin eines Ihrer eigenen.</p>
+
+<p>Ein von Hand eingerichteter Server braucht weiterhin ein Token. Führen Sie auf dem Server <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code> aus oder drücken Sie im Fenster von SummaReader Sync auf <strong>Create first device</strong>. Er zeigt ein Geräte-Token einmal an und kann es nicht noch einmal zeigen; fügen Sie es in <strong>Geräte-Token</strong> ein.</p>
 
 <h2 id="pairing-a-second-device">Ein zweites Gerät koppeln</h2>
 
 <ol>
 <li>Verbinden Sie das erste Gerät wie oben beschrieben.</li>
-<li>Unter <strong>Konfiguration › Erweitert › Sync › Weiteres Gerät</strong> zeigt <strong>Code erzeugen</strong> einen QR-Code und denselben Code als Text.</li>
-<li>Scannen Sie ihn auf dem zweiten Gerät oder fügen Sie ihn unter <strong>Oder mit einem Code beitreten</strong> ein und drücken Sie dann <strong>Code verwenden</strong>. Ein Smartphone, ein Mac und ein Linux-Desktop mit Webcam können den Code scannen; unter Windows fügen Sie ihn ein.</li>
+<li>Unter <strong>Konfiguration › Erweitert › Bibliothek › Weiteres Gerät</strong> zeigt <strong>Code erzeugen</strong> einen QR-Code und denselben Code als Text.</li>
+<li>Wählen Sie auf dem zweiten Gerät in <strong>Konfiguration › Erweitert › Bibliothek › Diese Bibliothek synchronisieren</strong> unter <strong>Oder mit einem Code beitreten</strong> <strong>QR-Code scannen</strong> und scannen Sie ihn, oder wählen Sie <strong>Code einfügen</strong>, fügen Sie ihn ein und drücken Sie <strong>Code verwenden</strong>. Ein Smartphone, ein Mac und ein Linux-Desktop mit Webcam können den Code scannen; unter Windows fügen Sie ihn ein. Ein Code, der beitritt, schaltet auch <strong>Konfiguration › Erweitert › Sync › Sync › Meine Geräte im Gleichschritt halten</strong> ein, falls es aus ist.</li>
 </ol>
 
 <p>Der erste Sync zu einem frischen Server fragt vor dem Hochladen nach — ein Server, der Ihre Bibliothek noch nie gesehen hat, ist eine Entscheidung, kein Detail.</p>
 
 <h2 id="the-recovery-code">Der Wiederherstellungscode</h2>
 
-<p>Einmal erzeugt, unter <strong>Konfiguration › Erweitert › Sync › Wiederherstellungsschlüssel</strong>. Er ist der einzige Weg zurück in Ihre Bibliothek, wenn Sie alle gekoppelten Geräte verlieren. Niemand kann ihn neu ausstellen.</p>
+<p>Einmal erzeugt, unter <strong>Konfiguration › Erweitert › Bibliothek › Wiederherstellungsschlüssel</strong>. Er ist der einzige Weg zurück in Ihre Bibliothek, wenn Sie alle gekoppelten Geräte verlieren. Niemand kann ihn neu ausstellen. <strong>Kopie auf dem Server entfernen</strong>, der einzige Abschnitt, der etwas zerstört, steht zuletzt auf derselben Seite.</p>
 
-<h2 id="spaces">Bereiche</h2>
+<h2 id="libraries">Bibliotheken</h2>
 
-<p>Ein Bereich ist eine Bibliothek, die sich nur unter den Geräten synchronisiert, die in ihn eingeladen wurden. Die Bibliothek, die Sie zuerst synchronisieren, ist der erste Bereich, <strong>Meine Geräte</strong>; eine Bibliothek, die schon synchronisiert wurde, ist zu ihm geworden, ohne dass Sie etwas tun müssen. Ein Server kann mehrere Bereiche halten, jeder mit eigenem Schlüssel, sodass ein Gerät in einem Bereich keinen anderen lesen kann. Der Server erfährt nie, wie ein Bereich heißt.</p>
+<p>Eine Bibliothek hat eigene Quellen und Artikel und synchronisiert für sich, nur unter den Geräten, die in sie eingeladen wurden. Die Bibliothek, mit der Sie beginnen, ist die erste, <strong>Meine Bibliothek</strong>; eine Bibliothek, die schon synchronisierte, ist zu ihr geworden, ohne dass Sie etwas tun müssen. Ein Server kann mehrere Bibliotheken halten, jede mit eigenem Schlüssel, sodass ein Gerät in einer keine andere lesen kann. Der Server erfährt nie, wie eine Bibliothek heißt.</p>
 
-<p><strong>Konfiguration › Erweitert › Sync › Bereiche › Bereich erstellen</strong> legt auf demselben Server einen weiteren an, mit dem Namen aus dem Feld <strong>Name des neuen Bereichs</strong>, und zeigt ihn an. Die Liste über dem Feld zeigt alle Bereiche auf diesem Gerät und kennzeichnet den <strong>Angezeigt</strong>en.</p>
+<p><strong>Konfiguration › Erweitert › Bibliothek › Bibliotheken › Bibliothek erstellen</strong> legt auf diesem Gerät eine weitere an, mit dem Namen aus dem Feld <strong>Name der neuen Bibliothek</strong>, und zeigt sie an. Es braucht keinen Server: Eine neue Bibliothek bleibt auf diesem Gerät, bis Sync für sie auf ihrer eigenen Seite mit <strong>Synchronisierung starten</strong> eingeschaltet wird, falls überhaupt. Die Liste über dem Feld zeigt alle Bibliotheken auf diesem Gerät und kennzeichnet die <strong>Angezeigt</strong>e. Eine synchronisierte Bibliothek synchronisiert unter <strong>Meine Geräte</strong>, der einzigen Art, die es vorerst gibt.</p>
 
-<p>Dieses Gerät zeigt jeweils einen Bereich: Regal, Suche, Zähler und Leser gehören zum angezeigten Bereich. Bei mehr als einem ist der Name oben im Regal die Umschaltung; tippen Sie darauf und wählen Sie einen anderen. Mit nur einem Bereich fehlt er ganz, und die App sieht aus wie immer. Solange eine Zusammenfassung, eine Synchronisierung oder eine Prüfung läuft, wird das Umschalten mit einer Meldung abgelehnt: Stoppen Sie die Arbeit oder lassen Sie sie fertig laufen und schalten Sie dann um.</p>
+<p>Mehr als eine Bibliothek ist Premium. In der kostenlosen Ausgabe sagt <strong>Bibliothek erstellen</strong> das und legt nichts an. Eine kostenlose Installation, die in Version 0.156.0 schon mehrere Bibliotheken angelegt hat, behält alle und kann zwischen ihnen umschalten, legt aber keine weiteren an.</p>
 
-<p>Um ein Gerät in einen Bereich zu holen, zeigen Sie den Bereich an und erzeugen Sie einen Code unter <strong>Konfiguration › Erweitert › Sync › Weiteres Gerät</strong>; bei mehreren Bereichen nennt der Abschnitt den, in den der Code einlädt. Scannen Sie einen Code aus einer anderen Bibliothek auf einem Gerät, dessen angezeigter Bereich schon synchronisiert, wird dieser Bereich dem Gerät hinzugefügt, und der bisherige bleibt. Auf einem Gerät, das noch nicht synchronisiert, tritt der Code auch bei eingetippter Serveradresse der Bibliothek bei, die er trägt, wie bei einer ersten Kopplung. Scannen Sie einen Code für einen Bereich, den das Gerät schon hat, verbindet er ihn wieder und schaltet auf ihn um.</p>
+<p>Dieses Gerät zeigt jeweils eine Bibliothek: Regal, Suche, Zähler und Leser gehören zur angezeigten Bibliothek. Bei mehr als einer ist der Name oben im Regal die Umschaltung; tippen Sie darauf und wählen Sie eine andere. Mit nur einer fehlt er ganz, und die App sieht aus wie immer. Solange eine Zusammenfassung, eine Synchronisierung oder eine Prüfung läuft, wird das Umschalten mit einer Meldung abgelehnt: Stoppen Sie die Arbeit oder lassen Sie sie fertig laufen und schalten Sie dann um.</p>
 
-<p>Bereiche, die nicht angezeigt sind, synchronisieren im Hintergrund weiter, sodass jeder beim Umschalten aktuell ist; das Umschalten auf den, der gerade synchronisiert wird, wird abgelehnt, bis er fertig ist. Das Prüfen der Quellen und das Zusammenfassen laufen nur für den angezeigten Bereich. Die Grenzen unter <strong>Konfiguration › Erweitert › Ihre Daten › Aufbewahren</strong> gelten für dieses Gerät und für jeden Bereich darauf.</p>
+<p>Um ein Gerät in eine Bibliothek zu holen, zeigen Sie die Bibliothek an und erzeugen Sie einen Code unter <strong>Konfiguration › Erweitert › Bibliothek › Weiteres Gerät</strong>; bei mehreren Bibliotheken nennt der Abschnitt die, in die der Code einlädt. Scannen Sie einen Code für eine Bibliothek, die dieses Gerät nicht hat, auf einem Gerät, dessen angezeigte Bibliothek schon synchronisiert, wird sie dem Gerät hinzugefügt, und die bisherige bleibt; in der kostenlosen Ausgabe fragt die App zuerst nach und ersetzt dann stattdessen die Synchronisierung der angezeigten Bibliothek. Auf einem Gerät, das noch nicht synchronisiert, tritt der Code auch bei eingetippter Serveradresse der Bibliothek bei, die es hat, wie bei einer ersten Kopplung. Scannen Sie einen Code für eine Bibliothek, die das Gerät schon hat, verbindet er sie wieder und schaltet auf sie um.</p>
 
-<p>Sicherung und Wiederherstellung sowie der Wiederherstellungscode betreffen den angezeigten Bereich: Jeder Bereich hat seinen eigenen Schlüssel und damit seinen eigenen Wiederherstellungscode. Eine Wiederherstellung wirkt beim nächsten Start, und der Bereich holt dann nach, was seit der Sicherung synchronisiert wurde. Die verschlüsselten Anmeldungen und Tokens, die eine Sicherung tragen kann, enthalten nur das Sync-Token des ersten Bereichs, egal von welchem Bereich die Sicherung ist; das Token eines anderen Bereichs kommt nie in die Datei. Auf einer frischen Installation bringt ein Wiederherstellungscode den ersten Bereich zurück, <strong>Meine Geräte</strong>.</p>
+<p>Bibliotheken, die nicht angezeigt sind, synchronisieren im Hintergrund weiter, sodass jede beim Umschalten aktuell ist; das Umschalten auf die, die gerade synchronisiert wird, wird abgelehnt, bis sie fertig ist. Das Prüfen der Quellen und das Zusammenfassen laufen nur für die angezeigte Bibliothek. Die Grenzen unter <strong>Konfiguration › Erweitert › Ihre Daten › Aufbewahren</strong> gelten für dieses Gerät und für jede Bibliothek darauf.</p>
 
-<p>Die Kopplungsseite des Servers selbst und <strong>Gerät koppeln</strong> im SummaReader-Sync- Fenster funktionieren nur, solange der Server einen Bereich hält. Erzeugen Sie bei mehreren den Code in der App, im Bereich, für den er gedacht ist.</p>
+<p>Sicherung und Wiederherstellung sowie der Wiederherstellungscode betreffen die angezeigte Bibliothek: Jede Bibliothek hat ihren eigenen Schlüssel und damit ihren eigenen Wiederherstellungscode. Eine Wiederherstellung wirkt beim nächsten Start, und die Bibliothek holt dann nach, was seit der Sicherung synchronisiert wurde. Die verschlüsselten Anmeldungen und Tokens, die eine Sicherung tragen kann, enthalten nur das Sync-Token der ersten Bibliothek, egal von welcher Bibliothek die Sicherung ist; das Token einer anderen Bibliothek kommt nie in die Datei. Auf einer frischen Installation bringt ein Wiederherstellungscode die erste Bibliothek zurück, <strong>Meine Bibliothek</strong>.</p>
+
+<p>Die Kopplungsseite des Servers selbst und <strong>Add a device</strong> im SummaReader-Sync- Fenster funktionieren nur, solange der Server eine Bibliothek hält. Erzeugen Sie bei mehreren den Code in der App, in der Bibliothek, für die er gedacht ist.</p>
 
 <h2 id="article-text">Artikeltext</h2>
 
@@ -135,7 +140,7 @@
   <a href="../privacy.html">Datenschutz</a> ·
   <a href="../eula.html">Lizenz</a> ·
   <a href="../terms.html">Bedingungen</a></p>
-  <p>Beschreibt SummaReader 0.156.0, veröffentlicht am 30. November 2026.</p>
+  <p>Beschreibt SummaReader 0.157.0, veröffentlicht am 1. Dezember 2026.</p>
 </footer>
 
 </main>
