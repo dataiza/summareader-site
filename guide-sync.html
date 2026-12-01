@@ -82,15 +82,14 @@
 <h2 id="connecting-the-first-device">Connecting the first device</h2>
 
 <ol>
-<li>Open <strong>Configuration › Advanced › Library › Sync this library</strong>.</li>
-<li>For a server on the same network, press <strong>Find the server on this network</strong>; it fills in the address for you. Otherwise fill in <strong>Server address</strong>, which starts with <code>https://</code>. Once there is an address, <strong>Check the address</strong> under it tests it.</li>
+<li>On the server, press <strong>Add this server to a device</strong> in its window or on its web page. It shows a QR code and the same code as text: the server's address, its certificate fingerprint and a one-time code.</li>
+<li>Open <strong>Configuration › Advanced › Library › Sync this library</strong> and, under <strong>Join with a code</strong>, scan the server's code or paste it. That fills in <strong>Server address</strong>, trusts the server's certificate, and keeps the one-time code for the next step; nothing is sent yet. On a device without a camera you can also type the address into <strong>Server address</strong> and the code, as printed (<code>ABCD-EFGH</code>), into <strong>Configuration › Advanced › Library › Sync this library › Code from the server</strong>. <strong>Find the server on this network</strong> fills in the address of a server on the same network.</li>
 <li>Press <strong>Start syncing</strong>. It also turns on <strong>Configuration › Advanced › Sync › Sync › Sync this device</strong> if it is off.</li>
-<li>On first contact, the app shows the server's certificate fingerprint. Compare it with the one the server printed, and accept it only if they are the same.</li>
 </ol>
 
-<p>A server that holds nothing yet needs no token. Once the certificate is accepted, this device puts the library in view on it and syncs to it. So does a server that already holds another of this device's libraries, at the same address. That happens only when you press <strong>Start syncing</strong> or <strong>Sync now</strong>, never on a schedule; a server that holds somebody else's library refuses, and the app asks for a token or a code instead. Once the library syncs, the page names its server and its kind: every synced library is among <strong>My devices</strong> for now, so every device in it is one of yours.</p>
+<p>Start syncing spends the code: the server makes the library in view, under its name, with this device as its first, and the library syncs. The code is spent whatever the answer, so each new library takes a new one. A scanned code belongs to its server: change the address to another server first, and the code is let go. A server that already holds another of this device's libraries, at the same address, needs no code: this device asks with that library's token. It happens only when you press <strong>Start syncing</strong> or <strong>Sync now</strong>, never on a schedule. A server that wants a code and was not given one says <em>This server needs a code</em> and opens the scanner; after too many wrong codes it refuses for a few minutes. A server's code on a library that already syncs is refused, because it only starts one: to join a library, use a code from a device in it. Once the library syncs, the page names its server and its kind: every synced library is among <strong>My devices</strong> for now, so every device in it is one of yours.</p>
 
-<p>A server set up by hand still takes a token. On the server, run <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code>, or press <strong>Create first device</strong> in the SummaReader Sync window. It shows a device token once, and cannot show it again; paste it into <strong>Device token</strong>.</p>
+<p>A server from before one-time codes takes the library with its address alone while it holds nothing yet, and the app asks it that way when it has no code. If you were given a device token instead, paste it into <strong>Device token</strong>. On first contact with a server whose code carried no fingerprint, the app shows the server's certificate fingerprint: compare it with the one the server printed, and accept it only if they are the same.</p>
 
 <h2 id="pairing-a-second-device">Pairing a second device</h2>
 
@@ -110,13 +109,13 @@
 
 <h2 id="libraries">Libraries</h2>
 
-<p>A library has its own sources and articles, and syncs on its own, only among the devices invited into it. The library you begin with is the first one, <strong>My library</strong>; a library that was already syncing became it, with nothing to redo. One server can hold several libraries, each with its own key, so a device in one cannot read another. The server never learns what a library is called.</p>
+<p>A library has its own sources and articles, and syncs on its own, only among the devices invited into it. The library you begin with is the first one, <strong>My library</strong>; a library that was already syncing became it, with nothing to redo. One server can hold several libraries, each with its own key, so a device in one cannot read another. The server is told each library's name, in plain text, so that its own screens can show it; a library synced before the server kept names is named at its next sync. What is in the library stays encrypted.</p>
 
-<p><strong>Configuration › Advanced › Library › Libraries › Create library</strong> makes another one on this device, with the name typed into <strong>Name of the new library</strong>, and puts it in view. It needs no server: a new library stays on this device until sync is turned on for it from its own page, with <strong>Start syncing</strong>, if at all. The list above the field shows every library on this device and marks the one <strong>In view</strong>. A synced library syncs among <strong>My devices</strong>, the only kind there is for now.</p>
+<p><strong>Configuration › Advanced › Library › Libraries › Create library</strong> makes another one on this device, with the name typed into <strong>Name of the new library</strong>, and puts it in view. It needs no server: a new library stays on this device until sync is turned on for it from its own page, with <strong>Start syncing</strong>, if at all. The list above the field shows every library on this device and marks the one <strong>In view</strong>; tap another to switch to it. Configuration stays open on the Library page, which then sets up the library you switched to. A synced library syncs among <strong>My devices</strong>, the only kind there is for now.</p>
 
 <p>More than one library is Premium. In the free edition <strong>Create library</strong> says so and makes nothing. A free install that already made several libraries in version 0.156.0 keeps them all and can switch between them, but adds no more.</p>
 
-<p>This device shows one library at a time: the shelf, the search, the counts and the reader are all of the library in view. With more than one, the name at the top of the shelf is the switcher; press it and choose another. With only one library it is not there at all, and the app looks as it always has. While a summary, a sync or a check is running, the switch is refused with a message: stop it, or let it finish, and switch then.</p>
+<p>This device shows one library at a time: the shelf, the search, the counts and the reader are all of the library in view. With more than one, the name at the top of the shelf is the switcher; press it and choose another, or tap one in <strong>Configuration › Advanced › Library › Libraries</strong>. With only one library it is not there at all, and the app looks as it always has. While a summary, a sync or a check is running, the switch is refused with a message: stop it, or let it finish, and switch then.</p>
 
 <p>To bring a device into a library, put the library in view and make a code under <strong>Configuration › Advanced › Library › Another device</strong>; with several libraries, the section names the one the code invites into. Scanning a code for a library this device does not have, on a device whose library in view already syncs, adds that library to the device and keeps the one it had; in the free edition it asks first, then replaces the sync of the library in view instead. On a device that does not sync yet, even with the server's address typed in, the code joins the library it has, as a first pairing does. Scanning a code for a library the device already has reconnects it and switches to it.</p>
 
@@ -124,7 +123,7 @@
 
 <p>Backup and restore, and the recovery code, act on the library in view: each library has its own key, and so its own recovery code. A restore takes effect at the next start, and that library then pulls again whatever was synced since the backup was made. The encrypted sign-ins and tokens a backup can carry hold only the first library's sync token, whichever library the backup is of; another library's token never goes into the file. On a fresh install, a recovery code brings back the first library, <strong>My library</strong>.</p>
 
-<p>The server's own pairing page, and <strong>Add a device</strong> in the SummaReader Sync window, work only while the server holds one library. With more, make the code in the app, from the library it is for.</p>
+<p>The server's own code, from <strong>Add this server to a device</strong> in the SummaReader Sync window or on its web page, makes a new library; it does not join one. To bring a device into a library that already syncs, make the code in the app, from the library it is for.</p>
 
 <h2 id="article-text">Article text</h2>
 
@@ -142,7 +141,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.157.0, published 1 December 2026.</p>
+  <p>Describes SummaReader 0.158.0, published 2 December 2026.</p>
 </footer>
 
 </main>

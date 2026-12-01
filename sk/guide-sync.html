@@ -82,15 +82,14 @@
 <h2 id="connecting-the-first-device">Pripojenie prvého zariadenia</h2>
 
 <ol>
-<li>Otvorte <strong>Nastavenia › Pokročilé › Knižnica › Synchronizovať túto knižnicu</strong>.</li>
-<li>Pre server v tej istej sieti stlačte <strong>Nájsť ho v mojej sieti</strong>; adresu vyplní za vás. Inak vyplňte <strong>Adresa servera</strong>, ktorá začína <code>https://</code>. Keď je adresa zadaná, <strong>Overiť adresu</strong> pod ňou ju vyskúša.</li>
+<li>Na serveri stlačte v jeho okne alebo na webovej stránke <strong>Add this server to a device</strong>. Ukáže QR kód a ten istý kód ako text: adresu servera, odtlačok jeho certifikátu a jednorazový kód.</li>
+<li>Otvorte <strong>Nastavenia › Pokročilé › Knižnica › Synchronizovať túto knižnicu</strong> a pod <strong>Alebo sa pripojiť pomocou kódu</strong> kód servera naskenujte alebo vložte. Tým sa vyplní <strong>Adresa servera</strong>, certifikát servera sa stane dôveryhodným a jednorazový kód sa odloží na ďalší krok; zatiaľ sa nič neodosiela. Na zariadení bez fotoaparátu môžete aj napísať adresu do <strong>Adresa servera</strong> a kód, ako je vytlačený (<code>ABCD-EFGH</code>), do <strong>Nastavenia › Pokročilé › Knižnica › Synchronizovať túto knižnicu › Kód zo servera</strong>. <strong>Nájsť ho v mojej sieti</strong> vyplní adresu servera v tej istej sieti.</li>
 <li>Stlačte <strong>Začať synchronizovať</strong>. Zapne aj <strong>Nastavenia › Pokročilé › Synchronizácia › Synchronizácia › Držať moje zariadenia v súlade</strong>, ak je vypnuté.</li>
-<li>Pri prvom spojení aplikácia ukáže odtlačok certifikátu servera. Porovnajte ho s tým, ktorý vypísal server, a prijmite ho, iba ak sú rovnaké.</li>
 </ol>
 
-<p>Server, ktorý zatiaľ nič nedrží, token nepotrebuje. Hneď ako je certifikát prijatý, toto zariadenie naň dá zobrazenú knižnicu a synchronizuje do nej. Rovnako server, ktorý na tej istej adrese už drží inú knižnicu tohto zariadenia. Stane sa to len vtedy, keď stlačíte <strong>Začať synchronizovať</strong> alebo <strong>Synchronizovať teraz</strong>, nikdy podľa plánu; server, ktorý drží cudziu knižnicu, odmietne a aplikácia sa namiesto toho opýta na token alebo kód. Keď sa knižnica synchronizuje, stránka uvedie jej server a druh: každá synchronizovaná knižnica je zatiaľ medzi <strong>Moje zariadenia</strong>, takže každé zariadenie v nej je jedno z vašich.</p>
+<p>Začať synchronizovať kód spotrebuje: server vytvorí zobrazenú knižnicu pod jej názvom, s týmto zariadením ako prvým, a knižnica sa synchronizuje. Kód je spotrebovaný, nech je odpoveď akákoľvek, takže každá nová knižnica potrebuje nový. Naskenovaný kód patrí svojmu serveru: ak predtým zmeníte adresu na iný server, kód sa zahodí. Server, ktorý na tej istej adrese už drží inú knižnicu tohto zariadenia, kód nepotrebuje: toto zariadenie sa pýta tokenom tej knižnice. Stane sa to len vtedy, keď stlačíte <strong>Začať synchronizovať</strong> alebo <strong>Synchronizovať teraz</strong>, nikdy podľa plánu. Server, ktorý chce kód a nijaký nedostal, povie <em>Tento server potrebuje kód</em> a otvorí skener; po priveľa nesprávnych kódoch na pár minút odmieta. Kód servera pri knižnici, ktorá sa už synchronizuje, je odmietnutý, lebo iba začína novú: ak sa chcete pripojiť ku knižnici, použite kód zo zariadenia v nej. Keď sa knižnica synchronizuje, stránka uvedie jej server a druh: každá synchronizovaná knižnica je zatiaľ medzi <strong>Moje zariadenia</strong>, takže každé zariadenie v nej je vaše.</p>
 
-<p>Server nastavený ručne token stále chce. Na serveri spustite <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code>, alebo v okne SummaReader Sync stlačte <strong>Create first device</strong>. Token zariadenia ukáže raz a znova ho ukázať nedokáže; vložte ho do <strong>Token zariadenia</strong>.</p>
+<p>Server z čias pred jednorazovými kódmi prijme knižnicu iba s adresou, kým nič nedrží, a aplikácia sa ho tak pýta, keď kód nemá. Ak ste namiesto kódu dostali token zariadenia, vložte ho do <strong>Token zariadenia</strong>. Pri prvom spojení so serverom, ktorého kód neniesol odtlačok, aplikácia ukáže odtlačok certifikátu servera: porovnajte ho s tým, ktorý vypísal server, a prijmite ho, iba ak sú rovnaké.</p>
 
 <h2 id="pairing-a-second-device">Párovanie druhého zariadenia</h2>
 
@@ -108,13 +107,13 @@
 
 <h2 id="libraries">Knižnice</h2>
 
-<p>Knižnica má vlastné zdroje a články a synchronizuje sa sama, len medzi zariadeniami, ktoré do nej boli pozvané. Knižnica, s ktorou začínate, je prvá, <strong>Moja knižnica</strong>; knižnica, ktorá sa už synchronizovala, sa ňou stala bez toho, aby ste čokoľvek robili. Jeden server môže držať viac knižníc, každú s vlastným kľúčom, takže zariadenie v jednej nemôže čítať inú. Server sa nikdy nedozvie, ako sa knižnica volá.</p>
+<p>Knižnica má vlastné zdroje a články a synchronizuje sa sama, len medzi zariadeniami, ktoré do nej boli pozvané. Knižnica, s ktorou začínate, je prvá, <strong>Moja knižnica</strong>; knižnica, ktorá sa už synchronizovala, sa ňou stala bez toho, aby ste čokoľvek robili. Jeden server môže držať viac knižníc, každú s vlastným kľúčom, takže zariadenie v jednej nemôže čítať inú. Server sa dozvie názov knižnice, ako obyčajný text, aby ho mohol ukázať na svojich obrazovkách; knižnica synchronizovaná skôr, než server názvy držal, sa pomenuje pri ďalšej synchronizácii. Obsah knižnice zostáva šifrovaný.</p>
 
 <p><strong>Nastavenia › Pokročilé › Knižnica › Knižnice › Vytvoriť knižnicu</strong> vytvorí ďalšiu na tomto zariadení s názvom zadaným do poľa <strong>Názov novej knižnice</strong> a zobrazí ju. Nepotrebuje server: nová knižnica zostáva na tomto zariadení, kým sa pre ňu na jej vlastnej stránke nezapne synchronizácia tlačidlom <strong>Začať synchronizovať</strong>, ak vôbec. Zoznam nad poľom ukazuje všetky knižnice na tomto zariadení a tú, ktorá je <strong>Zobrazený</strong>, označuje. Synchronizovaná knižnica sa synchronizuje medzi <strong>Moje zariadenia</strong>, čo je zatiaľ jediný druh.</p>
 
 <p>Viac než jedna knižnica je Premium. V bezplatnom vydaní to <strong>Vytvoriť knižnicu</strong> povie a nič nevytvorí. Bezplatná inštalácia, ktorá už vo verzii 0.156.0 vytvorila viac knižníc, si ich všetky ponechá a môže medzi nimi prepínať, ale žiadne nepridá.</p>
 
-<p>Toto zariadenie ukazuje vždy jednu knižnicu: polica, hľadanie, počty aj čítačka patria knižnici, ktorá je zobrazená. Ak ich je viac, názov navrchu police slúži na prepínanie; ťuknite naň a vyberte inú. S jedinou knižnicou tam názov nie je a aplikácia vyzerá ako vždy. Kým beží zhrnutie, synchronizácia alebo kontrola, prepnutie sa odmietne so správou: zastavte prácu alebo ju nechajte dobehnúť a potom prepnite.</p>
+<p>Toto zariadenie ukazuje vždy jednu knižnicu: polica, hľadanie, počty aj čítačka patria knižnici, ktorá je zobrazená. Ak ich je viac, názov navrchu police slúži na prepínanie; ťuknite naň a vyberte inú. S jedinou knižnicou tam názov nie je a aplikácia vyzerá ako vždy. Kým beží zhrnutie, synchronizácia alebo kontrola, prepnutie sa odmietne so správou: zastavte prácu alebo ju nechajte dobehnúť a potom prepnite. Knižnicu možno prepnúť aj ťuknutím na ňu v <strong>Nastavenia › Pokročilé › Knižnica › Knižnice</strong>; nastavenia zostanú otvorené na stránke Knižnica, ktorá potom nastavuje knižnicu, na ktorú ste prepli.</p>
 
 <p>Ak chcete do knižnice pridať zariadenie, zobrazte ju a vytvorte kód v <strong>Nastavenia › Pokročilé › Knižnica › Ďalšie zariadenie</strong>; ak je knižníc viac, sekcia uvádza tú, do ktorej kód pozýva. Ak naskenujete kód knižnice, ktorú toto zariadenie nemá, na zariadení, ktorého zobrazená knižnica sa už synchronizuje, táto knižnica sa k zariadeniu pridá a doterajšia zostane; v bezplatnom vydaní sa najprv opýta a namiesto toho nahradí synchronizáciu zobrazenej knižnice. Na zariadení, ktoré sa ešte nesynchronizuje, sa kód pripojí ku knižnici, ktorú zariadenie má, aj keď je zadaná adresa servera, rovnako ako pri prvom párovaní. Ak naskenujete kód knižnice, ktorú zariadenie už má, znova sa pripojí a prepne na ňu.</p>
 
@@ -122,7 +121,7 @@
 
 <p>Záloha a obnova aj obnovovací kód sa týkajú zobrazenej knižnice: každá knižnica má svoj kľúč, a teda aj svoj obnovovací kód. Obnova sa prejaví pri ďalšom spustení a knižnica si potom znova stiahne, čo sa synchronizovalo od vytvorenia zálohy. Zašifrované prihlásenia a tokeny, ktoré môže záloha niesť, obsahujú len synchronizačný token prvej knižnice, nech je záloha ktorejkoľvek knižnice; token inej knižnice sa do súboru nikdy nedostane. Na čerstvej inštalácii vráti obnovovací kód prvú knižnicu, <strong>Moja knižnica</strong>.</p>
 
-<p>Párovacia stránka samotného servera a <strong>Add a device</strong> v okne SummaReader Sync fungujú, len keď server drží jedinú knižnicu. S viacerými knižnicami vytvorte kód v aplikácii, v knižnici, pre ktorú je.</p>
+<p>Vlastný kód servera, z <strong>Add this server to a device</strong> v okne SummaReader Sync alebo na jeho webovej stránke, vytvorí novú knižnicu; k žiadnej sa nepripája. Ak chcete pridať zariadenie do knižnice, ktorá sa už synchronizuje, vytvorte kód v aplikácii, v knižnici, pre ktorú je.</p>
 
 <h2 id="article-text">Text článkov</h2>
 
@@ -140,7 +139,7 @@
   <a href="../privacy.html">Súkromie</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Podmienky</a></p>
-  <p>Opisuje SummaReader 0.157.0, vydané 1. decembra 2026.</p>
+  <p>Opisuje SummaReader 0.158.0, vydané 2. decembra 2026.</p>
 </footer>
 
 </main>

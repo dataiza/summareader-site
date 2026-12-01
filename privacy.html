@@ -43,7 +43,7 @@
 
 <h1 id="privacy-policy">Privacy policy</h1>
 
-<p><strong>Last updated:</strong> 11 November 2026</p>
+<p><strong>Last updated:</strong> 1 December 2026</p>
 
 <blockquote>
 <p>Published at <a href="https://summareader.dataiza.sk/privacy.html">https://summareader.dataiza.sk/privacy.html</a>. This text applies to the SummaReader app for Linux, Android, iOS and macOS, in its free and its Premium edition, and to the pages at summareader.dataiza.sk.</p>
@@ -223,6 +223,7 @@
 <li>your encrypted data, which it cannot read</li>
 <li>one token per device, so that it can tell your devices apart and you can revoke one</li>
 <li><strong>a label for each device, in clear text</strong>: by default your Android device model or your computer's host name. You can change it</li>
+<li><strong>the name of each library, in clear text</strong>, so that the server's own screens can show which devices belong to which library. It is sent when a library is first synced to the server, and, for a library that was synced before, at its next sync. What is in the library stays encrypted</li>
 <li><strong>a list of account events, in clear text</strong>: a device was added, a device used the recovery code, the recovery code was replaced, the library was wiped. Each event has the device, the device label, which device did it, and the time</li>
 <li><strong>the last time each device synced</strong></li>
 <li><strong>which version of the app each device runs</strong>, its operating system, and whether it is the free or the premium edition, so that the server's operator can see which device needs an update</li>
@@ -326,7 +327,8 @@
 <li>items: 180 days</li>
 <li>saved, pinned, highlighted items, and items that wait for a summary, are never removed automatically</li>
 <li>the trace: about 4 MB, oldest lines first</li>
-<li>the history of each source: as long as you keep the source; removing it from all your devices deletes its history</li>
+<li>what you remove by hand (a source, an article, a list or a tag): 30 days in the Trash, then it is erased. <strong>Empty trash</strong> and <strong>Delete forever</strong> erase it at once</li>
+<li>the history of each source: as long as you keep the source; removing it from all your devices deletes its history when it leaves the Trash</li>
 </ul>
 
 <p>You can change the defaults at <strong>Configuration › Advanced › Your data</strong>, and set limits for each source.</p>
@@ -338,7 +340,7 @@
 <h2 id="deleting-your-data">Deleting your data</h2>
 
 <ul>
-<li><strong>Erase everything</strong>, at <strong>Configuration › Advanced › Development › Erase everything</strong>, deletes every source, item, summary and highlight on this device, and the trace. It <strong>keeps</strong> your settings, your keys, your sync pairing and your site sign-ins.</li>
+<li><strong>Erase everything</strong>, at <strong>Configuration › Advanced › Development › Erase everything</strong>, deletes every source, item, summary and highlight on this device, the Trash, and the trace. It <strong>keeps</strong> your settings, your keys, your sync pairing and your site sign-ins.</li>
 <li>To remove site sign-ins: <strong>Configuration › Advanced › Accounts</strong>.</li>
 <li>To remove the synced copy: the wipe in <strong>Configuration › Advanced › Sync</strong>.</li>
 <li>Uninstalling the app removes its data from that device. It does not remove copies in a system backup, in a library backup file, or on a sync server. On iOS and macOS, items in the system keychain can stay after the app is removed.</li>
@@ -384,7 +386,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.157.0, published 1 December 2026.</p>
+  <p>Describes SummaReader 0.158.0, published 2 December 2026.</p>
 </footer>
 
 </main>

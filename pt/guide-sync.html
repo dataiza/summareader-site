@@ -82,15 +82,14 @@
 <h2 id="connecting-the-first-device">Ligar o primeiro dispositivo</h2>
 
 <ol>
-<li>Abra <strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca</strong>.</li>
-<li>Para um servidor na mesma rede, prima <strong>Encontrá-lo na minha rede</strong>; ele preenche o endereço por si. Caso contrário, preencha <strong>Endereço do servidor</strong>, que começa por <code>https://</code>. Quando há um endereço, <strong>Verificar o endereço</strong> por baixo testa-o.</li>
+<li>No servidor, carregue em <strong>Add this server to a device</strong> na sua janela ou na sua página web. Mostra um código QR e o mesmo código como texto: o endereço do servidor, a impressão digital do seu certificado e um código de uso único.</li>
+<li>Abra <strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca</strong> e, em <strong>Ou juntar-se com um código</strong>, leia ou cole o código do servidor. Isso preenche <strong>Endereço do servidor</strong>, confia no certificado do servidor e guarda o código de uso único para o passo seguinte; ainda não é enviado nada. Num dispositivo sem câmara também pode escrever o endereço em <strong>Endereço do servidor</strong> e o código, tal como aparece (<code>ABCD-EFGH</code>), em <strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca › Código do servidor</strong>. <strong>Encontrá-lo na minha rede</strong> preenche o endereço de um servidor na mesma rede.</li>
 <li>Prima <strong>Começar a sincronizar</strong>. Também ativa <strong>Configuração › Avançado › Sincronização › Sincronização › Manter os meus dispositivos a par</strong> se estiver desligado.</li>
-<li>No primeiro contacto, a app mostra a impressão digital do certificado do servidor. Compare-a com a que o servidor mostrou e aceite-a só se forem iguais.</li>
 </ol>
 
-<p>Um servidor que ainda não guarda nada não precisa de token. Depois de aceite o certificado, este dispositivo põe nele a biblioteca à vista e sincroniza com ela. O mesmo acontece com um servidor que já guarda outra biblioteca deste dispositivo, no mesmo endereço. Isso só acontece quando prime <strong>Começar a sincronizar</strong> ou <strong>Sincronizar agora</strong>, nunca por horário; um servidor que guarda a biblioteca de outra pessoa recusa, e a app pede em vez disso um token ou um código. Quando a biblioteca sincroniza, a página indica o seu servidor e o seu tipo: por agora toda a biblioteca sincronizada está entre <strong>Os meus dispositivos</strong>, pelo que cada dispositivo nela é um seu.</p>
+<p>Começar a sincronizar gasta o código: o servidor cria a biblioteca à vista, com o seu nome, com este dispositivo como o primeiro, e a biblioteca sincroniza. O código fica gasto seja qual for a resposta, por isso cada biblioteca nova precisa de um novo. Um código lido pertence ao seu servidor: se antes mudar o endereço para outro servidor, o código é descartado. Um servidor que já guarda outra biblioteca deste dispositivo, no mesmo endereço, não precisa de código: este dispositivo pede com o token dessa biblioteca. Só acontece quando prime <strong>Começar a sincronizar</strong> ou <strong>Sincronizar agora</strong>, nunca por horário. Um servidor que quer um código e não o recebeu diz <em>Este servidor precisa de um código</em> e abre o leitor; depois de demasiados códigos errados recusa durante uns minutos. O código de um servidor numa biblioteca que já sincroniza é recusado, porque só começa uma: para se juntar a uma biblioteca, use um código de um dispositivo que esteja nela. Quando a biblioteca sincroniza, a página indica o seu servidor e o seu tipo: todas as bibliotecas sincronizadas estão por agora entre <strong>Os meus dispositivos</strong>, por isso cada dispositivo nela é seu.</p>
 
-<p>Um servidor configurado à mão continua a pedir um token. No servidor, execute <code>summareader-sync first-device &quot;My library&quot; &quot;Desktop&quot;</code> ou prima <strong>Create first device</strong> na janela do SummaReader Sync. Mostra um token do dispositivo uma única vez e não o pode voltar a mostrar; cole-o em <strong>Token do dispositivo</strong>.</p>
+<p>Um servidor anterior aos códigos de uso único aceita a biblioteca só com o seu endereço enquanto não guarda nada, e a app pede-lho assim quando não tem código. Se lhe deram um token de dispositivo em vez disso, cole-o em <strong>Token do dispositivo</strong>. No primeiro contacto com um servidor cujo código não trazia impressão digital, a app mostra a impressão digital do certificado do servidor: compare-a com a que o servidor mostrou e aceite-a só se forem iguais.</p>
 
 <h2 id="pairing-a-second-device">Emparelhar um segundo dispositivo</h2>
 
@@ -108,13 +107,13 @@
 
 <h2 id="libraries">Bibliotecas</h2>
 
-<p>Uma biblioteca tem as suas próprias fontes e artigos e sincroniza-se por si, apenas entre os dispositivos convidados para ela. A biblioteca com que começa é a primeira, <strong>A minha biblioteca</strong>; uma biblioteca que já se sincronizava passou a sê-lo, sem nada a refazer. Um servidor pode ter várias bibliotecas, cada uma com a sua própria chave, pelo que um dispositivo numa delas não consegue ler outra. O servidor nunca chega a saber como se chama uma biblioteca.</p>
+<p>Uma biblioteca tem as suas próprias fontes e artigos e sincroniza-se por si, apenas entre os dispositivos convidados para ela. A biblioteca com que começa é a primeira, <strong>A minha biblioteca</strong>; uma biblioteca que já se sincronizava passou a sê-lo, sem nada a refazer. Um servidor pode ter várias bibliotecas, cada uma com a sua própria chave, pelo que um dispositivo numa delas não consegue ler outra. O servidor recebe o nome de cada biblioteca, em texto simples, para o mostrar nos seus próprios ecrãs; uma biblioteca sincronizada antes de o servidor guardar nomes recebe o seu na sincronização seguinte. O que está na biblioteca continua cifrado.</p>
 
 <p><strong>Configuração › Avançado › Biblioteca › Bibliotecas › Criar biblioteca</strong> cria outra neste dispositivo, com o nome escrito em <strong>Nome da nova biblioteca</strong>, e põe-na à vista. Não precisa de servidor: uma biblioteca nova fica neste dispositivo até a sincronização ser ligada para ela, na sua própria página, com <strong>Começar a sincronizar</strong>, se alguma vez for. A lista acima do campo mostra todas as bibliotecas deste dispositivo e marca a que está <strong>À vista</strong>. Uma biblioteca sincronizada sincroniza-se entre <strong>Os meus dispositivos</strong>, o único tipo que existe por agora.</p>
 
 <p>Mais de uma biblioteca é Premium. Na edição gratuita, <strong>Criar biblioteca</strong> di-lo e não cria nada. Uma instalação gratuita que já criou várias bibliotecas na versão 0.156.0 mantém-nas todas e pode mudar entre elas, mas não acrescenta mais.</p>
 
-<p>Este dispositivo mostra uma biblioteca de cada vez: a estante, a pesquisa, as contagens e o leitor são da biblioteca à vista. Com mais de uma, o nome no topo da estante é o seletor; toque nele e escolha outra. Com uma só não aparece, e a aplicação fica como sempre foi. Enquanto decorre um resumo, uma sincronização ou uma verificação, a mudança é recusada com uma mensagem: pare o trabalho, ou deixe-o terminar, e mude depois.</p>
+<p>Este dispositivo mostra uma biblioteca de cada vez: a estante, a pesquisa, as contagens e o leitor são da biblioteca à vista. Com mais de uma, o nome no topo da estante é o seletor; toque nele e escolha outra. Com uma só não aparece, e a aplicação fica como sempre foi. Enquanto decorre um resumo, uma sincronização ou uma verificação, a mudança é recusada com uma mensagem: pare o trabalho, ou deixe-o terminar, e mude depois. Também se muda de biblioteca tocando nela em <strong>Configuração › Avançado › Biblioteca › Bibliotecas</strong>; a configuração fica aberta na página Biblioteca, que passa a configurar a biblioteca escolhida.</p>
 
 <p>Para trazer um dispositivo para uma biblioteca, ponha a biblioteca à vista e crie um código em <strong>Configuração › Avançado › Biblioteca › Outro dispositivo</strong>; com várias bibliotecas, a secção indica aquela para que o código convida. Se ler um código de uma biblioteca que este dispositivo não tem, num dispositivo cuja biblioteca à vista já sincroniza, essa biblioteca é acrescentada ao dispositivo e a que tinha mantém-se; na edição gratuita pergunta primeiro e substitui antes a sincronização da biblioteca à vista. Num dispositivo que ainda não sincroniza, mesmo com o endereço do servidor escrito, o código junta-se à biblioteca que já tem, como num primeiro emparelhamento. Se ler um código de uma biblioteca que o dispositivo já tem, volta a ligá-la e muda para ela.</p>
 
@@ -122,7 +121,7 @@
 
 <p>A cópia de segurança e a restauração, e o código de recuperação, atuam sobre a biblioteca à vista: cada biblioteca tem a sua própria chave e, portanto, o seu próprio código de recuperação. Uma restauração produz efeito no arranque seguinte, e essa biblioteca volta então a obter o que foi sincronizado desde a cópia. Os acessos e tokens cifrados que uma cópia pode levar contêm apenas o token de sincronização da primeira biblioteca, seja de que biblioteca for a cópia; o token de outra biblioteca nunca vai para o ficheiro. Numa instalação nova, um código de recuperação traz de volta a primeira biblioteca, <strong>A minha biblioteca</strong>.</p>
 
-<p>A página de emparelhamento do próprio servidor e <strong>Add a device</strong> na janela do SummaReader Sync só funcionam enquanto o servidor tiver uma biblioteca. Com mais, crie o código na aplicação, a partir da biblioteca a que se destina.</p>
+<p>O código do próprio servidor, de <strong>Add this server to a device</strong> na janela do SummaReader Sync ou na sua página web, cria uma biblioteca nova; não junta a nenhuma. Para trazer um dispositivo para uma biblioteca que já sincroniza, crie o código na aplicação, a partir da biblioteca a que se destina.</p>
 
 <h2 id="article-text">Texto dos artigos</h2>
 
@@ -140,7 +139,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.157.0, publicado a 1 de dezembro de 2026.</p>
+  <p>Descreve o SummaReader 0.158.0, publicado a 2 de dezembro de 2026.</p>
 </footer>
 
 </main>
