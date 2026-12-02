@@ -87,9 +87,9 @@
 <li>Stlačte <strong>Začať synchronizovať</strong>. Zapne aj <strong>Nastavenia › Pokročilé › Synchronizácia › Synchronizácia › Držať moje zariadenia v súlade</strong>, ak je vypnuté.</li>
 </ol>
 
-<p>Začať synchronizovať kód spotrebuje: server vytvorí zobrazenú knižnicu pod jej názvom, s týmto zariadením ako prvým, a knižnica sa synchronizuje. Kód je spotrebovaný, nech je odpoveď akákoľvek, takže každá nová knižnica potrebuje nový. Naskenovaný kód patrí svojmu serveru: ak predtým zmeníte adresu na iný server, kód sa zahodí. Server, ktorý na tej istej adrese už drží inú knižnicu tohto zariadenia, kód nepotrebuje: toto zariadenie sa pýta tokenom tej knižnice. Stane sa to len vtedy, keď stlačíte <strong>Začať synchronizovať</strong> alebo <strong>Synchronizovať teraz</strong>, nikdy podľa plánu. Server, ktorý chce kód a nijaký nedostal, povie <em>Tento server potrebuje kód</em> a otvorí skener; po priveľa nesprávnych kódoch na pár minút odmieta. Kód servera pri knižnici, ktorá sa už synchronizuje, je odmietnutý, lebo iba začína novú: ak sa chcete pripojiť ku knižnici, použite kód zo zariadenia v nej. Keď sa knižnica synchronizuje, stránka uvedie jej server a druh: každá synchronizovaná knižnica je zatiaľ medzi <strong>Moje zariadenia</strong>, takže každé zariadenie v nej je vaše. Pod tým <em>Na serveri ako</em> uvádza krátke ID knižnice, prvých osem znakov jej ID na serveri, zapísané ako na stránkach servera, aby ste spoznali, ktorá z knižníc servera to je. Dá sa označiť a skopírovať.</p>
+<p>Začať synchronizovať kód spotrebuje: server vytvorí zobrazenú knižnicu pod jej názvom, s týmto zariadením ako prvým, a knižnica sa synchronizuje. Kód je spotrebovaný, nech je odpoveď akákoľvek, takže každá nová knižnica potrebuje nový. Naskenovaný kód patrí svojmu serveru: ak predtým zmeníte adresu na iný server, kód sa zahodí. Server, ktorý na tej istej adrese už drží inú knižnicu tohto zariadenia, kód nepotrebuje: toto zariadenie sa pýta tokenom tej knižnice. Stane sa to len vtedy, keď stlačíte <strong>Začať synchronizovať</strong> alebo <strong>Synchronizovať teraz</strong>, nikdy podľa plánu. Server, ktorý chce kód a nijaký nedostal, povie <em>Tento server potrebuje kód</em> a otvorí skener; po priveľa nesprávnych kódoch na pár minút odmieta. Kód servera použitý pri knižnici, ktorá sa už synchronizuje, nahradí jej server: stará adresa a token sa zahodia a <strong>Začať synchronizovať</strong> založí knižnicu nanovo na serveri z kódu. Ak sa chcete namiesto toho pripojiť ku knižnici, použite kód zo zariadenia v nej. Keď sa knižnica synchronizuje, stránka uvedie jej server a druh: každá synchronizovaná knižnica je zatiaľ medzi <strong>Moje zariadenia</strong>, takže každé zariadenie v nej je vaše. Pod tým <em>Na serveri ako</em> uvádza krátke ID knižnice, prvých osem znakov jej ID na serveri, zapísané ako na stránkach servera, aby ste spoznali, ktorá z knižníc servera to je. Dá sa označiť a skopírovať.</p>
 
-<p>Server z čias pred jednorazovými kódmi prijme knižnicu iba s adresou, kým nič nedrží, a aplikácia sa ho tak pýta, keď kód nemá. Ak ste namiesto kódu dostali token zariadenia, vložte ho do <strong>Token zariadenia</strong>. Pri prvom spojení so serverom, ktorého kód neniesol odtlačok, aplikácia ukáže odtlačok certifikátu servera: porovnajte ho s tým, ktorý vypísal server, a prijmite ho, iba ak sú rovnaké.</p>
+<p>Server z čias pred jednorazovými kódmi prijme knižnicu iba s adresou, kým nič nedrží, a aplikácia sa ho tak pýta, keď kód nemá. Pri prvom spojení so serverom, ktorého kód neniesol odtlačok, aplikácia ukáže odtlačok certifikátu servera: porovnajte ho s tým, ktorý vypísal server, a prijmite ho, iba ak sú rovnaké.</p>
 
 <h2 id="pairing-a-second-device">Párovanie druhého zariadenia</h2>
 
@@ -139,7 +139,7 @@
   <a href="../privacy.html">Súkromie</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Podmienky</a></p>
-  <p>Opisuje SummaReader 0.159.0, vydané 2. decembra 2026.</p>
+  <p>Opisuje SummaReader 0.160.0, vydané 2. decembra 2026.</p>
 </footer>
 
 </main>
