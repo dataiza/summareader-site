@@ -82,12 +82,12 @@
 <h2 id="connecting-the-first-device">Conectar el primer dispositivo</h2>
 
 <ol>
-<li>En el servidor, pulsa <strong>Add this server to a device</strong> en su ventana o en su página web. Muestra un código QR y el mismo código como texto: la dirección del servidor, la huella de su certificado y un código de un solo uso.</li>
+<li>En el servidor, pulsa <strong>Connect a library</strong> en su ventana o en su página web. Muestra un código QR y el mismo código como texto: la dirección del servidor, la huella de su certificado y un código de un solo uso.</li>
 <li>Abre <strong>Configuración › Avanzado › Biblioteca › Sincronizar esta biblioteca</strong> y, en <strong>O unirse con un código</strong>, escanea o pega el código del servidor. Eso rellena <strong>Dirección del servidor</strong>, confía en el certificado del servidor y guarda el código de un solo uso para el paso siguiente; todavía no se envía nada. En un dispositivo sin cámara también puedes escribir la dirección en <strong>Dirección del servidor</strong> y el código, tal como aparece (<code>ABCD-EFGH</code>), en <strong>Configuración › Avanzado › Biblioteca › Sincronizar esta biblioteca › Código del servidor</strong>. <strong>Encontrarlo en mi red</strong> rellena la dirección de un servidor en la misma red.</li>
 <li>Pulsa <strong>Empezar a sincronizar</strong>. También activa <strong>Configuración › Avanzado › Sincronización › Sincronización › Mantener mis dispositivos al día</strong> si está desactivado.</li>
 </ol>
 
-<p>Empezar a sincronizar gasta el código: el servidor crea la biblioteca a la vista, con su nombre, con este dispositivo como el primero, y la biblioteca se sincroniza. El código queda gastado sea cual sea la respuesta, así que cada biblioteca nueva necesita uno nuevo. Un código escaneado pertenece a su servidor: si antes cambias la dirección a otro servidor, el código se descarta. Un servidor que ya guarda otra biblioteca de este dispositivo, en la misma dirección, no necesita código: este dispositivo pide con el token de esa biblioteca. Ocurre solo cuando pulsas <strong>Empezar a sincronizar</strong> o <strong>Sincronizar ahora</strong>, nunca según un horario. Un servidor que quiere un código y no lo recibió dice <em>Este servidor necesita un código</em> y abre el escáner; tras demasiados códigos incorrectos rechaza durante unos minutos. El código de un servidor en una biblioteca que ya se sincroniza se rechaza, porque solo empieza una: para unirte a una biblioteca, usa un código de un dispositivo que esté en ella. Cuando la biblioteca se sincroniza, la página nombra su servidor y su tipo: toda biblioteca sincronizada está por ahora entre <strong>Mis dispositivos</strong>, así que cada dispositivo en ella es tuyo.</p>
+<p>Empezar a sincronizar gasta el código: el servidor crea la biblioteca a la vista, con su nombre, con este dispositivo como el primero, y la biblioteca se sincroniza. El código queda gastado sea cual sea la respuesta, así que cada biblioteca nueva necesita uno nuevo. Un código escaneado pertenece a su servidor: si antes cambias la dirección a otro servidor, el código se descarta. Un servidor que ya guarda otra biblioteca de este dispositivo, en la misma dirección, no necesita código: este dispositivo pide con el token de esa biblioteca. Ocurre solo cuando pulsas <strong>Empezar a sincronizar</strong> o <strong>Sincronizar ahora</strong>, nunca según un horario. Un servidor que quiere un código y no lo recibió dice <em>Este servidor necesita un código</em> y abre el escáner; tras demasiados códigos incorrectos rechaza durante unos minutos. El código de un servidor en una biblioteca que ya se sincroniza se rechaza, porque solo empieza una: para unirte a una biblioteca, usa un código de un dispositivo que esté en ella. Cuando la biblioteca se sincroniza, la página nombra su servidor y su tipo: toda biblioteca sincronizada está por ahora entre <strong>Mis dispositivos</strong>, así que cada dispositivo en ella es tuyo. Debajo, <em>En el servidor como</em> da el ID corto de la biblioteca, los primeros ocho caracteres de su ID en el servidor, escrito como en las páginas del servidor, para que sepas cuál de las bibliotecas del servidor es. Se puede seleccionar y copiar.</p>
 
 <p>Un servidor anterior a los códigos de un solo uso acepta la biblioteca solo con su dirección mientras no guarda nada, y la app se lo pide así cuando no tiene código. Si te dieron un token de dispositivo en su lugar, pégalo en <strong>Token del dispositivo</strong>. En el primer contacto con un servidor cuyo código no traía huella, la app muestra la huella del certificado del servidor: compárala con la que mostró el servidor y acéptala solo si son iguales.</p>
 
@@ -121,7 +121,7 @@
 
 <p>La copia de seguridad y la restauración, y el código de recuperación, actúan sobre la biblioteca a la vista: cada biblioteca tiene su propia clave y, por tanto, su propio código de recuperación. Una restauración surte efecto en el próximo inicio, y esa biblioteca vuelve a descargar lo sincronizado desde que se hizo la copia. Los accesos y tokens cifrados que puede llevar una copia contienen solo el token de sincronización de la primera biblioteca, sea cual sea la biblioteca de la copia; el token de otra biblioteca nunca va al archivo. En una instalación nueva, un código de recuperación devuelve la primera biblioteca, <strong>Mi biblioteca</strong>.</p>
 
-<p>El código propio del servidor, de <strong>Add this server to a device</strong> en la ventana de SummaReader Sync o en su página web, crea una biblioteca nueva; no une a ninguna. Para llevar un dispositivo a una biblioteca que ya se sincroniza, crea el código en la aplicación, desde la biblioteca a la que corresponde.</p>
+<p>El código propio del servidor, de <strong>Connect a library</strong> en la ventana de SummaReader Sync o en su página web, crea una biblioteca nueva; no une a ninguna. Para llevar un dispositivo a una biblioteca que ya se sincroniza, crea el código en la aplicación, desde la biblioteca a la que corresponde.</p>
 
 <h2 id="article-text">El texto de los artículos</h2>
 
@@ -139,7 +139,7 @@
   <a href="../privacy.html">Privacidad</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Condiciones</a></p>
-  <p>Describe SummaReader 0.158.0, publicado el 2 de diciembre de 2026.</p>
+  <p>Describe SummaReader 0.159.0, publicado el 2 de diciembre de 2026.</p>
 </footer>
 
 </main>

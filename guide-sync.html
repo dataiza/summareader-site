@@ -82,12 +82,12 @@
 <h2 id="connecting-the-first-device">Connecting the first device</h2>
 
 <ol>
-<li>On the server, press <strong>Add this server to a device</strong> in its window or on its web page. It shows a QR code and the same code as text: the server's address, its certificate fingerprint and a one-time code.</li>
+<li>On the server, press <strong>Connect a library</strong> in its window or on its web page. It shows a QR code and the same code as text: the server's address, its certificate fingerprint and a one-time code.</li>
 <li>Open <strong>Configuration › Advanced › Library › Sync this library</strong> and, under <strong>Join with a code</strong>, scan the server's code or paste it. That fills in <strong>Server address</strong>, trusts the server's certificate, and keeps the one-time code for the next step; nothing is sent yet. On a device without a camera you can also type the address into <strong>Server address</strong> and the code, as printed (<code>ABCD-EFGH</code>), into <strong>Configuration › Advanced › Library › Sync this library › Code from the server</strong>. <strong>Find the server on this network</strong> fills in the address of a server on the same network.</li>
 <li>Press <strong>Start syncing</strong>. It also turns on <strong>Configuration › Advanced › Sync › Sync › Sync this device</strong> if it is off.</li>
 </ol>
 
-<p>Start syncing spends the code: the server makes the library in view, under its name, with this device as its first, and the library syncs. The code is spent whatever the answer, so each new library takes a new one. A scanned code belongs to its server: change the address to another server first, and the code is let go. A server that already holds another of this device's libraries, at the same address, needs no code: this device asks with that library's token. It happens only when you press <strong>Start syncing</strong> or <strong>Sync now</strong>, never on a schedule. A server that wants a code and was not given one says <em>This server needs a code</em> and opens the scanner; after too many wrong codes it refuses for a few minutes. A server's code on a library that already syncs is refused, because it only starts one: to join a library, use a code from a device in it. Once the library syncs, the page names its server and its kind: every synced library is among <strong>My devices</strong> for now, so every device in it is one of yours.</p>
+<p>Start syncing spends the code: the server makes the library in view, under its name, with this device as its first, and the library syncs. The code is spent whatever the answer, so each new library takes a new one. A scanned code belongs to its server: change the address to another server first, and the code is let go. A server that already holds another of this device's libraries, at the same address, needs no code: this device asks with that library's token. It happens only when you press <strong>Start syncing</strong> or <strong>Sync now</strong>, never on a schedule. A server that wants a code and was not given one says <em>This server needs a code</em> and opens the scanner; after too many wrong codes it refuses for a few minutes. A server's code on a library that already syncs is refused, because it only starts one: to join a library, use a code from a device in it. Once the library syncs, the page names its server and its kind: every synced library is among <strong>My devices</strong> for now, so every device in it is one of yours. Under it, <em>On the server as</em> gives the library's short ID, the first eight characters of its ID on the server, written as on the server's own pages, so you can tell which of the server's libraries it is. It can be selected and copied.</p>
 
 <p>A server from before one-time codes takes the library with its address alone while it holds nothing yet, and the app asks it that way when it has no code. If you were given a device token instead, paste it into <strong>Device token</strong>. On first contact with a server whose code carried no fingerprint, the app shows the server's certificate fingerprint: compare it with the one the server printed, and accept it only if they are the same.</p>
 
@@ -123,7 +123,7 @@
 
 <p>Backup and restore, and the recovery code, act on the library in view: each library has its own key, and so its own recovery code. A restore takes effect at the next start, and that library then pulls again whatever was synced since the backup was made. The encrypted sign-ins and tokens a backup can carry hold only the first library's sync token, whichever library the backup is of; another library's token never goes into the file. On a fresh install, a recovery code brings back the first library, <strong>My library</strong>.</p>
 
-<p>The server's own code, from <strong>Add this server to a device</strong> in the SummaReader Sync window or on its web page, makes a new library; it does not join one. To bring a device into a library that already syncs, make the code in the app, from the library it is for.</p>
+<p>The server's own code, from <strong>Connect a library</strong> in the SummaReader Sync window or on its web page, makes a new library; it does not join one. To bring a device into a library that already syncs, make the code in the app, from the library it is for.</p>
 
 <h2 id="article-text">Article text</h2>
 
@@ -141,7 +141,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.158.0, published 2 December 2026.</p>
+  <p>Describes SummaReader 0.159.0, published 2 December 2026.</p>
 </footer>
 
 </main>

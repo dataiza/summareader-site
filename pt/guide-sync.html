@@ -82,12 +82,12 @@
 <h2 id="connecting-the-first-device">Ligar o primeiro dispositivo</h2>
 
 <ol>
-<li>No servidor, carregue em <strong>Add this server to a device</strong> na sua janela ou na sua página web. Mostra um código QR e o mesmo código como texto: o endereço do servidor, a impressão digital do seu certificado e um código de uso único.</li>
+<li>No servidor, carregue em <strong>Connect a library</strong> na sua janela ou na sua página web. Mostra um código QR e o mesmo código como texto: o endereço do servidor, a impressão digital do seu certificado e um código de uso único.</li>
 <li>Abra <strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca</strong> e, em <strong>Ou juntar-se com um código</strong>, leia ou cole o código do servidor. Isso preenche <strong>Endereço do servidor</strong>, confia no certificado do servidor e guarda o código de uso único para o passo seguinte; ainda não é enviado nada. Num dispositivo sem câmara também pode escrever o endereço em <strong>Endereço do servidor</strong> e o código, tal como aparece (<code>ABCD-EFGH</code>), em <strong>Configuração › Avançado › Biblioteca › Sincronizar esta biblioteca › Código do servidor</strong>. <strong>Encontrá-lo na minha rede</strong> preenche o endereço de um servidor na mesma rede.</li>
 <li>Prima <strong>Começar a sincronizar</strong>. Também ativa <strong>Configuração › Avançado › Sincronização › Sincronização › Manter os meus dispositivos a par</strong> se estiver desligado.</li>
 </ol>
 
-<p>Começar a sincronizar gasta o código: o servidor cria a biblioteca à vista, com o seu nome, com este dispositivo como o primeiro, e a biblioteca sincroniza. O código fica gasto seja qual for a resposta, por isso cada biblioteca nova precisa de um novo. Um código lido pertence ao seu servidor: se antes mudar o endereço para outro servidor, o código é descartado. Um servidor que já guarda outra biblioteca deste dispositivo, no mesmo endereço, não precisa de código: este dispositivo pede com o token dessa biblioteca. Só acontece quando prime <strong>Começar a sincronizar</strong> ou <strong>Sincronizar agora</strong>, nunca por horário. Um servidor que quer um código e não o recebeu diz <em>Este servidor precisa de um código</em> e abre o leitor; depois de demasiados códigos errados recusa durante uns minutos. O código de um servidor numa biblioteca que já sincroniza é recusado, porque só começa uma: para se juntar a uma biblioteca, use um código de um dispositivo que esteja nela. Quando a biblioteca sincroniza, a página indica o seu servidor e o seu tipo: todas as bibliotecas sincronizadas estão por agora entre <strong>Os meus dispositivos</strong>, por isso cada dispositivo nela é seu.</p>
+<p>Começar a sincronizar gasta o código: o servidor cria a biblioteca à vista, com o seu nome, com este dispositivo como o primeiro, e a biblioteca sincroniza. O código fica gasto seja qual for a resposta, por isso cada biblioteca nova precisa de um novo. Um código lido pertence ao seu servidor: se antes mudar o endereço para outro servidor, o código é descartado. Um servidor que já guarda outra biblioteca deste dispositivo, no mesmo endereço, não precisa de código: este dispositivo pede com o token dessa biblioteca. Só acontece quando prime <strong>Começar a sincronizar</strong> ou <strong>Sincronizar agora</strong>, nunca por horário. Um servidor que quer um código e não o recebeu diz <em>Este servidor precisa de um código</em> e abre o leitor; depois de demasiados códigos errados recusa durante uns minutos. O código de um servidor numa biblioteca que já sincroniza é recusado, porque só começa uma: para se juntar a uma biblioteca, use um código de um dispositivo que esteja nela. Quando a biblioteca sincroniza, a página indica o seu servidor e o seu tipo: todas as bibliotecas sincronizadas estão por agora entre <strong>Os meus dispositivos</strong>, por isso cada dispositivo nela é seu. Por baixo, <em>No servidor como</em> dá o ID curto da biblioteca, os primeiros oito caracteres do seu ID no servidor, escrito como nas páginas do servidor, para saber qual das bibliotecas do servidor é. Pode ser selecionado e copiado.</p>
 
 <p>Um servidor anterior aos códigos de uso único aceita a biblioteca só com o seu endereço enquanto não guarda nada, e a app pede-lho assim quando não tem código. Se lhe deram um token de dispositivo em vez disso, cole-o em <strong>Token do dispositivo</strong>. No primeiro contacto com um servidor cujo código não trazia impressão digital, a app mostra a impressão digital do certificado do servidor: compare-a com a que o servidor mostrou e aceite-a só se forem iguais.</p>
 
@@ -121,7 +121,7 @@
 
 <p>A cópia de segurança e a restauração, e o código de recuperação, atuam sobre a biblioteca à vista: cada biblioteca tem a sua própria chave e, portanto, o seu próprio código de recuperação. Uma restauração produz efeito no arranque seguinte, e essa biblioteca volta então a obter o que foi sincronizado desde a cópia. Os acessos e tokens cifrados que uma cópia pode levar contêm apenas o token de sincronização da primeira biblioteca, seja de que biblioteca for a cópia; o token de outra biblioteca nunca vai para o ficheiro. Numa instalação nova, um código de recuperação traz de volta a primeira biblioteca, <strong>A minha biblioteca</strong>.</p>
 
-<p>O código do próprio servidor, de <strong>Add this server to a device</strong> na janela do SummaReader Sync ou na sua página web, cria uma biblioteca nova; não junta a nenhuma. Para trazer um dispositivo para uma biblioteca que já sincroniza, crie o código na aplicação, a partir da biblioteca a que se destina.</p>
+<p>O código do próprio servidor, de <strong>Connect a library</strong> na janela do SummaReader Sync ou na sua página web, cria uma biblioteca nova; não junta a nenhuma. Para trazer um dispositivo para uma biblioteca que já sincroniza, crie o código na aplicação, a partir da biblioteca a que se destina.</p>
 
 <h2 id="article-text">Texto dos artigos</h2>
 
@@ -139,7 +139,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.158.0, publicado a 2 de dezembro de 2026.</p>
+  <p>Descreve o SummaReader 0.159.0, publicado a 2 de dezembro de 2026.</p>
 </footer>
 
 </main>
