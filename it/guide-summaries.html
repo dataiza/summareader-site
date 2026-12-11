@@ -67,6 +67,8 @@
 
 <p><strong>Configurazione › Avanzate › Server LLM › Server LLM › Modello.</strong> <strong>Recupera i modelli</strong> elenca tutto ciò che offre il server, senza dire quali sappiano riassumere. Sotto l’indirizzo, un server che ha un modello provato (oggi solo Ollama Cloud, <strong>gemma4:31b</strong>) lo mostra sotto <strong>Ha funzionato nel test</strong>, con il giorno in cui è stato provato. È un’affermazione su quel giorno, non una raccomandazione, e il servizio può essere cambiato da allora. L’app ricorda anche, solo su questo dispositivo (non si sincronizza), che cosa è successo con ogni modello su ogni server: <strong>funziona qui</strong> dopo un riassunto finito (il solo pulsante <strong>Prova</strong> non lo imposta), <strong>prima ragiona</strong> per un modello che ragiona prima di rispondere, e <strong>ha risposto 400</strong> quando il server ha detto che il modello non si può usare per la chat, con il motivo che ha dato. I modelli che hanno funzionato stanno in cima all’elenco, e uno che ha risposto 400 sta in fondo ed è in grigio. Nessun modello è nascosto, e uno in grigio si può comunque scegliere.</p>
 
+<p><strong>Configurazione › Avanzate › Server LLM › Server LLM › Prezzo in ingresso</strong> e <strong>Prezzo in uscita</strong> sono quanto costa il modello, in dollari USA per milione di token, come li indica il tuo fornitore. L’app li usa solo quando il server non indica quanto è costata una chiamata; OpenRouter lo indica, e la sua cifra resta. Un riassunto viene calcolato sui token che il server indica, quindi un server che non ne indica nessuno lascia il riassunto senza costo. I prezzi appartengono all’indirizzo e al modello per cui sono stati scritti: scegli un altro modello e i campi restano vuoti finché non scrivi i suoi prezzi, e tornando al primo modello tornano i suoi. Un campo vuoto vuol dire che non si mostra alcun costo, non che il modello sia gratis. Un prezzo vale solo per i riassunti fatti dopo averlo scritto; quelli precedenti restano senza costo.</p>
+
 <p>Un modello Gemma 4 E2B o E4B in un file GGUF porta con sé un piccolo file di supporto, circa 60 MB, che indovina le parole successive perché il modello le verifichi. Con questo, llama.cpp scrive i riassunti più in fretta; i riassunti possono differire un poco nella formulazione da quelli che il modello scrive senza. Viene scaricato alla fine del download del modello, conservato accanto al modello, e viene eliminato con l’ultimo modello della sua dimensione. Un modello scaricato prima di questa versione lo riceve da solo quando l’app si avvia su una connessione non a consumo; fino ad allora il modello gira senza.</p>
 
 <p><strong>Configurazione › Avanzate › Modello sul dispositivo › Questo hardware</strong> mostra il processore, la GPU, quanta memoria hanno e usano il dispositivo e la sua GPU, e quanta ne occupa SummaReader, riletti ogni tre secondi; <strong>Copia</strong> li mette negli appunti. Quale modello e quale finestra di contesto ci stanno dipende da questi numeri.</p>
@@ -150,7 +152,7 @@
   <a href="../privacy.html">Privacy</a> ·
   <a href="../eula.html">Licenza</a> ·
   <a href="../terms.html">Termini</a></p>
-  <p>Descrive SummaReader 0.164.0, pubblicato il 4 dicembre 2026.</p>
+  <p>Descrive SummaReader 0.165.0, pubblicato il 11 dicembre 2026.</p>
 </footer>
 
 </main>

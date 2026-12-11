@@ -67,6 +67,8 @@
 
 <p><strong>Configuración › Avanzado › Servidor LLM › Servidor LLM › Modelo.</strong> <strong>Traer los modelos</strong> lista todo lo que ofrece el servidor, sin decir cuáles pueden resumir. Bajo la dirección, un servidor que tiene un modelo probado (hoy solo Ollama Cloud, <strong>gemma4:31b</strong>) lo muestra bajo <strong>Funcionó al probarlo</strong>, con el día en que se probó. Es una afirmación sobre ese día, no una recomendación, y el servicio puede haber cambiado desde entonces. La aplicación también recuerda, solo en este dispositivo (no se sincroniza), lo que pasó con cada modelo en cada servidor: <strong>funciona aquí</strong> tras un resumen terminado (el botón <strong>Probar</strong> por sí solo no lo marca), <strong>piensa primero</strong> en un modelo que razona antes de responder, y <strong>respondió 400</strong> cuando el servidor dijo que el modelo no sirve para chat, con el motivo que dio. Los modelos que funcionaron salen primero, y uno que respondió 400 sale el último y en gris. Ningún modelo se oculta, y uno en gris todavía se puede elegir.</p>
 
+<p><strong>Configuración › Avanzado › Servidor LLM › Servidor LLM › Precio de entrada</strong> y <strong>Precio de salida</strong> son lo que cuesta el modelo, en dólares estadounidenses por millón de tokens, tal como lo publica tu proveedor. La app los usa solo cuando el servidor no informa de lo que costó una llamada; OpenRouter sí lo hace, y se conserva su propia cifra. Un resumen se calcula con los tokens que informa el servidor, así que un servidor que no informa de ninguno deja el resumen sin coste. Los precios pertenecen a la dirección y al modelo para los que se escribieron: elige otro modelo y los campos quedan vacíos hasta que escribas sus precios, y al volver al primer modelo vuelven sus precios. Un campo vacío significa que no se muestra coste, no que el modelo sea gratis. Un precio vale solo para los resúmenes hechos después de escribirlo; los anteriores se quedan sin coste.</p>
+
 <p>Un modelo Gemma 4 E2B o E4B en un archivo GGUF trae después de sí un pequeño archivo auxiliar, de unos 60 MB, que adivina las palabras siguientes para que el modelo las compruebe. Con él, llama.cpp escribe los resúmenes más rápido; los resúmenes pueden diferir un poco en la redacción de lo que el modelo escribe sin él. Se descarga al final de la descarga del modelo, se guarda junto al modelo y se borra con el último modelo de su tamaño. Un modelo descargado antes de esta versión lo recibe por sí solo cuando la aplicación arranca con una conexión sin límite; hasta entonces el modelo funciona sin él.</p>
 
 <p><strong>Configuración › Avanzado › Modelo en el dispositivo › Este hardware</strong> muestra el procesador, la GPU, cuánta memoria tienen y usan el dispositivo y su GPU, y cuánta ocupa SummaReader, leído de nuevo cada tres segundos; <strong>Copiar</strong> lo pone en el portapapeles. Qué modelo y qué ventana de contexto caben depende de estas cifras.</p>
@@ -150,7 +152,7 @@
   <a href="../privacy.html">Privacidad</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Condiciones</a></p>
-  <p>Describe SummaReader 0.164.0, publicado el 4 de diciembre de 2026.</p>
+  <p>Describe SummaReader 0.165.0, publicado el 11 de diciembre de 2026.</p>
 </footer>
 
 </main>

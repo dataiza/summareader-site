@@ -67,6 +67,8 @@
 
 <p><strong>Configuration › Advanced › LLM server › LLM server › Model.</strong> <strong>Fetch models</strong> lists everything the server offers, with no word on which of them can summarize. Under the address, a server that has a tested pick (today only Ollama Cloud, <strong>gemma4:31b</strong>) shows it under <strong>Worked when tested</strong>, with the day it was tried. That is a statement about that day, not a recommendation, and the service may have changed since. The app also remembers, on this device only (it does not sync), what happened with each model on each server: <strong>worked here</strong> after a finished summary (the <strong>Test</strong> button alone does not set it), <strong>thinks first</strong> for a model that reasons before it answers, and <strong>answered 400</strong> when the server said the model cannot be used for chat, with the reason it gave. Models that worked are listed first, and a model that answered 400 is listed last and greyed. No model is hidden, and a greyed one can still be chosen.</p>
 
+<p><strong>Configuration › Advanced › LLM server › LLM server › Price in</strong> and <strong>Price out</strong> are what the model costs, in US dollars per million tokens, as your provider lists them. The app uses them only when the server does not report what a call cost; OpenRouter does, and its own figure is kept. A summary is priced from the numbers of tokens the server reports, so a server that reports none leaves the summary without a cost. The prices belong to the address and model they were typed for: choose another model and the fields are empty until you type its prices, and choosing the first model again brings its prices back. An empty field means no cost is shown, not that the model is free. A price counts only for summaries made after you type it; older summaries keep no cost.</p>
+
 <p>A Gemma 4 E2B or E4B model in a GGUF file brings a small helper file after it, about 60 MB, which guesses the next words for the model to check. With it, llama.cpp writes summaries faster; the summaries can differ a little in wording from what the model writes without it. It is downloaded at the end of the model's download and kept beside the model, and it is deleted with the last model of its size. A model downloaded before this version gets it on its own when the app starts on a connection that is not metered; until then the model runs without it.</p>
 
 <p><strong>Configuration › Advanced › On-device model › This device</strong> shows the processor, the GPU, how much memory the device and its GPU have and use, and how much SummaReader holds, read again every three seconds; <strong>Copy</strong> puts it on the clipboard. Which model and context window fit depends on these numbers.</p>
@@ -150,7 +152,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.164.0, published 4 December 2026.</p>
+  <p>Describes SummaReader 0.165.0, published 11 December 2026.</p>
 </footer>
 
 </main>

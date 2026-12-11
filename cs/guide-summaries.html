@@ -67,6 +67,8 @@
 
 <p><strong>Nastavení › Pokročilé › LLM server › LLM server › Model.</strong> <strong>Načíst modely</strong> vypíše vše, co server nabízí, bez zmínky o tom, které z modelů umějí shrnovat. Pod adresou server s vyzkoušeným modelem (dnes jen Ollama Cloud, <strong>gemma4:31b</strong>) ukáže tento model pod <strong>Fungovalo při zkoušce</strong> s dnem, kdy se zkoušel. To je výpověď o onom dni, ne doporučení, a služba se od té doby mohla změnit. Aplikace si také pamatuje, jen v tomto zařízení (nesynchronizuje se), co se s každým modelem na každém serveru stalo: <strong>funguje zde</strong> po dokončeném shrnutí (samotné tlačítko <strong>Otestovat</strong> to nenastaví), <strong>nejdřív přemýšlí</strong> u modelu, který před odpovědí uvažuje, a <strong>odpověděl 400</strong>, když server řekl, že model nelze k chatu použít, s uvedeným důvodem. Modely, které fungovaly, jsou v seznamu první, model, který odpověděl 400, je poslední a zešedlý. Žádný model se neskrývá a zešedlý lze také vybrat.</p>
 
+<p><strong>Nastavení › Pokročilé › LLM server › LLM server › Cena vstupu</strong> a <strong>Cena výstupu</strong> jsou ceny modelu v amerických dolarech za milion tokenů, jak je uvádí váš poskytovatel. Aplikace je použije, jen když server sám neuvede, kolik volání stálo; OpenRouter to uvádí a jeho vlastní částka zůstává. Shrnutí se ocení podle počtu tokenů, které uvede server, takže server, který žádné neuvede, nechá shrnutí bez ceny. Ceny patří k adrese a modelu, pro které byly zadány: zvolte jiný model a pole jsou prázdná, dokud nezadáte jeho ceny; po návratu k prvnímu modelu se jeho ceny vrátí. Prázdné pole znamená, že se cena neukáže, ne že je model zdarma. Cena platí jen pro shrnutí vytvořená po jejím zadání; starší shrnutí zůstanou bez ceny.</p>
+
 <p>Model Gemma 4 E2B nebo E4B v souboru GGUF si s sebou přináší malý pomocný soubor, asi 60 MB, který hádá další slova, aby je model ověřil. S ním píše llama.cpp shrnutí rychleji; shrnutí se mohou od toho, co model napíše bez něj, trochu lišit ve formulaci. Stáhne se na konci stahování modelu, uchovává se vedle modelu a smaže se spolu s posledním modelem své velikosti. Model stažený před touto verzí ho dostane sám, když se aplikace spustí na neomezeném připojení; do té doby model běží bez něj.</p>
 
 <p><strong>Nastavení › Pokročilé › Model v zařízení › Tento hardware</strong> ukazuje procesor, GPU, kolik paměti má a používá zařízení a jeho GPU a kolik jí drží SummaReader, znovu načteno každé tři sekundy; <strong>Kopírovat</strong> to vloží do schránky. Jaký model a jaké kontextové okno se vejdou, závisí na těchto číslech.</p>
@@ -150,7 +152,7 @@
   <a href="../privacy.html">Soukromí</a> ·
   <a href="../eula.html">Licence</a> ·
   <a href="../terms.html">Podmínky</a></p>
-  <p>Popisuje SummaReader 0.164.0, vydáno 4. prosince 2026.</p>
+  <p>Popisuje SummaReader 0.165.0, vydáno 11. prosince 2026.</p>
 </footer>
 
 </main>

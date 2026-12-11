@@ -67,6 +67,8 @@
 
 <p><strong>Konfiguration › Erweitert › LLM-Server › LLM-Server › Modell.</strong> <strong>Modelle abrufen</strong> listet alles auf, was der Server anbietet, ohne ein Wort dazu, welche davon zusammenfassen können. Unter der Adresse zeigt ein Server mit einem getesteten Modell (heute nur Ollama Cloud, <strong>gemma4:31b</strong>) dieses unter <strong>Funktionierte beim Test</strong>, mit dem Tag, an dem es ausprobiert wurde. Das ist eine Aussage über diesen Tag, keine Empfehlung, und der Dienst kann sich seitdem geändert haben. Die App merkt sich außerdem, nur auf diesem Gerät (es wird nicht synchronisiert), was mit jedem Modell auf jedem Server geschah: <strong>funktioniert hier</strong> nach einer fertigen Zusammenfassung (die Schaltfläche <strong>Prüfen</strong> allein setzt es nicht), <strong>denkt zuerst nach</strong> bei einem Modell, das vor der Antwort überlegt, und <strong>antwortete 400</strong>, wenn der Server sagte, das Modell lasse sich nicht für Chat verwenden, samt dem genannten Grund. Modelle, die funktioniert haben, stehen zuerst in der Liste, ein Modell, das mit 400 geantwortet hat, steht zuletzt und ist ausgegraut. Kein Modell wird versteckt, und ein ausgegrautes lässt sich trotzdem wählen.</p>
 
+<p><strong>Konfiguration › Erweitert › LLM-Server › LLM-Server › Preis Eingabe</strong> und <strong>Preis Ausgabe</strong> sind die Preise des Modells in US-Dollar pro Million Tokens, wie Ihr Anbieter sie nennt. Die App nutzt sie nur, wenn der Server nicht selbst meldet, was ein Aufruf gekostet hat; OpenRouter meldet es, und dessen eigener Betrag bleibt. Eine Zusammenfassung wird nach den Token-Zahlen berechnet, die der Server meldet, ein Server, der keine meldet, lässt sie also ohne Kosten. Die Preise gehören zu der Adresse und dem Modell, für die sie eingegeben wurden: Wählen Sie ein anderes Modell, sind die Felder leer, bis Sie dessen Preise eingeben, und mit dem ersten Modell kommen seine Preise zurück. Ein leeres Feld heißt, dass keine Kosten gezeigt werden, nicht, dass das Modell kostenlos ist. Ein Preis gilt nur für Zusammenfassungen, die nach seiner Eingabe entstehen; ältere bleiben ohne Kosten.</p>
+
 <p>Ein Gemma-4-E2B- oder -E4B-Modell in einer GGUF-Datei bringt eine kleine Hilfsdatei mit, etwa 60 MB, die die nächsten Wörter rät, damit das Modell sie prüft. Mit ihr schreibt llama.cpp Zusammenfassungen schneller; die Zusammenfassungen können in der Formulierung ein wenig von dem abweichen, was das Modell ohne sie schreibt. Sie wird am Ende des Downloads des Modells geladen, neben dem Modell aufbewahrt und mit dem letzten Modell ihrer Größe gelöscht. Ein Modell, das vor dieser Version heruntergeladen wurde, bekommt sie von selbst, wenn die App in einem nicht getakteten Netz startet; bis dahin läuft das Modell ohne sie.</p>
 
 <p><strong>Konfiguration › Erweitert › Modell auf dem Gerät › Diese Hardware</strong> zeigt den Prozessor, die GPU, wie viel Speicher das Gerät und seine GPU haben und nutzen und wie viel SummaReader belegt, alle drei Sekunden neu gelesen; <strong>Kopieren</strong> legt es in die Zwischenablage. Welches Modell und welches Kontextfenster passen, hängt von diesen Zahlen ab.</p>
@@ -150,7 +152,7 @@
   <a href="../privacy.html">Datenschutz</a> ·
   <a href="../eula.html">Lizenz</a> ·
   <a href="../terms.html">Bedingungen</a></p>
-  <p>Beschreibt SummaReader 0.164.0, veröffentlicht am 4. Dezember 2026.</p>
+  <p>Beschreibt SummaReader 0.165.0, veröffentlicht am 11. Dezember 2026.</p>
 </footer>
 
 </main>
