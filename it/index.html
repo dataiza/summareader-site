@@ -49,7 +49,7 @@
 <h1>SummaReader</h1>
 
 <p class="lede">Un lettore che raccoglie ciò che segui — feed, articoli,
-YouTube, Mastodon, Nostr —, lo riassume e mantiene il risultato uguale su
+YouTube, PeerTube, Mastodon, Nostr, Telegram —, lo riassume e mantiene il risultato uguale su
 tutti i tuoi dispositivi.</p>
 
 <ul class="claims">
@@ -58,7 +58,7 @@ tutti i tuoi dispositivi.</p>
   <li>I riassunti si fanno su questo dispositivo per impostazione predefinita,
   una volta scaricato un modello. Puoi invece indirizzarli al tuo server o a
   un'API cloud, e allora il testo dell'articolo va lì. Anche altre cose si
-  collegano all'esterno — il renderer nascosto delle pagine, Hugging Face, il
+  collegano all'esterno — il renderer nascosto delle pagine, Hugging Face, il download dei modelli da un indirizzo che indichi, il
   controllo degli aggiornamenti, il backup di sistema del telefono, i server
   locali — e l'<a href="../privacy.html">informativa sulla privacy</a> le
   elenca tutte.</li>
@@ -76,7 +76,7 @@ Non sono funzioni mancanti; derivano dal primo punto.</p>
   </a>
   <figcaption>La finestra principale. Le schermate sono della versione Linux
   con il tema chiaro, su una libreria dimostrativa — che include una fonte
-  Nostr, l'unica cosa qui sotto che non funziona ancora.</figcaption>
+  Nostr.</figcaption>
 </figure>
 
 <h2>Che cosa puoi incollare</h2>
@@ -89,9 +89,13 @@ incolla un indirizzo. Succede la cosa giusta:</p>
   <thead><tr><th>Incolli</th><th>Diventa</th></tr></thead>
   <tbody>
     <tr><td>L'indirizzo di un feed (<code>…/feed.xml</code>, <code>…/rss</code>)</td><td>Un feed</td></tr>
-    <tr><td>La home page di un sito</td><td>Un feed, se la pagina ne indica uno</td></tr>
-    <tr><td>L'indirizzo di un canale o di un video YouTube</td><td>Quel canale</td></tr>
+    <tr><td>La home page di un sito</td><td>La pagina stessa, conservata una volta; l'app offre di seguirne il feed, se la pagina ne indica uno</td></tr>
+    <tr><td>L'indirizzo di un canale o di una playlist YouTube</td><td>Quel canale o quella playlist</td></tr>
+    <tr><td>L'indirizzo di un video YouTube</td><td>Il video, conservato una volta</td></tr>
     <tr><td>Un account Mastodon (<code>@name@server</code>)</td><td>I post di quell'account</td></tr>
+    <tr><td>Un canale, account o playlist PeerTube</td><td>Quel canale, account o quella playlist</td></tr>
+    <tr><td>Un profilo Nostr (<code>npub…</code>, <code>nprofile…</code>)</td><td>Gli articoli e le note di quell'autore</td></tr>
+    <tr><td>Un canale Telegram (<code>t.me/…</code>)</td><td>I post di quel canale</td></tr>
     <tr><td>Qualsiasi altra pagina</td><td>La pagina stessa, conservata una volta</td></tr>
   </tbody>
 </table>
@@ -159,19 +163,18 @@ diversi motivi e solo uno significa che qualcosa è stato eliminato.</p>
 <table>
   <tbody>
     <tr><td>Archiviazione, URL canonici, identità</td><td>funziona</td></tr>
-    <tr><td>Acquisizione: RSS/Atom, web, YouTube, Mastodon</td><td>funziona</td></tr>
-    <tr><td>Nostr</td><td><strong>non ancora</strong> — parser degli eventi scritto, nessun trasporto via relay</td></tr>
+    <tr><td>Acquisizione: RSS/Atom, web, YouTube, PeerTube, Mastodon, Nostr, Telegram</td><td>funziona</td></tr>
     <tr><td>Lettura, salvataggio, ricerca, fonti, impostazioni</td><td>funziona</td></tr>
     <tr><td>Conservazione e notifiche locali</td><td>funziona</td></tr>
     <tr><td>Riassunti, download del modello sul dispositivo</td><td>funziona</td></tr>
     <tr><td>Cifratura, chiavi, abbinamento, recupero</td><td>funziona</td></tr>
     <tr><td>Sincronizzazione: elementi, stato di lettura, riassunti, evidenziazioni, testo degli articoli, immagini del titolo</td><td>funziona</td></tr>
-    <tr><td>Sincronizzazione delle fonti e dei loro gruppi</td><td>funziona</td></tr>
+    <tr><td>Sincronizzazione delle fonti, dei loro gruppi e degli elenchi; tra le versioni Premium anche di etichette e regole</td><td>funziona</td></tr>
     <tr><td>Linux</td><td>si compila e funziona</td></tr>
     <tr><td>Android</td><td>si compila, si installa e funziona; le condivisioni da altre app arrivano</td></tr>
     <tr><td>iOS</td><td>si compila; in test tramite TestFlight</td></tr>
     <tr><td>macOS</td><td>si compila; in test tramite TestFlight</td></tr>
-    <tr><td>Windows</td><td>non compilato</td></tr>
+    <tr><td>Windows</td><td>l'edizione gratuita viene compilata e pubblicata; Premium non è disponibile</td></tr>
   </tbody>
 </table>
 </div>

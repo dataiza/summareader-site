@@ -49,7 +49,7 @@
 <h1>SummaReader</h1>
 
 <p class="lede">Un lector que trae lo que sigues — feeds, artículos, YouTube,
-Mastodon, Nostr —, lo resume y mantiene el resultado igual en todos tus
+PeerTube, Mastodon, Nostr, Telegram —, lo resume y mantiene el resultado igual en todos tus
 dispositivos.</p>
 
 <ul class="claims">
@@ -58,7 +58,7 @@ dispositivos.</p>
   <li>Los resúmenes se hacen en este dispositivo por defecto, en cuanto
   descargas un modelo. Puedes enviarlos a tu propio servidor o a una API en
   la nube, y entonces el texto del artículo va allí. Otras cosas también se
-  conectan al exterior — el renderizador oculto de páginas, Hugging Face, la
+  conectan al exterior — el renderizador oculto de páginas, Hugging Face, la descarga de modelos desde una dirección que indicas, la
   comprobación de actualizaciones, la copia de seguridad del sistema del
   teléfono, los servidores locales — y la
   <a href="../privacy.html">política de privacidad</a> las enumera
@@ -77,7 +77,7 @@ No son funciones que falten; se deducen del primer punto.</p>
   </a>
   <figcaption>La ventana principal. Las capturas son de la versión de Linux
   con el tema claro, sobre una biblioteca de demostración — que incluye una
-  fuente de Nostr, lo único de abajo que aún no funciona.</figcaption>
+  fuente de Nostr.</figcaption>
 </figure>
 
 <h2>Qué puedes pegar</h2>
@@ -90,9 +90,13 @@ dirección. Pasa lo que tiene que pasar:</p>
   <thead><tr><th>Pegas</th><th>Se convierte en</th></tr></thead>
   <tbody>
     <tr><td>La dirección de un feed (<code>…/feed.xml</code>, <code>…/rss</code>)</td><td>Un feed</td></tr>
-    <tr><td>La página de inicio de un sitio</td><td>Un feed, si la página lo anuncia</td></tr>
-    <tr><td>La dirección de un canal o vídeo de YouTube</td><td>Ese canal</td></tr>
+    <tr><td>La página de inicio de un sitio</td><td>La propia página, guardada una vez; la app ofrece seguir su feed, si la página lo anuncia</td></tr>
+    <tr><td>La dirección de un canal o lista de reproducción de YouTube</td><td>Ese canal o lista</td></tr>
+    <tr><td>La dirección de un vídeo de YouTube</td><td>El vídeo, guardado una vez</td></tr>
     <tr><td>Una cuenta de Mastodon (<code>@name@server</code>)</td><td>Las publicaciones de esa cuenta</td></tr>
+    <tr><td>Un canal, cuenta o lista de reproducción de PeerTube</td><td>Ese canal, cuenta o lista</td></tr>
+    <tr><td>Un perfil de Nostr (<code>npub…</code>, <code>nprofile…</code>)</td><td>Los artículos y notas de ese autor</td></tr>
+    <tr><td>Un canal de Telegram (<code>t.me/…</code>)</td><td>Las publicaciones de ese canal</td></tr>
     <tr><td>Cualquier otra página</td><td>La propia página, guardada una vez</td></tr>
   </tbody>
 </table>
@@ -161,19 +165,18 @@ varias razones y solo una significa que se borró algo.</p>
 <table>
   <tbody>
     <tr><td>Almacenamiento, URL canónicas, identidad</td><td>funciona</td></tr>
-    <tr><td>Ingesta: RSS/Atom, web, YouTube, Mastodon</td><td>funciona</td></tr>
-    <tr><td>Nostr</td><td><strong>aún no</strong> — analizador de eventos escrito, sin transporte por relay</td></tr>
+    <tr><td>Ingesta: RSS/Atom, web, YouTube, PeerTube, Mastodon, Nostr, Telegram</td><td>funciona</td></tr>
     <tr><td>Lectura, guardado, búsqueda, fuentes, ajustes</td><td>funciona</td></tr>
     <tr><td>Retención y notificaciones locales</td><td>funciona</td></tr>
     <tr><td>Resúmenes, descarga del modelo al dispositivo</td><td>funciona</td></tr>
     <tr><td>Cifrado, claves, emparejamiento, recuperación</td><td>funciona</td></tr>
     <tr><td>Sincronización: elementos, estado de lectura, resúmenes, subrayados, texto de artículos, imágenes de portada</td><td>funciona</td></tr>
-    <tr><td>Sincronización de fuentes y sus grupos</td><td>funciona</td></tr>
+    <tr><td>Sincronización de fuentes, sus grupos y listas; entre versiones Premium, también etiquetas y reglas</td><td>funciona</td></tr>
     <tr><td>Linux</td><td>se compila y funciona</td></tr>
     <tr><td>Android</td><td>se compila, se instala y funciona; lo compartido desde otras apps llega</td></tr>
     <tr><td>iOS</td><td>se compila; en pruebas a través de TestFlight</td></tr>
     <tr><td>macOS</td><td>se compila; en pruebas a través de TestFlight</td></tr>
-    <tr><td>Windows</td><td>no se compila</td></tr>
+    <tr><td>Windows</td><td>la edición gratuita se compila y se publica; Premium no está disponible</td></tr>
   </tbody>
 </table>
 </div>

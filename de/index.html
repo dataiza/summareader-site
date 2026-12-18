@@ -49,7 +49,7 @@
 <h1>SummaReader</h1>
 
 <p class="lede">Ein Reader, der abruft, was Sie verfolgen — Feeds, Artikel,
-YouTube, Mastodon, Nostr —, es zusammenfasst und das Ergebnis auf allen Ihren
+YouTube, PeerTube, Mastodon, Nostr, Telegram —, es zusammenfasst und das Ergebnis auf allen Ihren
 Geräten gleich hält.</p>
 
 <ul class="claims">
@@ -59,7 +59,7 @@ Geräten gleich hält.</p>
   ein Modell laden. Sie können sie stattdessen an Ihren eigenen Server oder
   eine Cloud-API schicken; dann geht der Text des Artikels dorthin. Auch
   anderes verbindet sich nach außen — der unsichtbare Seiten-Renderer,
-  Hugging Face, die Update-Prüfung, die Systemsicherung des Telefons, die
+  Hugging Face, der Modell-Download von einer Adresse Ihrer Wahl, die Update-Prüfung, die Systemsicherung des Telefons, die
   lokalen Server —, und die <a href="../privacy.html">Datenschutzerklärung</a>
   nennt sie alle.</li>
   <li>Die Synchronisierung ist Ende-zu-Ende-verschlüsselt: Der Server hält
@@ -76,8 +76,7 @@ ersten Punkt.</p>
          alt="Das Hauptfenster: links ein Regal mit Quellen, in der Mitte eine Artikelliste mit Zusammenfassungen unter jedem Titel und daneben der geöffnete Artikel.">
   </a>
   <figcaption>Das Hauptfenster. Die Bildschirmfotos zeigen die Linux-Version
-  im hellen Design mit einer Demo-Bibliothek — darin eine Nostr-Quelle, das
-  Einzige unten, was noch nicht funktioniert.</figcaption>
+  im hellen Design mit einer Demo-Bibliothek — darin eine Nostr-Quelle.</figcaption>
 </figure>
 
 <h2>Was Sie einfügen können</h2>
@@ -90,9 +89,13 @@ fügen Sie eine Adresse ein. Es passiert das Richtige:</p>
   <thead><tr><th>Sie fügen ein</th><th>Daraus wird</th></tr></thead>
   <tbody>
     <tr><td>Eine Feed-Adresse (<code>…/feed.xml</code>, <code>…/rss</code>)</td><td>Ein Feed</td></tr>
-    <tr><td>Die Startseite einer Website</td><td>Ein Feed, wenn die Seite einen anbietet</td></tr>
-    <tr><td>Eine YouTube-Kanal- oder Videoadresse</td><td>Dieser Kanal</td></tr>
+    <tr><td>Die Startseite einer Website</td><td>Die Seite selbst, einmal gespeichert; die App bietet an, ihrem Feed zu folgen, wenn die Seite einen anbietet</td></tr>
+    <tr><td>Eine YouTube-Kanal- oder Playlist-Adresse</td><td>Dieser Kanal oder diese Playlist</td></tr>
+    <tr><td>Eine YouTube-Videoadresse</td><td>Das Video, einmal gespeichert</td></tr>
     <tr><td>Ein Mastodon-Konto (<code>@name@server</code>)</td><td>Die Beiträge dieses Kontos</td></tr>
+    <tr><td>Ein PeerTube-Kanal, -Konto oder eine -Playlist</td><td>Dieser Kanal, dieses Konto oder diese Playlist</td></tr>
+    <tr><td>Ein Nostr-Profil (<code>npub…</code>, <code>nprofile…</code>)</td><td>Die Artikel und kurzen Beiträge dieses Autors</td></tr>
+    <tr><td>Ein Telegram-Kanal (<code>t.me/…</code>)</td><td>Die Beiträge dieses Kanals</td></tr>
     <tr><td>Jede andere Seite</td><td>Die Seite selbst, einmal gespeichert</td></tr>
   </tbody>
 </table>
@@ -161,19 +164,18 @@ sein, und nur einer davon bedeutet, dass etwas gelöscht wurde.</p>
 <table>
   <tbody>
     <tr><td>Speicher, kanonische URLs, Identität</td><td>funktioniert</td></tr>
-    <tr><td>Abruf: RSS/Atom, Web, YouTube, Mastodon</td><td>funktioniert</td></tr>
-    <tr><td>Nostr</td><td><strong>noch nicht</strong> — Ereignis-Parser geschrieben, kein Relay-Transport</td></tr>
+    <tr><td>Abruf: RSS/Atom, Web, YouTube, PeerTube, Mastodon, Nostr, Telegram</td><td>funktioniert</td></tr>
     <tr><td>Lesen, Speichern, Suche, Quellen, Einstellungen</td><td>funktioniert</td></tr>
     <tr><td>Aufbewahrung und lokale Benachrichtigungen</td><td>funktioniert</td></tr>
     <tr><td>Zusammenfassung, Modell-Download aufs Gerät</td><td>funktioniert</td></tr>
     <tr><td>Verschlüsselung, Schlüssel, Kopplung, Wiederherstellung</td><td>funktioniert</td></tr>
     <tr><td>Sync: Einträge, Lesestatus, Zusammenfassungen, Markierungen, Artikeltext, Titelbilder</td><td>funktioniert</td></tr>
-    <tr><td>Sync von Quellen und ihren Gruppen</td><td>funktioniert</td></tr>
+    <tr><td>Sync von Quellen, ihren Gruppen und Listen; zwischen Premium-Versionen auch von Schlagwörtern und Regeln</td><td>funktioniert</td></tr>
     <tr><td>Linux</td><td>wird gebaut und läuft</td></tr>
     <tr><td>Android</td><td>wird gebaut, installiert und läuft; Teilen aus anderen Apps kommt an</td></tr>
     <tr><td>iOS</td><td>wird gebaut; im Test über TestFlight</td></tr>
     <tr><td>macOS</td><td>wird gebaut; im Test über TestFlight</td></tr>
-    <tr><td>Windows</td><td>nicht gebaut</td></tr>
+    <tr><td>Windows</td><td>die kostenlose Edition wird gebaut und veröffentlicht; Premium gibt es dafür nicht</td></tr>
   </tbody>
 </table>
 </div>

@@ -49,7 +49,7 @@
 <h1>SummaReader</h1>
 
 <p class="lede">Um leitor que recolhe o que segue — feeds, artigos, YouTube,
-Mastodon, Nostr —, o resume e mantém o resultado igual em todos os seus
+PeerTube, Mastodon, Nostr, Telegram —, o resume e mantém o resultado igual em todos os seus
 dispositivos.</p>
 
 <ul class="claims">
@@ -59,7 +59,7 @@ dispositivos.</p>
   transferir um modelo. Pode, em vez disso, apontá-los para o seu próprio
   servidor ou para uma API na nuvem, e então o texto do artigo vai para lá.
   Outras coisas também se ligam ao exterior — o renderizador oculto de
-  páginas, o Hugging Face, a verificação de atualizações, a cópia de segurança
+  páginas, o Hugging Face, a transferência de modelos a partir de um endereço que indicar, a verificação de atualizações, a cópia de segurança
   do sistema do telefone, os servidores locais — e a
   <a href="../privacy.html">política de privacidade</a> enumera-as
   todas.</li>
@@ -77,7 +77,7 @@ são funcionalidades em falta; decorrem do primeiro ponto.</p>
   </a>
   <figcaption>A janela principal. As capturas são da versão para Linux com o
   tema claro, sobre uma biblioteca de demonstração — que inclui uma fonte
-  Nostr, a única coisa abaixo que ainda não funciona.</figcaption>
+  Nostr.</figcaption>
 </figure>
 
 <h2>O que pode colar</h2>
@@ -90,9 +90,13 @@ um endereço. Acontece o que deve acontecer:</p>
   <thead><tr><th>Cola</th><th>Torna-se</th></tr></thead>
   <tbody>
     <tr><td>O endereço de um feed (<code>…/feed.xml</code>, <code>…/rss</code>)</td><td>Um feed</td></tr>
-    <tr><td>A página inicial de um site</td><td>Um feed, se a página anunciar um</td></tr>
-    <tr><td>O endereço de um canal ou vídeo do YouTube</td><td>Esse canal</td></tr>
+    <tr><td>A página inicial de um site</td><td>A própria página, guardada uma vez; a aplicação oferece-se para seguir o seu feed, se a página anunciar um</td></tr>
+    <tr><td>O endereço de um canal ou lista de reprodução do YouTube</td><td>Esse canal ou lista</td></tr>
+    <tr><td>O endereço de um vídeo do YouTube</td><td>O vídeo, guardado uma vez</td></tr>
     <tr><td>Uma conta do Mastodon (<code>@name@server</code>)</td><td>As publicações dessa conta</td></tr>
+    <tr><td>Um canal, conta ou lista de reprodução do PeerTube</td><td>Esse canal, conta ou lista</td></tr>
+    <tr><td>Um perfil do Nostr (<code>npub…</code>, <code>nprofile…</code>)</td><td>Os artigos e notas desse autor</td></tr>
+    <tr><td>Um canal do Telegram (<code>t.me/…</code>)</td><td>As publicações desse canal</td></tr>
     <tr><td>Qualquer outra página</td><td>A própria página, guardada uma vez</td></tr>
   </tbody>
 </table>
@@ -160,19 +164,18 @@ razões e só uma significa que algo foi apagado.</p>
 <table>
   <tbody>
     <tr><td>Armazenamento, URLs canónicos, identidade</td><td>funciona</td></tr>
-    <tr><td>Recolha: RSS/Atom, web, YouTube, Mastodon</td><td>funciona</td></tr>
-    <tr><td>Nostr</td><td><strong>ainda não</strong> — analisador de eventos escrito, sem transporte por relay</td></tr>
+    <tr><td>Recolha: RSS/Atom, web, YouTube, PeerTube, Mastodon, Nostr, Telegram</td><td>funciona</td></tr>
     <tr><td>Leitura, guardar, pesquisa, fontes, definições</td><td>funciona</td></tr>
     <tr><td>Retenção e notificações locais</td><td>funciona</td></tr>
     <tr><td>Resumos, transferência do modelo para o dispositivo</td><td>funciona</td></tr>
     <tr><td>Cifra, chaves, emparelhamento, recuperação</td><td>funciona</td></tr>
     <tr><td>Sincronização: itens, estado de leitura, resumos, destaques, texto dos artigos, imagens de título</td><td>funciona</td></tr>
-    <tr><td>Sincronização das fontes e dos seus grupos</td><td>funciona</td></tr>
+    <tr><td>Sincronização das fontes, dos seus grupos e listas; entre versões Premium, também etiquetas e regras</td><td>funciona</td></tr>
     <tr><td>Linux</td><td>compila e funciona</td></tr>
     <tr><td>Android</td><td>compila, instala e funciona; as partilhas de outras apps chegam</td></tr>
     <tr><td>iOS</td><td>compila; em testes através do TestFlight</td></tr>
     <tr><td>macOS</td><td>compila; em testes através do TestFlight</td></tr>
-    <tr><td>Windows</td><td>não compilado</td></tr>
+    <tr><td>Windows</td><td>a edição gratuita é compilada e publicada; a Premium não está disponível</td></tr>
   </tbody>
 </table>
 </div>

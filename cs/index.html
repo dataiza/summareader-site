@@ -49,7 +49,7 @@
 <h1>SummaReader</h1>
 
 <p class="lede">Čtečka, která stahuje, co sledujete — feedy, články, YouTube,
-Mastodon, Nostr —, shrne to a udržuje výsledek stejný na všech vašich
+PeerTube, Mastodon, Nostr, Telegram —, shrne to a udržuje výsledek stejný na všech vašich
 zařízeních.</p>
 
 <ul class="claims">
@@ -58,7 +58,7 @@ zařízeních.</p>
   <li>Shrnutí se ve výchozím stavu vytvářejí v tomto zařízení, jakmile
   stáhnete model. Můžete je místo toho nasměrovat na vlastní server nebo
   cloudové API a text článku pak putuje tam. Ven se připojují i další věci —
-  skrytý vykreslovač stránek, Hugging Face, kontrola aktualizací, systémová
+  skrytý vykreslovač stránek, Hugging Face, stahování modelu z adresy, kterou zadáte, kontrola aktualizací, systémová
   záloha telefonu, místní servery — a
   <a href="../privacy.html">zásady ochrany soukromí</a> je uvádějí
   všechny.</li>
@@ -75,8 +75,7 @@ Nejsou to chybějící funkce; vyplývají z prvního bodu.</p>
          alt="Hlavní okno: vlevo police se zdroji, uprostřed seznam článků se shrnutím pod každým nadpisem a vedle otevřený článek.">
   </a>
   <figcaption>Hlavní okno. Snímky jsou z verze pro Linux ve světlém motivu nad
-  ukázkovou knihovnou — včetně zdroje Nostr, jediné věci níže, která zatím
-  nefunguje.</figcaption>
+  ukázkovou knihovnou — včetně zdroje Nostr.</figcaption>
 </figure>
 
 <h2>Co můžete vložit</h2>
@@ -89,9 +88,13 @@ adresu. Stane se to správné:</p>
   <thead><tr><th>Vložíte</th><th>Stane se z toho</th></tr></thead>
   <tbody>
     <tr><td>Adresu feedu (<code>…/feed.xml</code>, <code>…/rss</code>)</td><td>Feed</td></tr>
-    <tr><td>Domovskou stránku webu</td><td>Feed, pokud ho stránka nabízí</td></tr>
-    <tr><td>Adresu kanálu nebo videa na YouTube</td><td>Ten kanál</td></tr>
+    <tr><td>Domovskou stránku webu</td><td>Stránku samotnou, uloženou jednou; aplikace nabídne sledování jejího feedu, pokud ho stránka nabízí</td></tr>
+    <tr><td>Adresu kanálu nebo playlistu na YouTube</td><td>Ten kanál nebo playlist</td></tr>
+    <tr><td>Adresu videa na YouTube</td><td>Video, uložené jednou</td></tr>
     <tr><td>Účet na Mastodonu (<code>@name@server</code>)</td><td>Příspěvky toho účtu</td></tr>
+    <tr><td>Kanál, účet nebo playlist na PeerTube</td><td>Ten kanál, účet nebo playlist</td></tr>
+    <tr><td>Profil na Nostru (<code>npub…</code>, <code>nprofile…</code>)</td><td>Články a krátké příspěvky toho autora</td></tr>
+    <tr><td>Kanál na Telegramu (<code>t.me/…</code>)</td><td>Příspěvky toho kanálu</td></tr>
     <tr><td>Jakoukoli jinou stránku</td><td>Stránku samotnou, uloženou jednou</td></tr>
   </tbody>
 </table>
@@ -157,19 +160,18 @@ znamená, že se něco smazalo.</p>
 <table>
   <tbody>
     <tr><td>Úložiště, kanonické URL, identita</td><td>funguje</td></tr>
-    <tr><td>Příjem: RSS/Atom, web, YouTube, Mastodon</td><td>funguje</td></tr>
-    <tr><td>Nostr</td><td><strong>zatím ne</strong> — parser událostí je napsaný, přenos přes relay chybí</td></tr>
+    <tr><td>Příjem: RSS/Atom, web, YouTube, PeerTube, Mastodon, Nostr, Telegram</td><td>funguje</td></tr>
     <tr><td>Čtení, ukládání, vyhledávání, zdroje, nastavení</td><td>funguje</td></tr>
     <tr><td>Uchovávání a místní oznámení</td><td>funguje</td></tr>
     <tr><td>Shrnování, stažení modelu do zařízení</td><td>funguje</td></tr>
     <tr><td>Šifrování, klíče, párování, obnova</td><td>funguje</td></tr>
     <tr><td>Synchronizace: položky, stav přečtení, shrnutí, zvýraznění, text článků, titulní obrázky</td><td>funguje</td></tr>
-    <tr><td>Synchronizace zdrojů a jejich skupin</td><td>funguje</td></tr>
+    <tr><td>Synchronizace zdrojů, jejich skupin a seznamů; mezi edicemi Premium také štítků a pravidel</td><td>funguje</td></tr>
     <tr><td>Linux</td><td>sestaví se a běží</td></tr>
     <tr><td>Android</td><td>sestaví se, nainstaluje a běží; sdílení ze systému dorazí</td></tr>
     <tr><td>iOS</td><td>sestaví se; testuje se přes TestFlight</td></tr>
     <tr><td>macOS</td><td>sestaví se; testuje se přes TestFlight</td></tr>
-    <tr><td>Windows</td><td>nesestavuje se</td></tr>
+    <tr><td>Windows</td><td>bezplatná edice se sestavuje a zveřejňuje; Premium není k dispozici</td></tr>
   </tbody>
 </table>
 </div>

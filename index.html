@@ -49,7 +49,7 @@
 <h1>SummaReader</h1>
 
 <p class="lede">A reader that pulls in what you follow — feeds, articles,
-YouTube, Mastodon, Nostr — summarizes it, and keeps the result in step across
+YouTube, PeerTube, Mastodon, Nostr, Telegram — summarizes it, and keeps the result in step across
 your own devices.</p>
 
 <ul class="claims">
@@ -58,7 +58,7 @@ your own devices.</p>
   <li>Summaries run on this device by default, once you download a model. You
   can point them at your own server or a cloud API instead, and then the
   article's text goes there. Other things also connect out — the hidden page
-  renderer, Hugging Face, the update check, the phone's system backup, the
+  renderer, Hugging Face, model downloads from an address you give, the update check, the phone's system backup, the
   local servers — and the <a href="privacy.html">privacy policy</a> lists
   them all.</li>
   <li>Sync is end-to-end encrypted: the server holds ciphertext against
@@ -74,8 +74,7 @@ reader. Those are not missing features; they follow from the first line.</p>
          alt="The main window: a shelf of feeds down the left, a list of articles in the middle with summaries under each title, and the article open beside it.">
   </a>
   <figcaption>The main window. Screenshots are the Linux build in its light
-  theme, over a demo library — which includes a Nostr source, the one thing
-  below that does not work yet.</figcaption>
+  theme, over a demo library — which includes a Nostr source.</figcaption>
 </figure>
 
 <h2>What you can paste</h2>
@@ -88,9 +87,13 @@ address. The right thing happens:</p>
   <thead><tr><th>You paste</th><th>It becomes</th></tr></thead>
   <tbody>
     <tr><td>A feed address (<code>…/feed.xml</code>, <code>…/rss</code>)</td><td>A feed</td></tr>
-    <tr><td>A site's home page</td><td>A feed, if the page advertises one</td></tr>
-    <tr><td>A YouTube channel or video address</td><td>That channel</td></tr>
+    <tr><td>A site's home page</td><td>The page itself, kept once; the app offers to follow its feed, if the page advertises one</td></tr>
+    <tr><td>A YouTube channel or playlist address</td><td>That channel or playlist</td></tr>
+    <tr><td>A YouTube video address</td><td>The video, kept once</td></tr>
     <tr><td>A Mastodon account (<code>@name@server</code>)</td><td>That account's posts</td></tr>
+    <tr><td>A PeerTube channel, account or playlist</td><td>That channel, account or playlist</td></tr>
+    <tr><td>A Nostr profile (<code>npub…</code>, <code>nprofile…</code>)</td><td>That author's articles and notes</td></tr>
+    <tr><td>A Telegram channel (<code>t.me/…</code>)</td><td>That channel's posts</td></tr>
     <tr><td>Any other page</td><td>The page itself, kept once</td></tr>
   </tbody>
 </table>
@@ -155,19 +158,18 @@ them means anything was deleted.</p>
 <table>
   <tbody>
     <tr><td>Storage, canonical URLs, identity</td><td>works</td></tr>
-    <tr><td>Ingestion: RSS/Atom, web, YouTube, Mastodon</td><td>works</td></tr>
-    <tr><td>Nostr</td><td><strong>not yet</strong> — event parser written, no relay transport</td></tr>
+    <tr><td>Ingestion: RSS/Atom, web, YouTube, PeerTube, Mastodon, Nostr, Telegram</td><td>works</td></tr>
     <tr><td>Reading, saving, search, sources, settings</td><td>works</td></tr>
     <tr><td>Retention and local notifications</td><td>works</td></tr>
     <tr><td>Summarization, on-device model download</td><td>works</td></tr>
     <tr><td>Encryption, keys, pairing, recovery</td><td>works</td></tr>
     <tr><td>Sync: items, read state, summaries, highlights, article text, title pictures</td><td>works</td></tr>
-    <tr><td>Sync of sources and their groups</td><td>works</td></tr>
+    <tr><td>Sync of sources, their groups and lists; between Premium builds, also tags and rules</td><td>works</td></tr>
     <tr><td>Linux</td><td>builds and runs</td></tr>
     <tr><td>Android</td><td>builds, installs and runs; share sheet arrives</td></tr>
     <tr><td>iOS</td><td>builds; in testing through TestFlight</td></tr>
     <tr><td>macOS</td><td>builds; in testing through TestFlight</td></tr>
-    <tr><td>Windows</td><td>not built</td></tr>
+    <tr><td>Windows</td><td>the free edition is built and published; Premium is not available</td></tr>
   </tbody>
 </table>
 </div>

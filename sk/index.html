@@ -49,7 +49,7 @@
 <h1>SummaReader</h1>
 
 <p class="lede">Čítačka, ktorá sťahuje, čo sledujete — feedy, články,
-YouTube, Mastodon, Nostr —, zhrnie to a udržiava výsledok rovnaký na všetkých
+YouTube, PeerTube, Mastodon, Nostr, Telegram —, zhrnie to a udržiava výsledok rovnaký na všetkých
 vašich zariadeniach.</p>
 
 <ul class="claims">
@@ -58,7 +58,7 @@ vašich zariadeniach.</p>
   <li>Zhrnutia sa predvolene vytvárajú v tomto zariadení, keď si stiahnete
   model. Môžete ich namiesto toho nasmerovať na vlastný server alebo cloudové
   API a text článku potom ide tam. Von sa pripájajú aj ďalšie veci — skrytý
-  vykresľovač stránok, Hugging Face, kontrola aktualizácií, systémová záloha
+  vykresľovač stránok, Hugging Face, sťahovanie modelu z adresy, ktorú zadáte, kontrola aktualizácií, systémová záloha
   telefónu, miestne servery — a
   <a href="../privacy.html">zásady ochrany súkromia</a> ich uvádzajú
   všetky.</li>
@@ -75,8 +75,7 @@ Nie sú to chýbajúce funkcie; vyplývajú z prvého bodu.</p>
          alt="Hlavné okno: vľavo polica so zdrojmi, v strede zoznam článkov so zhrnutím pod každým nadpisom a vedľa otvorený článok.">
   </a>
   <figcaption>Hlavné okno. Snímky sú z verzie pre Linux vo svetlom motíve nad
-  ukážkovou knižnicou — vrátane zdroja Nostr, jedinej veci nižšie, ktorá
-  zatiaľ nefunguje.</figcaption>
+  ukážkovou knižnicou — vrátane zdroja Nostr.</figcaption>
 </figure>
 
 <h2>Čo môžete vložiť</h2>
@@ -89,9 +88,13 @@ adresu. Stane sa to správne:</p>
   <thead><tr><th>Vložíte</th><th>Stane sa z toho</th></tr></thead>
   <tbody>
     <tr><td>Adresu feedu (<code>…/feed.xml</code>, <code>…/rss</code>)</td><td>Feed</td></tr>
-    <tr><td>Domovskú stránku webu</td><td>Feed, ak ho stránka ponúka</td></tr>
-    <tr><td>Adresu kanála alebo videa na YouTube</td><td>Ten kanál</td></tr>
+    <tr><td>Domovskú stránku webu</td><td>Stránku samotnú, uloženú raz; aplikácia ponúkne sledovanie jej feedu, ak ho stránka ponúka</td></tr>
+    <tr><td>Adresu kanála alebo playlistu na YouTube</td><td>Ten kanál alebo playlist</td></tr>
+    <tr><td>Adresu videa na YouTube</td><td>Video, uložené raz</td></tr>
     <tr><td>Účet na Mastodone (<code>@name@server</code>)</td><td>Príspevky toho účtu</td></tr>
+    <tr><td>Kanál, účet alebo playlist na PeerTube</td><td>Ten kanál, účet alebo playlist</td></tr>
+    <tr><td>Profil na Nostri (<code>npub…</code>, <code>nprofile…</code>)</td><td>Články a krátke príspevky toho autora</td></tr>
+    <tr><td>Kanál na Telegrame (<code>t.me/…</code>)</td><td>Príspevky toho kanála</td></tr>
     <tr><td>Akúkoľvek inú stránku</td><td>Stránku samotnú, uloženú raz</td></tr>
   </tbody>
 </table>
@@ -156,19 +159,18 @@ dôvodov a len jeden z nich znamená, že sa niečo zmazalo.</p>
 <table>
   <tbody>
     <tr><td>Úložisko, kanonické URL, identita</td><td>funguje</td></tr>
-    <tr><td>Príjem: RSS/Atom, web, YouTube, Mastodon</td><td>funguje</td></tr>
-    <tr><td>Nostr</td><td><strong>zatiaľ nie</strong> — parser udalostí je napísaný, prenos cez relay chýba</td></tr>
+    <tr><td>Príjem: RSS/Atom, web, YouTube, PeerTube, Mastodon, Nostr, Telegram</td><td>funguje</td></tr>
     <tr><td>Čítanie, ukladanie, vyhľadávanie, zdroje, nastavenia</td><td>funguje</td></tr>
     <tr><td>Uchovávanie a miestne upozornenia</td><td>funguje</td></tr>
     <tr><td>Zhŕňanie, stiahnutie modelu do zariadenia</td><td>funguje</td></tr>
     <tr><td>Šifrovanie, kľúče, párovanie, obnova</td><td>funguje</td></tr>
     <tr><td>Synchronizácia: položky, stav prečítania, zhrnutia, zvýraznenia, text článkov, titulné obrázky</td><td>funguje</td></tr>
-    <tr><td>Synchronizácia zdrojov a ich skupín</td><td>funguje</td></tr>
+    <tr><td>Synchronizácia zdrojov, ich skupín a zoznamov; medzi edíciami Premium aj štítkov a pravidiel</td><td>funguje</td></tr>
     <tr><td>Linux</td><td>zostaví sa a beží</td></tr>
     <tr><td>Android</td><td>zostaví sa, nainštaluje a beží; zdieľanie zo systému príde</td></tr>
     <tr><td>iOS</td><td>zostaví sa; testuje sa cez TestFlight</td></tr>
     <tr><td>macOS</td><td>zostaví sa; testuje sa cez TestFlight</td></tr>
-    <tr><td>Windows</td><td>nezostavuje sa</td></tr>
+    <tr><td>Windows</td><td>bezplatná edícia sa zostavuje a zverejňuje; Premium nie je k dispozícii</td></tr>
   </tbody>
 </table>
 </div>
