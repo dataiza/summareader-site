@@ -61,7 +61,10 @@
 <tbody>
 <tr><td>Eine Feed-Adresse (<code>…/feed.xml</code>, <code>…/rss</code>, <code>feeds.…</code>)</td><td>Ein Feed</td></tr>
 <tr><td>Die Startseite einer Website</td><td>Ein Feed, wenn die Seite einen anbietet</td></tr>
-<tr><td>Die Adresse eines YouTube-Kanals oder -Videos</td><td>Dieser Kanal</td></tr>
+<tr><td>Die Adresse eines YouTube-Kanals</td><td>Dieser Kanal</td></tr>
+<tr><td>Die Adresse einer YouTube-Playlist</td><td>Diese Playlist</td></tr>
+<tr><td>Die Adresse eines YouTube-Videos</td><td>Das Video selbst, einmal aufbewahrt</td></tr>
+<tr><td>Ein PeerTube-Kanal, -Konto oder eine PeerTube-Playlist</td><td>Dieser Kanal, dieses Konto oder diese Playlist; jedes Video wird aus seinen Untertiteln gelesen</td></tr>
 <tr><td>Ein Mastodon-Konto (<code>@name@server</code>)</td><td>Die Beiträge dieses Kontos</td></tr>
 <tr><td>Ein Nostr-Profil (<code>npub1…</code> oder <code>nprofile1…</code>)</td><td>Die Notizen und Artikel dieses Autors</td></tr>
 <tr><td>Ein öffentlicher Telegram-Kanal (<code>t.me/name</code>)</td><td>Die Beiträge dieses Kanals</td></tr>
@@ -84,9 +87,9 @@
 
 <h2 id="what-happens-on-the-first-check">Was bei der ersten Prüfung passiert</h2>
 
-<p>Der erste Abruf eines Feeds liefert das Archiv, das er gerade anbietet — fünfzehn Videos, dreißig Artikel. Nichts davon ist für Sie neu, deshalb wird <strong>nichts davon automatisch zusammengefasst</strong>. Nur was nach Ihrem Abonnieren erscheint, wird es.</p>
+<p>Ein Feed führt sein jüngstes Archiv auf — fünfzehn Videos, dreißig Artikel. Die erste Prüfung behält davon nur die drei neuesten, und spätere Prüfungen überspringen alles, was älter ist als diese drei. Keiner der drei ist für Sie neu, deshalb wird <strong>nichts davon automatisch zusammengefasst</strong>. Nur was nach Ihrem Abonnieren erscheint, wird es.</p>
 
-<p>Ältere Beiträge können Sie trotzdem jederzeit zusammenfassen lassen: Öffnen Sie einen und drücken Sie <strong>Zusammenfassen</strong>, oder nutzen Sie die Schaltfläche für viele auf einmal, beschrieben unter <a href="guide-summaries.html#summaries">Zusammenfassungen</a>.</p>
+<p>Ältere Einträge holen Sie mit <strong>Ältere Einträge laden…</strong> im Feld der Quelle (<a href="guide-managing-sources.html#managing-sources">Quellen verwalten</a>). Zusammenfassen lassen können Sie trotzdem alles jederzeit: Öffnen Sie einen Artikel und drücken Sie <strong>Zusammenfassen</strong>, oder nutzen Sie die Schaltfläche für viele auf einmal, beschrieben unter <a href="guide-summaries.html#summaries">Zusammenfassungen</a>.</p>
 
 <p class="muted small"><a href="guide-first-steps.html">← Die ersten Schritte</a> · <a href="guide.html">Inhalt</a> · <a href="guide-the-window.html">Das Fenster →</a></p>
 

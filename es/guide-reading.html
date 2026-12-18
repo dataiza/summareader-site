@@ -61,7 +61,7 @@
 <h2 id="the-three-tabs">Las tres pestañas</h2>
 
 <ul>
-<li><strong>Resumen</strong>: lo que escribió el modelo, en tres secciones plegables: <strong>En resumen</strong> (tres frases), <strong>Puntos clave</strong> (uno por tema, cada uno con un título y un par de frases que lo explican) y <strong>Glosario</strong> (los términos que le pareció útil definir). Los puntos de un vídeo llevan marcas de tiempo que saltan a ese momento. <code>Shift</code>+<code>1</code>–<code>3</code> los pliegan.</li>
+<li><strong>Resumen</strong>: lo que escribió el modelo, en tres secciones plegables: <strong>En resumen</strong> (tres frases salvo que fijes otra extensión), <strong>Puntos clave</strong> (uno por tema, cada uno con un título y un par de frases que lo explican) y <strong>Glosario</strong> (los términos que le pareció útil definir). Los puntos de un vídeo llevan marcas de tiempo que saltan a ese momento. <code>Shift</code>+<code>1</code>–<code>3</code> los pliegan.</li>
 <li><strong>Fuente</strong>: el propio artículo, o la transcripción.</li>
 <li><strong>Detalles</strong>: de dónde vino, cuándo, qué modelo lo resumió y cuánto costó.</li>
 </ul>
@@ -74,8 +74,10 @@
 
 <ul>
 <li><strong>Guardar</strong>: lo archiva en la lista que la estantería muestra rellena, que es <strong>Guardados</strong> hasta que elijas otra. El <strong>▾</strong> de al lado, un clic derecho o una pulsación larga eligen otra lista o crean una.</li>
-<li><strong>Marcar leído</strong>: en artículos de un feed. Con el filtro de no leídos activado, te lleva al siguiente; el último cierra el lector.</li>
-<li><strong>Eliminar</strong>: solo en artículos que has guardado. Pregunta dos veces, y la segunda pulsación dice <strong>¿Eliminar en todas partes?</strong> porque quita el artículo de todos los dispositivos con los que sincronizas e impide que un feed lo vuelva a traer.</li>
+<li><strong>Marcar leído</strong>: en cualquier artículo. Con el filtro de no leídos activado, te lleva al siguiente; el último cierra el lector.</li>
+<li><strong>Compartir</strong>: envía el artículo a través de la hoja de compartir del sistema. Lo que envía se fija en <strong>Compartir</strong> en Configuración.</li>
+<li><strong>Mostrar el registro</strong>: abre el registro de actividad solo con las líneas de este artículo. Solo con <strong>Configuración › Avanzado › Depuración › Registro de actividad › Mostrar el registro en los artículos</strong> activado.</li>
+<li><strong>Eliminar</strong>: solo en artículos que has guardado, y solo en una ventana ancha. Pregunta dos veces, y la segunda pulsación dice <strong>¿Eliminar en todas partes?</strong> porque quita el artículo de todos los dispositivos con los que sincronizas e impide que un feed lo vuelva a traer.</li>
 </ul>
 
 <h2 id="moving-between-articles">Pasar de un artículo a otro</h2>
@@ -102,7 +104,7 @@
 
 <p><code>Espacio</code> es la tecla que sigue adelante. Mueve una página hacia abajo y, cuando el artículo ya está al final, abre el siguiente, que entra deslizándose desde abajo como con <code>j</code>. <code>Mayús+Espacio</code> mueve una página hacia arriba y, desde el principio del artículo, abre el anterior. Un artículo que cabe en la ventana pasa con el primer <code>Espacio</code>. Mantener la tecla pulsada no pasa más de un artículo.</p>
 
-<p><code>Tab</code> y <code>Mayús+Tab</code> se mueven entre la estantería, la lista y el artículo, y también <code>→</code> y <code>←</code>. Se detienen en el primer y el último panel en vez de dar la vuelta, y no hacen nada cuando la ventana muestra un solo panel. Desde esta versión <code>←</code> y <code>→</code> ya no recorren la lista ni abren el artículo anterior y el siguiente, y tampoco pliegan ni despliegan un grupo en la estantería: allí <code>↵</code> pliega un grupo y <code>⇧↵</code> filtra por él. Arrastrar hacia un lado sigue pasando el artículo.</p>
+<p><code>Tab</code> y <code>Mayús+Tab</code> se mueven entre la estantería, la lista y el artículo, y también <code>→</code> y <code>←</code>. Se detienen en el primer y el último panel en vez de dar la vuelta, y no hacen nada cuando la ventana muestra un solo panel. <code>←</code> y <code>→</code> no recorren la lista ni abren el artículo anterior y el siguiente, y no pliegan ni despliegan un grupo en la estantería: allí <code>↵</code> pliega un grupo y <code>⇧↵</code> filtra por él. Arrastrar hacia un lado pasa el artículo.</p>
 
 <p>Estos movimientos se deslizan hasta el nuevo lugar en vez de saltar. <strong>Configuración › Básico › Navegación › Desplazamiento › Desplazamiento suave</strong> lo desactiva. También está desactivado cuando el sistema pide reducir el movimiento.</p>
 
@@ -116,15 +118,24 @@
 <thead><tr><th>Dice</th><th>Qué pasó</th></tr></thead>
 <tbody>
 <tr><td>Este vídeo no tiene subtítulos</td><td>No hay transcripción que leer</td></tr>
+<tr><td>Este vídeo es para los miembros del canal</td><td>No hay transcripción que obtener</td></tr>
+<tr><td>Este aún no se ha emitido</td><td>Un estreno o una emisión en directo que está por llegar</td></tr>
 <tr><td>YouTube pidió a la aplicación que fuera más despacio</td><td>YouTube rechazó los subtítulos por ahora. En Linux, la aplicación intenta primero obtenerlos de la página del vídeo, en su renderizador de páginas oculto, de su reproductor o de su panel <strong>Mostrar transcripción</strong></td></tr>
 <tr><td>La página llegó, pero no había ningún artículo en ella</td><td>La página construye su texto en el navegador</td></tr>
+<tr><td>Esta dirección sirve un archivo y no una página web</td><td>No hay texto de artículo que mostrar</td></tr>
+<tr><td>Este PDF es un escaneo</td><td>El PDF no tiene texto</td></tr>
 <tr><td>El sitio mostró una comprobación antirrobots</td><td>Una página de «demuestra que eres humano»</td></tr>
 <tr><td>Tras un muro de suscripción</td><td>Lo que llegó fue la oferta</td></tr>
+<tr><td>El sitio ya no acepta el inicio de sesión</td><td>El inicio de sesión guardado en este dispositivo ha caducado</td></tr>
+<tr><td>No se pudo contactar con el sitio</td><td>El sitio está caído, o el dispositivo no tiene conexión</td></tr>
+<tr><td>La respuesta llegó, pero no se pudo leer</td><td>Volvió algo ilegible</td></tr>
 <tr><td>La página ya no existe</td><td>Se retiró o se movió</td></tr>
 <tr><td>No está en este dispositivo</td><td>Lo tiene otro dispositivo, o nadie lo ha descargado</td></tr>
 </tbody></table></div>
 
-<p>Las comprobaciones posteriores vuelven a intentar por sí solas, unas cuantas veces, el caso de ir más despacio. De los demás, solo vale la pena reintentar el último, y <strong>Obtener el texto</strong> hace eso.</p>
+<p>Las comprobaciones posteriores vuelven a intentar algunos de estos por sí solas, unas cuantas veces: el de ir más despacio, la comprobación antirrobots, un sitio con el que no se pudo contactar y una respuesta que no se pudo leer. Un vídeo sin subtítulos se vuelve a intentar mientras tiene pocos días, y uno aún no emitido durante quince días. <strong>Obtener el texto</strong> se ofrece sea cual sea el motivo, e intenta ahora.</p>
+
+<p>Cuando el feed describía el artículo, su descripción aparece encima de la frase, bajo «De la fuente» y el nombre del feed. En Premium, una comprobación antirrobots, un muro de suscripción, un inicio de sesión caducado, un vídeo solo para miembros o una página de consentimiento también ofrecen <strong>Iniciar sesión en</strong> el sitio.</p>
 
 <p>Cuando las comprobaciones dejan de intentarlo, la campana muestra «No se pudieron leer N artículos de &lt;fuente&gt;». <strong>Obtener el texto</strong> en esa fila los intenta todos otra vez de una vez, y <strong>Detener</strong> en la franja de estado lo termina.</p>
 

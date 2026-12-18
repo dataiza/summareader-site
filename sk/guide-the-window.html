@@ -55,12 +55,15 @@
 <div class="scroll"><table>
 <thead><tr><th>Ovládací prvok</th><th>Čo robí</th></tr></thead>
 <tbody>
-<tr><td><strong>EN</strong></td><td>Jazyk rozhrania</td></tr>
-<tr><td><strong>Filtrovať</strong></td><td>Zobrazí a skryje panel filtrov</td></tr>
+<tr><td><strong>EN</strong></td><td>Jazyk rozhrania. Iba v širokom okne</td></tr>
+<tr><td><strong>Filtrovať</strong></td><td>Zobrazí a skryje panel filtrov. Kým je panel otvorený, má nápis <strong>Skryť filtre</strong></td></tr>
+<tr><td>Zvonček</td><td><strong>Oznámenia</strong> a ich počet. Iba keď nejaké sú</td></tr>
 <tr><td><strong>?</strong></td><td>Pomocník k tomu, čo je na obrazovke</td></tr>
 </tbody></table></div>
 
-<p><strong>Filtrovať</strong> sa zobrazuje, kým je na obrazovke zoznam — aj vtedy, keď vedľa neho čítate článok. Tlačidlo Filtrovať sa vyplní a zmení na <strong>Filtrované</strong> vždy, keď niečo zoznam zužuje, takže zoznam, ktorý ukazuje len časť seba, vždy povie prečo. V telefóne <strong>☰</strong> otvorí policu a <strong>Filtrovať</strong> je tlačidlo vedľa <strong>?</strong>.</p>
+<p><strong>Filtrovať</strong> sa zobrazuje, kým je na obrazovke zoznam — aj vtedy, keď vedľa neho čítate článok. Tlačidlo Filtrovať sa vyplní a zmení na <strong>Filtrované</strong> vždy, keď niečo zoznam zužuje, takže zoznam, ktorý ukazuje len časť seba, vždy povie prečo. V úzkom okne je to ikona bez slova. V telefóne <strong>☰</strong> otvorí policu a <strong>Filtrovať</strong> je vedľa <strong>?</strong>, a keď sú oznámenia, medzi nimi je zvonček. Kým je otvorený článok, jeho vlastné tlačidlá sú na tej istej lište (pozri <a href="guide-reading.html#the-toolbar">Panel nástrojov</a>).</p>
+
+<p><strong>Nastavenia › Základné › Vzhľad › Lišta › Lišta pri dolnom okraji</strong> presunie lištu k dolnému okraju, kam dosiahne ruka, ktorá drží telefón. <strong>Nastavenia › Základné › Vzhľad › Lišta › Tlačidlá lišty</strong> určuje, ktoré tlačidlá lišta nesie: potiahnutím jedného zmeníte poradie, vypnutím ho odoberiete. Tlačidlo sa aj tak zobrazí iba na obrazovkách, kde má zmysel.</p>
 
 <h2 id="the-shelf">Polica</h2>
 
@@ -95,8 +98,25 @@
 <tr><td><strong>Označiť všetko ako prečítané</strong></td><td>Označí všetko, čo filter zahŕňa</td></tr>
 <tr><td><strong>Zhrnúť všetko</strong></td><td>Zhrnie všetko, čo filter zahŕňa</td></tr>
 <tr><td>Čipy druhov</td><td>Videá, kanály, príspevky — kliknutím zúžite</td></tr>
-<tr><td>Textové pole</td><td>Hľadá slovo v názve, zdroji alebo zhrnutí, alebo <code>tag:názov</code></td></tr>
+<tr><td><strong>Vytvoriť pravidlo z tohto filtra</strong></td><td>Len Premium. Pozri <a href="guide-finding-things.html#rules-premium-only">Pravidlá</a></td></tr>
+<tr><td>Textové pole (len Premium)</td><td>Hľadá slovo v názve, v názve zdroja, v zhrnutí, v texte článku alebo v jeho štítkoch, a výrazy nižšie</td></tr>
 </tbody></table></div>
+
+<p>Textové pole prijíma aj tieto výrazy. Výrazy zužujú spoločne; ak dáte <code>OR</code> medzi dva výrazy <code>tag:</code>, zoznam sa naopak rozšíri. Hodnota s medzerou patrí do úvodzoviek.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Výraz</th><th>Ukáže</th></tr></thead>
+<tbody>
+<tr><td><code>tag:linux</code></td><td>Články s tým štítkom alebo zo zdroja s ním</td></tr>
+<tr><td><code>!tag:linux</code></td><td>Články bez neho. <code>!</code> pred akýmkoľvek výrazom ho obráti</td></tr>
+<tr><td><code>tag:linux OR tag:bsd</code></td><td>Články s jedným alebo druhým štítkom</td></tr>
+<tr><td><code>title:slovo</code> alebo <code>name:slovo</code></td><td>Články, ktorých názov obsahuje to slovo</td></tr>
+<tr><td><code>since:3d</code>, <code>until:12h</code></td><td>Články z posledných troch dní alebo staršie než dvanásť hodín. <code>h</code> hodiny, <code>d</code> dni, <code>w</code> týždne, alebo dátum ako <code>2026-12-01</code></td></tr>
+<tr><td><code>read:yes</code>, <code>read:no</code></td><td>Prečítané alebo neprečítané články</td></tr>
+<tr><td><code>summarized:yes</code>, <code>summarized:no</code></td><td>Články so zhrnutím alebo bez neho</td></tr>
+</tbody></table></div>
+
+<p>Výraz, ktorý aplikácia nevie prečítať, zostane v poli ako obyčajné slová.</p>
 
 <p>Poradie zoradení: <strong>Najnovšie prvé → Najstaršie prvé → Názov A–Z → Názov Z–A → Kanál A–Z → Kanál Z–A</strong> a znova od začiatku.</p>
 
@@ -124,6 +144,15 @@
 <tr><td><strong>Riadkovanie</strong>, <strong>Šírka stĺpca</strong></td><td><strong>Nastavenia › Základné › Vzhľad › Článok</strong></td></tr>
 <tr><td>Kde je článok umiestnený</td><td><strong>Nastavenia › Základné › Navigácia › Panely a polica › Rozloženie</strong></td></tr>
 <tr><td><strong>Zoskupiť podľa zdroja</strong></td><td><strong>Nastavenia › Základné › Vzhľad › Zoznam › Zoskupiť podľa zdroja</strong></td></tr>
+<tr><td><strong>Držať záhlavie na obrazovke</strong>: názov zoznamu, počty a filter zostanú hore, kým posúvate. Na začiatku vypnuté</td><td><strong>Nastavenia › Základné › Vzhľad › Zoznam › Držať záhlavie na obrazovke</strong></td></tr>
+<tr><td><strong>Položiek na stránku</strong>: 25, 50 (predvolené), 100 alebo 200</td><td><strong>Nastavenia › Základné › Vzhľad › Zoznam › Položiek na stránku</strong></td></tr>
+<tr><td><strong>Štítky pod feedmi na polici</strong>. Na začiatku vypnuté</td><td><strong>Nastavenia › Základné › Vzhľad › Zoznam › Štítky pod feedmi na polici</strong></td></tr>
+<tr><td><strong>Farebný motív</strong>: <strong>Podľa systému</strong>, <strong>Papier</strong> alebo <strong>Noc</strong></td><td><strong>Nastavenia › Základné › Vzhľad › Farebný motív</strong></td></tr>
+<tr><td><strong>Použiť písmo zariadenia</strong> namiesto vlastného písma aplikácie</td><td><strong>Nastavenia › Základné › Vzhľad › Text › Použiť písmo zariadenia</strong></td></tr>
+<tr><td>Záložky <strong>Zhrnutie</strong>, <strong>Zdroj</strong> a <strong>Podrobnosti</strong> <strong>Nad článkom</strong> alebo <strong>Pod článkom</strong> (predvolené)</td><td><strong>Nastavenia › Základné › Vzhľad › Článok › Zhrnutie, Zdroj a Podrobnosti</strong></td></tr>
+<tr><td><strong>Riadok záložiek</strong>: <strong>Vždy na obrazovke</strong> (predvolené), alebo <strong>Súčasť článku</strong>, ktorý sa posúva s textom</td><td><strong>Nastavenia › Základné › Vzhľad › Článok › Riadok záložiek</strong></td></tr>
+<tr><td><strong>Obrázok v článku</strong></td><td><strong>Nastavenia › Základné › Vzhľad › Článok › Obrázok v článku</strong></td></tr>
+<tr><td><strong>Upraviť prepisy</strong>: spojí časti titulkov. Na začiatku zapnuté</td><td><strong>Nastavenia › Základné › Vzhľad › Článok › Upraviť prepisy</strong></td></tr>
 </tbody></table></div>
 
 <p><strong>Hustota zoznamu</strong> určuje, koľko z každej položky zoznam vykreslí:</p>

@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dove sono conservati i dati — SummaReader</title>
-<meta name="description" content="Ogni libreria è un unico file SQLite nella cartella dei dati dell’app; con una sola, quella è tutta la libreria. Fare il backup di quei file salva tutto:…">
+<meta name="description" content="Ogni libreria è un unico file SQLite nella cartella dei dati dell’app: la prima è summareader.sqlite, e ogni libreria creata dopo è space-&lt;id&gt;.sqlite…">
 <link rel="canonical" href="https://summareader.dataiza.sk/it/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-where-things-are-kept.html">
@@ -48,7 +48,7 @@
 
 <h1 id="where-things-are-kept">Dove sono conservati i dati</h1>
 
-<p>Ogni libreria è un unico file SQLite nella cartella dei dati dell’app; con una sola, quella è tutta la libreria. Fare il backup di quei file salva tutto: articoli, riassunti, evidenziazioni e ciò che hai letto. <strong>Configurazione › Avanzate › I tuoi dati › Backup e ripristino</strong> copia la libreria in vista in un unico file, senza dover cercare la cartella.</p>
+<p>Ogni libreria è un unico file SQLite nella cartella dei dati dell’app: la prima è <code>summareader.sqlite</code>, e ogni libreria creata dopo è <code>space-&lt;id&gt;.sqlite</code> accanto. <code>spaces.json</code> le elenca e dice quale è in vista. Mentre l’app gira, ogni file ha accanto un file <code>-wal</code> con le modifiche più recenti, quindi copia i due insieme, oppure chiudi prima l’app. Fare il backup di quei file salva tutto ciò che contengono: articoli, riassunti, evidenziazioni e ciò che hai letto. Le chiavi delle librerie, gli accessi e i token non ci sono: sono nel portachiavi del sistema. <strong>Configurazione › Avanzate › I tuoi dati › Backup e ripristino</strong> copia la libreria in vista in un unico file, senza dover cercare la cartella, e può aggiungere gli accessi e i token (vedi <a href="guide-configuration-reference.html#your-data">I tuoi dati</a>).</p>
 
 <figure><a href="../img/it/phone-settings-data.png"><img src="../img/it/phone-settings-data.png" alt="I tuoi dati su un telefono" loading="lazy"></a></figure>
 

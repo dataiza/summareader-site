@@ -48,13 +48,13 @@
 
 <h1 id="finding-things">Hľadanie</h1>
 
-<p><strong>Hľadať</strong> na polici, alebo <code>/</code>.</p>
+<p><strong>Hľadať</strong> na polici, alebo <code>/</code> (len Premium).</p>
 
 <p>Hľadanie prechádza názvy, text článkov a prepisy videí. Zhoda v prepise je <strong>miesto</strong> — uvádza čas a pri otvorení naň preskočí. Položku bez názvu nájdete podľa jej adresy.</p>
 
 <figure><a href="../img/sk/phone-search.png"><img src="../img/sk/phone-search.png" alt="Výsledky hľadania v telefóne" loading="lazy"></a></figure>
 
-<p>Textové pole v paneli filtrov je niečo iné: zužuje zoznam pred vami, namiesto toho, aby otváralo vlastné výsledky. Hľadá v názve, v mene zdroja a v zhrnutí — Hľadať číta aj text článkov a prepisy.</p>
+<p>Textové pole v paneli filtrov (len Premium) je niečo iné: zužuje zoznam pred vami, namiesto toho, aby otváralo vlastné výsledky. Hľadá v názve, v mene zdroja, v zhrnutí, v texte článku a v štítkoch a prijíma výrazy uvedené v časti <a href="guide-the-window.html#the-filter-panel">Panel filtrov</a>. Prepisy číta iba Hľadanie.</p>
 
 <figure><a href="../img/sk/phone-filters.png"><img src="../img/sk/phone-filters.png" alt="Panel filtrov v telefóne" loading="lazy"></a></figure>
 
@@ -70,11 +70,13 @@
 
 <h2 id="rules-premium-only">Pravidlá (len Premium)</h2>
 
-<p>Pravidlo pôsobí na nové články, ktoré zodpovedajú filtru. Môže ich označiť ako prečítané, pridať im štítok, vyradiť ich z automatických zhrnutí alebo ich presunúť do Koša a jedno pravidlo môže robiť niekoľko týchto vecí. Pravidlo pre ponuky práce môže napríklad vybrať názvy obsahujúce „is hiring“ alebo adresy obsahujúce <code>jobs.ashbyhq.com</code> a hneď po príchode ich označiť ako prečítané.</p>
+<p>Pravidlo pôsobí na nové články, ktoré zodpovedajú filtru. Môže ich označiť ako prečítané, pridať im štítok, vyradiť ich z automatických zhrnutí alebo ich presunúť do Koša a jedno pravidlo môže robiť niekoľko týchto vecí. Pravidlo, ktoré článok presunie do Koša, s ním nič iné nerobí. Článok v Koši možno ako zvyčajne obnoviť do 30 dní.</p>
 
-<p>Pravidlá sú v <strong>Nastavenia › Základné › Pravidlá</strong>, s tlačidlom <strong>Nové pravidlo</strong> a prepínačom pri každom pravidle. Filter môže určiť zdroje, skupiny, druhy a štítky, slová, ktoré názov obsahuje alebo neobsahuje, a časť adresy článku. <strong>Vytvoriť pravidlo z tohto filtra</strong>, vedľa tlačidla zoradenia nad zoznamom, otvorí nové pravidlo predvyplnené podľa filtra, ktorý práve používate.</p>
+<p>Pravidlá sú v <strong>Nastavenia › Základné › Pravidlá</strong>, s tlačidlom <strong>Nové pravidlo</strong> a prepínačom pri každom pravidle. Filter môže určiť zdroje, skupiny, druhy a štítky, slová, ktoré názov obsahuje alebo neobsahuje, a časť adresy článku. Článok musí zodpovedať všetkým z nich. Pre ponuky práce sú teda názvy obsahujúce „is hiring“ a adresy obsahujúce <code>jobs.ashbyhq.com</code> dve pravidlá, z ktorých každé označí svoje články ako prečítané hneď po príchode. Pravidlo sa dá uložiť, iba keď má názov, niečo vo filtri a aspoň jednu akciu. Kôš na riadku pravidla ho hneď odstráni; do Koša nejde.</p>
 
-<p>Pravidlo pôsobí iba na nové články. Keď ho uložíte, raz ponúkne, že sa vykoná aj na články, ktoré zodpovedajú už teraz, a povie, koľko ich je. Presun do Koša má prednosť pred všetkým ostatným a článok v Koši možno ako zvyčajne obnoviť do 30 dní.</p>
+<p><strong>Vytvoriť pravidlo z tohto filtra</strong> je v paneli filtrov, za tlačidlom zoradenia. Zobrazí sa, keď zoznam zužuje zdroj, druh, štítok alebo výraz <code>title:</code>, a otvorí nové pravidlo vyplnené nimi. Filtre prečítaných, zhrnutých a dátumu a obyčajné slová sa neprenesú.</p>
+
+<p>Pravidlo pôsobí iba na nové články. Zakaždým, keď nejaké uložíte, nové aj zmenené, ponúkne, že sa vykoná aj na články, ktoré zodpovedajú už teraz, a povie, koľko ich je.</p>
 
 <p><strong>Raz na článok</strong> je pri novom pravidle zapnuté: pravidlo nikdy nepôsobí dvakrát na ten istý článok, na žiadnom zariadení, ani keď sa článok stiahne znova. Ak to vypnete, pravidlo pôsobí znova zakaždým, keď sa článok stiahne nanovo. <strong>Spustiť znova na zodpovedajúcich článkoch</strong> vo formulári pravidla spôsobí, že pravidlo zabudne, na ktoré články už pôsobilo, a prejde to, čo zodpovedá teraz; vopred povie, koľko ich je.</p>
 

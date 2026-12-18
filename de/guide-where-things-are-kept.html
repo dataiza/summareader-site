@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wo die Daten liegen — SummaReader</title>
-<meta name="description" content="Jede Bibliothek ist eine einzige SQLite-Datei im Datenverzeichnis der App; bei nur einer ist das die ganze Bibliothek. Wer diese Dateien sichert, sichert…">
+<meta name="description" content="Jede Bibliothek ist eine einzige SQLite-Datei im Datenverzeichnis der App: Die erste ist summareader.sqlite, und jede später angelegte Bibliothek ist…">
 <link rel="canonical" href="https://summareader.dataiza.sk/de/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-where-things-are-kept.html">
@@ -48,7 +48,7 @@
 
 <h1 id="where-things-are-kept">Wo die Daten liegen</h1>
 
-<p>Jede Bibliothek ist eine einzige SQLite-Datei im Datenverzeichnis der App; bei nur einer ist das die ganze Bibliothek. Wer diese Dateien sichert, sichert alles: Artikel, Zusammenfassungen, Markierungen und was Sie gelesen haben. <strong>Konfiguration › Erweitert › Ihre Daten › Sicherung und Wiederherstellung</strong> kopiert die angezeigte Bibliothek als eine Datei, ohne dass Sie das Verzeichnis suchen müssen.</p>
+<p>Jede Bibliothek ist eine einzige SQLite-Datei im Datenverzeichnis der App: Die erste ist <code>summareader.sqlite</code>, und jede später angelegte Bibliothek ist <code>space-&lt;id&gt;.sqlite</code> daneben. <code>spaces.json</code> führt sie auf und sagt, welche angezeigt wird. Solange die App läuft, liegt neben jeder Datei eine <code>-wal</code>-Datei mit den neuesten Änderungen; kopieren Sie also beide zusammen, oder schließen Sie die App vorher. Wer diese Dateien sichert, sichert alles, was darin ist: Artikel, Zusammenfassungen, Markierungen und was Sie gelesen haben. Die Schlüssel der Bibliotheken, Anmeldungen und Tokens sind nicht darin: Sie liegen im Schlüsselbund des Systems. <strong>Konfiguration › Erweitert › Ihre Daten › Sicherung und Wiederherstellung</strong> kopiert die angezeigte Bibliothek als eine Datei, ohne dass Sie das Verzeichnis suchen müssen, und kann die Anmeldungen und Tokens mitnehmen (siehe <a href="guide-configuration-reference.html#your-data">Ihre Daten</a>).</p>
 
 <figure><a href="../img/de/phone-settings-data.png"><img src="../img/de/phone-settings-data.png" alt="Ihre Daten auf einem Smartphone" loading="lazy"></a></figure>
 

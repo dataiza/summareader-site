@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kde jsou data uložena — SummaReader</title>
-<meta name="description" content="Každá knihovna je jeden soubor SQLite v datovém adresáři aplikace; s jedinou je to celá knihovna. Záloha těchto souborů zálohuje vše: články, shrnutí,…">
+<meta name="description" content="Každá knihovna je jeden soubor SQLite v datovém adresáři aplikace: první je summareader.sqlite a každá později vytvořená knihovna je space-&lt;id&gt;.sqlite…">
 <link rel="canonical" href="https://summareader.dataiza.sk/cs/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-where-things-are-kept.html">
@@ -48,7 +48,7 @@
 
 <h1 id="where-things-are-kept">Kde jsou data uložena</h1>
 
-<p>Každá knihovna je jeden soubor SQLite v datovém adresáři aplikace; s jedinou je to celá knihovna. Záloha těchto souborů zálohuje vše: články, shrnutí, zvýraznění a to, co jste přečetli. <strong>Nastavení › Pokročilé › Vaše data › Záloha a obnova</strong> zkopíruje zobrazenou knihovnu jako jeden soubor, bez hledání adresáře.</p>
+<p>Každá knihovna je jeden soubor SQLite v datovém adresáři aplikace: první je <code>summareader.sqlite</code> a každá později vytvořená knihovna je <code>space-&lt;id&gt;.sqlite</code> vedle něj. <code>spaces.json</code> je vypisuje a říká, která je zobrazená. Dokud aplikace běží, má každý soubor vedle sebe soubor <code>-wal</code> s nejnovějšími změnami, takže kopírujte oba spolu, nebo aplikaci nejdřív zavřete. Záloha těchto souborů zálohuje vše, co v nich je: články, shrnutí, zvýraznění a to, co jste přečetli. Klíče knihoven, přihlášení a tokeny v nich nejsou: jsou v systémové klíčence. <strong>Nastavení › Pokročilé › Vaše data › Záloha a obnova</strong> zkopíruje zobrazenou knihovnu jako jeden soubor, bez hledání adresáře, a může přidat přihlášení a tokeny (viz <a href="guide-configuration-reference.html#your-data">Vaše data</a>).</p>
 
 <figure><a href="../img/cs/phone-settings-data.png"><img src="../img/cs/phone-settings-data.png" alt="Vaše data v telefonu" loading="lazy"></a></figure>
 

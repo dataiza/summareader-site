@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dónde se guardan las cosas — SummaReader</title>
-<meta name="description" content="Cada biblioteca es un único archivo SQLite en el directorio de datos de la aplicación; con una sola, esa es toda la biblioteca. Hacer una copia de seguridad…">
+<meta name="description" content="Cada biblioteca es un único archivo SQLite en el directorio de datos de la aplicación: la primera es summareader.sqlite, y cada biblioteca creada después es…">
 <link rel="canonical" href="https://summareader.dataiza.sk/es/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-where-things-are-kept.html">
@@ -48,7 +48,7 @@
 
 <h1 id="where-things-are-kept">Dónde se guardan las cosas</h1>
 
-<p>Cada biblioteca es un único archivo SQLite en el directorio de datos de la aplicación; con una sola, esa es toda la biblioteca. Hacer una copia de seguridad de esos archivos lo copia todo: artículos, resúmenes, resaltados y lo que has leído. <strong>Configuración › Avanzado › Tus datos › Copia de seguridad y restauración</strong> copia la biblioteca a la vista en un solo archivo, sin tener que buscar el directorio.</p>
+<p>Cada biblioteca es un único archivo SQLite en el directorio de datos de la aplicación: la primera es <code>summareader.sqlite</code>, y cada biblioteca creada después es <code>space-&lt;id&gt;.sqlite</code> junto a ella. <code>spaces.json</code> las enumera y dice cuál está a la vista. Mientras la aplicación funciona, cada archivo tiene al lado un archivo <code>-wal</code> con los cambios más recientes, así que copia los dos juntos, o cierra antes la aplicación. Hacer una copia de seguridad de esos archivos copia todo lo que contienen: artículos, resúmenes, resaltados y lo que has leído. Las claves de las bibliotecas, los inicios de sesión y los tokens no están en ellos: están en el llavero del sistema. <strong>Configuración › Avanzado › Tus datos › Copia de seguridad y restauración</strong> copia la biblioteca a la vista en un solo archivo, sin tener que buscar el directorio, y puede añadir los inicios de sesión y los tokens (mira <a href="guide-configuration-reference.html#your-data">Tus datos</a>).</p>
 
 <figure><a href="../img/es/phone-settings-data.png"><img src="../img/es/phone-settings-data.png" alt="Tus datos en un teléfono" loading="lazy"></a></figure>
 

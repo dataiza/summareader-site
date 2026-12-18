@@ -48,13 +48,13 @@
 
 <h1 id="finding-things">Finding things</h1>
 
-<p><strong>Search</strong> in the shelf, or <code>/</code>.</p>
+<p><strong>Search</strong> in the shelf, or <code>/</code> (Premium only).</p>
 
 <p>Search covers titles, article text and video transcripts. A transcript hit is a <strong>moment</strong> — it names the time and seeks there when you open it. An item with no title is found by its address.</p>
 
 <figure><a href="img/phone-search.png"><img src="img/phone-search.png" alt="Search results on a phone" loading="lazy"></a></figure>
 
-<p>The text box in the filter panel is a different thing: it narrows the list in front of you rather than opening results of its own. It matches the title, the source's name and the summary — Search also reads article text and transcripts.</p>
+<p>The text box in the filter panel (Premium only) is a different thing: it narrows the list in front of you rather than opening results of its own. It matches the title, the source's name, the summary, the article's text and the tags, and takes the terms listed under <a href="guide-the-window.html#the-filter-panel">The filter panel</a>. Only Search reads transcripts.</p>
 
 <figure><a href="img/phone-filters.png"><img src="img/phone-filters.png" alt="The filter panel on a phone" loading="lazy"></a></figure>
 
@@ -70,11 +70,13 @@
 
 <h2 id="rules-premium-only">Rules (Premium only)</h2>
 
-<p>A rule acts on new articles that match a filter. It can mark them read, add a tag, keep them out of the automatic summaries, or move them to the Trash, and one rule can do several of these. A rule for job posts, for example, can match titles containing "is hiring" or addresses containing <code>jobs.ashbyhq.com</code> and mark them read as they arrive.</p>
+<p>A rule acts on new articles that match a filter. It can mark them read, add a tag, keep them out of the automatic summaries, or move them to the Trash, and one rule can do several of these. A rule that moves an article to the Trash does nothing else to it. An article in the Trash can be restored for 30 days as usual.</p>
 
-<p>Rules are under <strong>Configuration › Basic › Rules</strong>, with <strong>New rule</strong> and a switch on each rule. A filter can name sources, groups, kinds and tags, words the title contains or does not contain, and part of the article's address. <strong>Make a rule from this filter</strong>, beside the sort button above the list, opens a new rule filled in from the filter you are using.</p>
+<p>Rules are under <strong>Configuration › Basic › Rules</strong>, with <strong>New rule</strong> and a switch on each rule. A filter can name sources, groups, kinds and tags, words the title contains or does not contain, and part of the article's address. An article must match all of them. For job posts, then, titles containing "is hiring" and addresses containing <code>jobs.ashbyhq.com</code> are two rules, each marking its articles read as they arrive. A rule can be saved only with a name, something in its filter and at least one action. The bin on a rule's row deletes it at once; it does not go to the Trash.</p>
 
-<p>A rule acts on new articles only. When you save one, it offers once to act on the articles that match now as well, and says how many there are. Moving to the Trash comes before everything else, and an article in the Trash can be restored for 30 days as usual.</p>
+<p><strong>Make a rule from this filter</strong> is in the filter panel, after the sort button. It shows once a source, a kind, a tag or a <code>title:</code> term narrows the list, and opens a new rule filled in with those. The read, summarized and date filters and plain words are not carried.</p>
+
+<p>A rule acts on new articles only. Each time you save one, new or changed, it offers to act on the articles that match now as well, and says how many there are.</p>
 
 <p><strong>Once per article</strong> is on for a new rule: the rule never acts twice on the same article, on any device, even if the article is fetched again. Switched off, the rule acts again each time the article is fetched anew. <strong>Run again on matching articles</strong>, in the rule's form, makes the rule forget which articles it has acted on and runs it over what matches now; it says how many first.</p>
 

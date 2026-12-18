@@ -61,7 +61,7 @@
 <h2 id="the-three-tabs">Die drei Tabs</h2>
 
 <ul>
-<li><strong>Zusammenfassung</strong> — was das Modell geschrieben hat, in drei einklappbaren Abschnitten: <strong>Kurz gefasst</strong> (drei Sätze), <strong>Kernpunkte</strong> (einer pro Thema, jeder mit einem Titel und ein paar erklärenden Sätzen) und <strong>Glossar</strong> (die Begriffe, die es für erklärenswert hielt). Punkte aus einem Video tragen Zeitmarken, die an die Stelle springen. <code>Shift</code>+<code>1</code>–<code>3</code> klappen sie ein.</li>
+<li><strong>Zusammenfassung</strong> — was das Modell geschrieben hat, in drei einklappbaren Abschnitten: <strong>Kurz gefasst</strong> (drei Sätze, wenn Sie keine andere Länge einstellen), <strong>Kernpunkte</strong> (einer pro Thema, jeder mit einem Titel und ein paar erklärenden Sätzen) und <strong>Glossar</strong> (die Begriffe, die es für erklärenswert hielt). Punkte aus einem Video tragen Zeitmarken, die an die Stelle springen. <code>Shift</code>+<code>1</code>–<code>3</code> klappen sie ein.</li>
 <li><strong>Quelle</strong> — der Artikel selbst oder das Transkript.</li>
 <li><strong>Details</strong> — woher er kam, wann, welches Modell ihn zusammengefasst hat und was das gekostet hat.</li>
 </ul>
@@ -74,8 +74,10 @@
 
 <ul>
 <li><strong>Speichern</strong> — legt ihn in der Liste ab, die das Regal ausgefüllt zeigt; das ist <strong>Gespeichert</strong>, bis Sie eine andere wählen. Das <strong>▾</strong> daneben, ein Rechtsklick oder langes Drücken wählt eine andere Liste oder legt eine an.</li>
-<li><strong>Als gelesen</strong> — bei Artikeln aus einem Feed. Bei eingeschaltetem Ungelesen-Filter bringt Sie das zum nächsten; der letzte schließt den Leser.</li>
-<li><strong>Löschen</strong> — nur bei Artikeln, die Sie aufbewahrt haben. Es fragt zweimal, und beim zweiten Mal heißt es <strong>Überall löschen?</strong>, denn es entfernt den Artikel von jedem Gerät, mit dem Sie synchronisieren, und verhindert, dass ein Feed ihn zurückbringt.</li>
+<li><strong>Als gelesen</strong> — bei jedem Artikel. Bei eingeschaltetem Ungelesen-Filter bringt Sie das zum nächsten; der letzte schließt den Leser.</li>
+<li><strong>Teilen</strong> — schickt den Artikel über das Teilen-Menü des Systems. Was es schickt, legen Sie unter <strong>Teilen</strong> in der Konfiguration fest.</li>
+<li><strong>Protokoll anzeigen</strong> — öffnet das Protokoll mit nur den Zeilen dieses Artikels. Nur wenn <strong>Konfiguration › Erweitert › Fehlersuche › Protokoll › Protokoll an Artikeln anzeigen</strong> eingeschaltet ist.</li>
+<li><strong>Löschen</strong> — nur bei Artikeln, die Sie aufbewahrt haben, und nur in einem breiten Fenster. Es fragt zweimal, und beim zweiten Mal heißt es <strong>Überall löschen?</strong>, denn es entfernt den Artikel von jedem Gerät, mit dem Sie synchronisieren, und verhindert, dass ein Feed ihn zurückbringt.</li>
 </ul>
 
 <h2 id="moving-between-articles">Zwischen Artikeln wechseln</h2>
@@ -102,7 +104,7 @@
 
 <p>Die <code>Leertaste</code> ist die Taste, die weitergeht. Sie bewegt um eine Seite nach unten, und steht der Artikel schon am Ende, öffnet sie den nächsten Artikel, der wie bei <code>j</code> von unten hereingleitet. <code>Umschalt+Leertaste</code> bewegt um eine Seite nach oben und öffnet vom Anfang des Artikels aus den vorherigen. Ein Artikel, der ins Fenster passt, wird schon mit der ersten <code>Leertaste</code> umgeblättert. Wer die Taste gedrückt hält, blättert nicht mehr als einen Artikel um.</p>
 
-<p><code>Tab</code> und <code>Umschalt+Tab</code> wechseln zwischen Regal, Liste und Artikel, ebenso <code>→</code> und <code>←</code>. Sie halten am ersten und am letzten Bereich an, statt im Kreis zu laufen, und tun nichts, wenn das Fenster nur einen Bereich zeigt. Seit dieser Version gehen <code>←</code> und <code>→</code> nicht mehr durch die Liste und öffnen nicht mehr den vorherigen und nächsten Artikel, und sie klappen auch keine Gruppe im Regal mehr zu oder auf: Dort klappt <code>↵</code> eine Gruppe ein und aus, und <code>⇧↵</code> filtert auf sie. Ein Ziehen zur Seite blättert den Artikel weiter um.</p>
+<p><code>Tab</code> und <code>Umschalt+Tab</code> wechseln zwischen Regal, Liste und Artikel, ebenso <code>→</code> und <code>←</code>. Sie halten am ersten und am letzten Bereich an, statt im Kreis zu laufen, und tun nichts, wenn das Fenster nur einen Bereich zeigt. <code>←</code> und <code>→</code> gehen nicht durch die Liste und öffnen nicht den vorherigen und nächsten Artikel, und sie klappen keine Gruppe im Regal zu oder auf: Dort klappt <code>↵</code> eine Gruppe ein und aus, und <code>⇧↵</code> filtert auf sie. Ein Ziehen zur Seite blättert den Artikel um.</p>
 
 <p>Diese Bewegungen gleiten an die neue Stelle, statt zu springen. <strong>Konfiguration › Grundlegend › Navigation › Scrollen › Weiches Scrollen</strong> schaltet das aus. Es ist auch aus, wenn Ihr System weniger Bewegung verlangt.</p>
 
@@ -116,15 +118,24 @@
 <thead><tr><th>Er sagt</th><th>Was passiert ist</th></tr></thead>
 <tbody>
 <tr><td>Dieses Video hat keine Untertitel</td><td>Es gibt kein Transkript zum Lesen</td></tr>
+<tr><td>Dieses Video ist für die Mitglieder des Kanals</td><td>Es gibt kein Transkript zum Abrufen</td></tr>
+<tr><td>Dies wurde noch nicht gesendet</td><td>Eine Premiere oder ein Livestream, der noch kommt</td></tr>
 <tr><td>YouTube hat die App gebeten, langsamer zu machen</td><td>YouTube hat die Untertitel vorerst verweigert. Unter Linux versucht die App zuerst, sie über die Seite des Videos in ihrem versteckten Seiten-Renderer zu holen, aus dem Player oder aus dem Bereich <strong>Transkript anzeigen</strong></td></tr>
 <tr><td>Die Seite kam an, enthielt aber keinen Artikel</td><td>Die Seite baut ihren Text erst im Browser auf</td></tr>
+<tr><td>Diese Adresse liefert eine Datei statt einer Webseite</td><td>Es gibt keinen Artikeltext zum Anzeigen</td></tr>
+<tr><td>Dieses PDF ist ein Scan</td><td>Das PDF enthält keinen Text</td></tr>
 <tr><td>Die Website hat statt des Artikels eine Bot-Prüfung geliefert</td><td>Eine Seite „Beweisen Sie, dass Sie ein Mensch sind“</td></tr>
 <tr><td>Hinter einer Bezahlschranke</td><td>Angekommen ist das Angebot</td></tr>
+<tr><td>Die Website akzeptiert die Anmeldung nicht mehr</td><td>Die auf diesem Gerät gespeicherte Anmeldung ist abgelaufen</td></tr>
+<tr><td>Die Website war nicht erreichbar</td><td>Die Website ist offline, oder das Gerät ist es</td></tr>
+<tr><td>Die Antwort kam an, war aber nicht lesbar</td><td>Etwas Verstümmeltes kam zurück</td></tr>
 <tr><td>Die Seite ist weg</td><td>Entfernt oder verschoben</td></tr>
 <tr><td>Nicht auf diesem Gerät</td><td>Ein anderes Gerät hat ihn, oder niemand hat ihn abgerufen</td></tr>
 </tbody></table></div>
 
-<p>Spätere Prüfungen versuchen es nach dem Bremsen von selbst noch ein paar Mal. Von den übrigen lohnt nur beim letzten ein neuer Versuch, und <strong>Text holen</strong> tut genau das.</p>
+<p>Spätere Prüfungen versuchen einige davon von selbst noch ein paar Mal: das Bremsen, die Bot-Prüfung, eine nicht erreichbare Website und eine nicht lesbare Antwort. Ein Video ohne Untertitel wird erneut versucht, solange es ein paar Tage alt ist, und eines, das noch nicht gesendet wurde, zwei Wochen lang. <strong>Text holen</strong> wird bei jedem Grund angeboten und versucht es sofort.</p>
+
+<p>Wenn der Feed den Artikel beschrieben hat, steht seine Beschreibung über dem Satz, unter „Von der Quelle“ und dem Namen des Feeds. In Premium bieten eine Bot-Prüfung, eine Bezahlschranke, eine abgelaufene Anmeldung, ein Video nur für Mitglieder oder eine Zustimmungsseite außerdem <strong>Bei … anmelden</strong> für die Website an.</p>
 
 <p>Wenn die Prüfungen aufhören, es zu versuchen, zeigt die Glocke „N Artikel von &lt;Quelle&gt; konnten nicht gelesen werden“. <strong>Text holen</strong> in dieser Zeile versucht alle noch einmal in einem Durchgang, und <strong>Anhalten</strong> im Statusstreifen beendet es.</p>
 

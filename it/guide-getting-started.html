@@ -61,7 +61,10 @@
 <tbody>
 <tr><td>L’indirizzo di un feed (<code>…/feed.xml</code>, <code>…/rss</code>, <code>feeds.…</code>)</td><td>Un feed</td></tr>
 <tr><td>La home page di un sito</td><td>Un feed, se la pagina ne segnala uno</td></tr>
-<tr><td>L’indirizzo di un canale o di un video YouTube</td><td>Quel canale</td></tr>
+<tr><td>L’indirizzo di un canale YouTube</td><td>Quel canale</td></tr>
+<tr><td>L’indirizzo di una playlist YouTube</td><td>Quella playlist</td></tr>
+<tr><td>L’indirizzo di un video YouTube</td><td>Il video stesso, conservato una volta</td></tr>
+<tr><td>Un canale, un account o una playlist PeerTube</td><td>Quel canale, account o playlist; ogni video viene letto dai suoi sottotitoli</td></tr>
 <tr><td>Un account Mastodon (<code>@nome@server</code>)</td><td>I post di quell’account</td></tr>
 <tr><td>Un profilo Nostr (<code>npub1…</code> o <code>nprofile1…</code>)</td><td>Le note e gli articoli di quell’autore</td></tr>
 <tr><td>Un canale Telegram pubblico (<code>t.me/nome</code>)</td><td>I post di quel canale</td></tr>
@@ -84,9 +87,9 @@
 
 <h2 id="what-happens-on-the-first-check">Che cosa succede al primo controllo</h2>
 
-<p>La prima lettura di un feed porta l’archivio che il feed offre in quel momento: quindici video, trenta articoli. Niente di tutto ciò è nuovo per te, quindi <strong>niente viene riassunto automaticamente</strong>. Lo è solo ciò che viene pubblicato dopo l’iscrizione.</p>
+<p>Un feed elenca il suo archivio recente: quindici video, trenta articoli. Il primo controllo ne tiene solo i tre più recenti, e i controlli successivi saltano tutto ciò che è più vecchio di quei tre. Nessuno dei tre è nuovo per te, quindi <strong>niente viene riassunto automaticamente</strong>. Lo è solo ciò che viene pubblicato dopo l’iscrizione.</p>
 
-<p>Tutto ciò che è più vecchio si può comunque riassumere quando vuoi: aprilo e premi <strong>Riassumi</strong>, oppure usa il pulsante per più articoli descritto in <a href="guide-summaries.html#summaries">Riassunti</a>.</p>
+<p>Per portare elementi più vecchi, usa <strong>Carica elementi più vecchi…</strong> nel pannello della fonte (<a href="guide-managing-sources.html#managing-sources">Gestire le fonti</a>). Tutto si può comunque riassumere quando vuoi: aprilo e premi <strong>Riassumi</strong>, oppure usa il pulsante per più articoli descritto in <a href="guide-summaries.html#summaries">Riassunti</a>.</p>
 
 <p class="muted small"><a href="guide-first-steps.html">← Primi passi</a> · <a href="guide.html">Indice</a> · <a href="guide-the-window.html">La finestra →</a></p>
 

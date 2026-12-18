@@ -61,7 +61,7 @@
 <h2 id="the-three-tabs">Tri karty</h2>
 
 <ul>
-<li><strong>Zhrnutie</strong> — to, čo napísal model, v troch rozbaľovacích sekciách: <strong>V skratke</strong> (tri vety), <strong>Hlavné body</strong> (jeden na každú tému, každý s názvom a pár vetami vysvetlenia) a <strong>Slovníček</strong> (pojmy, ktoré model považoval za vhodné vysvetliť). Body z videa majú časové značky, ktoré preskočia na dané miesto. <code>Shift</code>+<code>1</code>–<code>3</code> ich zbalia.</li>
+<li><strong>Zhrnutie</strong> — to, čo napísal model, v troch rozbaľovacích sekciách: <strong>V skratke</strong> (tri vety, ak nenastavíte inú dĺžku), <strong>Hlavné body</strong> (jeden na každú tému, každý s názvom a pár vetami vysvetlenia) a <strong>Slovníček</strong> (pojmy, ktoré model považoval za vhodné vysvetliť). Body z videa majú časové značky, ktoré preskočia na dané miesto. <code>Shift</code>+<code>1</code>–<code>3</code> ich zbalia.</li>
 <li><strong>Zdroj</strong> — samotný článok alebo prepis.</li>
 <li><strong>Podrobnosti</strong> — odkiaľ článok pochádza, kedy, ktorý model ho zhrnul a koľko to stálo.</li>
 </ul>
@@ -74,8 +74,10 @@
 
 <ul>
 <li><strong>Uložiť</strong> — zaradí článok do zoznamu, ktorý je na polici vyplnený; kým nevyberiete iný, je to <strong>Uložené</strong>. <strong>▾</strong> vedľa neho, kliknutie pravým tlačidlom alebo podržanie vyberie iný zoznam alebo vytvorí nový.</li>
-<li><strong>Označiť prečítané</strong> — pri článkoch z kanála. So zapnutým filtrom neprečítaných vás to presunie na ďalší; posledný čítačku zatvorí.</li>
-<li><strong>Odstrániť</strong> — iba pri článkoch, ktoré ste si uložili. Pýta sa dvakrát a pri druhom stlačení píše <strong>Odstrániť všade?</strong>, pretože článok odstráni zo všetkých zariadení, s ktorými synchronizujete, a zabráni tomu, aby ho niektorý kanál priniesol späť.</li>
+<li><strong>Označiť prečítané</strong> — pri každom článku. So zapnutým filtrom neprečítaných vás to presunie na ďalší; posledný čítačku zatvorí.</li>
+<li><strong>Zdieľať</strong> — pošle článok cez systémový zdieľací list. Čo pošle, sa nastavuje v časti <strong>Zdieľať</strong> v Nastaveniach.</li>
+<li><strong>Zobraziť trasovanie</strong> — otvorí trasovanie iba s riadkami tohto článku. Len keď je zapnuté <strong>Nastavenia › Pokročilé › Ladenie › Trasovanie › Zobrazovať trasovanie pri článkoch</strong>.</li>
+<li><strong>Odstrániť</strong> — iba pri článkoch, ktoré ste si uložili, a iba v širokom okne. Pýta sa dvakrát a pri druhom stlačení píše <strong>Odstrániť všade?</strong>, pretože článok odstráni zo všetkých zariadení, s ktorými synchronizujete, a zabráni tomu, aby ho niektorý kanál priniesol späť.</li>
 </ul>
 
 <h2 id="moving-between-articles">Prechod medzi článkami</h2>
@@ -102,7 +104,7 @@
 
 <p><code>Medzerník</code> je kláves, ktorý ide ďalej. Posunie o stranu nadol, a keď je článok už na konci, otvorí ďalší článok, ktorý sa vsunie zdola tak, ako pri <code>j</code>. <code>Shift+medzerník</code> posunie o stranu nahor a od začiatku článku otvorí predchádzajúci. Článok, ktorý sa zmestí do okna, otočí už prvý <code>medzerník</code>. Držanie klávesu neotočí viac ako jeden článok.</p>
 
-<p><code>Tab</code> a <code>Shift+Tab</code> prechádzajú medzi policou, zoznamom a článkom, rovnako ako <code>→</code> a <code>←</code>. Na prvom a poslednom paneli sa zastavia namiesto toho, aby išli dokola, a keď okno ukazuje jediný panel, nerobia nič. Od tejto verzie <code>←</code> a <code>→</code> už neprechádzajú zoznamom ani neotvárajú predchádzajúci a ďalší článok a už nezbaľujú ani nerozbaľujú skupinu v polici: skupinu tam zbalí <code>↵</code> a vyfiltruje <code>⇧↵</code>. Potiahnutie do strany článok naďalej otáča.</p>
+<p><code>Tab</code> a <code>Shift+Tab</code> prechádzajú medzi policou, zoznamom a článkom, rovnako ako <code>→</code> a <code>←</code>. Na prvom a poslednom paneli sa zastavia namiesto toho, aby išli dokola, a keď okno ukazuje jediný panel, nerobia nič. <code>←</code> a <code>→</code> neprechádzajú zoznamom, neotvárajú predchádzajúci ani ďalší článok a nezbaľujú ani nerozbaľujú skupinu v polici: skupinu tam zbalí <code>↵</code> a vyfiltruje <code>⇧↵</code>. Potiahnutie do strany článok otáča.</p>
 
 <p>Tieto posuny kĺžu na nové miesto, namiesto aby skočili. <strong>Nastavenia › Základné › Navigácia › Posúvanie › Plynulé posúvanie</strong> to vypne. Vypnuté je aj vtedy, keď systém žiada obmedziť pohyb.</p>
 
@@ -116,15 +118,24 @@
 <thead><tr><th>Píše</th><th>Čo sa stalo</th></tr></thead>
 <tbody>
 <tr><td>Toto video nemá titulky</td><td>Nie je k dispozícii prepis</td></tr>
+<tr><td>Toto video je pre členov kanála</td><td>Nie je čo stiahnuť ako prepis</td></tr>
+<tr><td>Toto sa ešte nevysielalo</td><td>Premiéra alebo živé vysielanie, ktoré ešte len bude</td></tr>
 <tr><td>YouTube požiadal aplikáciu o spomalenie</td><td>YouTube zatiaľ titulky odmietol. V Linuxe sa ich aplikácia najprv pokúsi získať zo stránky videa vo svojom skrytom vykresľovači stránok, z jej prehrávača alebo z panela <strong>Zobraziť prepis</strong></td></tr>
 <tr><td>Stránka dorazila, ale článok v nej nebol</td><td>Stránka skladá text až v prehliadači</td></tr>
+<tr><td>Táto adresa ponúka súbor, nie webovú stránku</td><td>Nie je tu text článku, ktorý by sa dal ukázať</td></tr>
+<tr><td>Tento PDF je sken</td><td>V PDF nie je žiadny text</td></tr>
 <tr><td>Web poslal kontrolu proti robotom</td><td>Stránka typu „dokážte, že ste človek“</td></tr>
 <tr><td>Za platenou bránou</td><td>Prišla iba ponuka predplatného</td></tr>
+<tr><td>Web už neprijíma prihlásenie</td><td>Prihlásenie uložené v tomto zariadení vypršalo</td></tr>
+<tr><td>Web sa nepodarilo zastihnúť</td><td>Web nefunguje alebo zariadenie je offline</td></tr>
+<tr><td>Odpoveď prišla, ale nedala sa prečítať</td><td>Vrátilo sa niečo pokazené</td></tr>
 <tr><td>Stránka už neexistuje</td><td>Bola odstránená alebo presunutá</td></tr>
 <tr><td>Nie je v tomto zariadení</td><td>Má ho iné zariadenie, alebo ho nikto nestiahol</td></tr>
 </tbody></table></div>
 
-<p>Ďalšie kontroly samy niekoľkokrát skúsia spomalenie znova. Z ostatných sa oplatí skúšať znova iba posledný prípad, a to urobí <strong>Získať text</strong>.</p>
+<p>Ďalšie kontroly niektoré z týchto prípadov samy niekoľkokrát skúsia znova: spomalenie, kontrolu proti robotom, web, ktorý sa nepodarilo zastihnúť, a odpoveď, ktorá sa nedala prečítať. Video bez titulkov sa skúša znova, kým je staré pár dní, a video, ktoré sa ešte nevysielalo, dva týždne. <strong>Získať text</strong> je k dispozícii pri akomkoľvek dôvode a skúsi to hneď.</p>
+
+<p>Keď kanál článok opísal, jeho popis sa ukáže nad vetou, pod „Zo zdroja“ a názvom kanála. V Premium kontrola proti robotom, platená brána, vypršané prihlásenie, video pre členov alebo stránka so súhlasom ponúkne aj <strong>Prihlásiť sa na</strong> web.</p>
 
 <p>Keď kontroly prestanú skúšať, zvonček ukáže „Články zo zdroja &lt;zdroj&gt;, ktoré sa nedali prečítať: N“. <strong>Získať text</strong> na tom riadku skúsi všetky znova v jednom behu a <strong>Zastaviť</strong> v stavovom pruhu ho ukončí.</p>
 

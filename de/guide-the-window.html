@@ -55,12 +55,15 @@
 <div class="scroll"><table>
 <thead><tr><th>Element</th><th>Was es tut</th></tr></thead>
 <tbody>
-<tr><td><strong>DE</strong></td><td>Die Sprache der Oberfläche</td></tr>
-<tr><td><strong>Filtern</strong></td><td>Zeigt und verbirgt das Filterfeld</td></tr>
+<tr><td><strong>DE</strong></td><td>Die Sprache der Oberfläche. Nur in einem breiten Fenster</td></tr>
+<tr><td><strong>Filtern</strong></td><td>Zeigt und verbirgt das Filterfeld. Solange das Feld offen ist, heißt es <strong>Filter ausblenden</strong></td></tr>
+<tr><td>Die Glocke</td><td><strong>Hinweise</strong>, mit ihrer Anzahl. Nur solange es welche gibt</td></tr>
 <tr><td><strong>?</strong></td><td>Hilfe zu dem, was auf dem Bildschirm ist</td></tr>
 </tbody></table></div>
 
-<p><strong>Filtern</strong> erscheint, solange die Liste auf dem Bildschirm ist — auch wenn ein Artikel daneben offen ist. Die Schaltfläche wird ausgefüllt und heißt <strong>Gefiltert</strong>, sobald etwas die Liste eingrenzt. So sagt eine Liste, die nur einen Teil von sich zeigt, immer, warum. Auf einem Smartphone öffnet <strong>☰</strong> das Regal, und <strong>Filtern</strong> ist die Schaltfläche neben <strong>?</strong>.</p>
+<p><strong>Filtern</strong> erscheint, solange die Liste auf dem Bildschirm ist — auch wenn ein Artikel daneben offen ist. Die Schaltfläche wird ausgefüllt und heißt <strong>Gefiltert</strong>, sobald etwas die Liste eingrenzt. So sagt eine Liste, die nur einen Teil von sich zeigt, immer, warum. In einem schmalen Fenster ist sie ein Symbol ohne Wort. Auf einem Smartphone öffnet <strong>☰</strong> das Regal, und <strong>Filtern</strong> steht neben <strong>?</strong>, mit der Glocke dazwischen, wenn es Hinweise gibt. Solange ein Artikel offen ist, stehen seine eigenen Schaltflächen in derselben Leiste (siehe <a href="guide-reading.html#the-toolbar">Die Werkzeugleiste</a>).</p>
+
+<p><strong>Konfiguration › Grundlegend › Darstellung › Leiste › Leiste am unteren Rand</strong> legt die Leiste an den unteren Rand, wo die Hand, die das Smartphone hält, sie erreicht. <strong>Konfiguration › Grundlegend › Darstellung › Leiste › Schaltflächen der Leiste</strong> legt fest, welche Schaltflächen die Leiste trägt: Ziehen Sie eine, um die Reihenfolge zu ändern, und schalten Sie eine aus, um sie zu entfernen. Eine Schaltfläche erscheint trotzdem nur auf den Bildschirmen, wo sie passt.</p>
 
 <h2 id="the-shelf">Das Regal</h2>
 
@@ -95,8 +98,25 @@
 <tr><td><strong>Alle als gelesen markieren</strong></td><td>Markiert alles, was der Filter erfasst</td></tr>
 <tr><td><strong>Alle zusammenfassen</strong></td><td>Fasst alles zusammen, was der Filter erfasst</td></tr>
 <tr><td>Chips für die Art</td><td>Videos, Feeds, Beiträge — klicken zum Eingrenzen</td></tr>
-<tr><td>Das Textfeld</td><td>Findet ein Wort in Titel, Quelle oder Zusammenfassung, oder <code>tag:name</code></td></tr>
+<tr><td><strong>Regel aus diesem Filter erstellen</strong></td><td>Nur in Premium. Siehe <a href="guide-finding-things.html#rules-premium-only">Regeln</a></td></tr>
+<tr><td>Das Textfeld (nur Premium)</td><td>Findet ein Wort im Titel, im Namen der Quelle, in der Zusammenfassung, im Text des Artikels oder in seinen Schlagwörtern, und die Begriffe unten</td></tr>
 </tbody></table></div>
+
+<p>Das Textfeld nimmt auch diese Begriffe an. Mehrere Begriffe grenzen gemeinsam ein; ein <code>OR</code> zwischen zwei <code>tag:</code>-Begriffen erweitert stattdessen. Ein Wert mit Leerzeichen steht in Anführungszeichen.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Begriff</th><th>Zeigt</th></tr></thead>
+<tbody>
+<tr><td><code>tag:linux</code></td><td>Artikel mit diesem Schlagwort oder aus einer Quelle mit ihm</td></tr>
+<tr><td><code>!tag:linux</code></td><td>Artikel ohne es. <code>!</code> vor einem Begriff kehrt ihn um</td></tr>
+<tr><td><code>tag:linux OR tag:bsd</code></td><td>Artikel mit einem der beiden Schlagwörter</td></tr>
+<tr><td><code>title:word</code> oder <code>name:word</code></td><td>Artikel, deren Titel das Wort enthält</td></tr>
+<tr><td><code>since:3d</code>, <code>until:12h</code></td><td>Artikel der letzten drei Tage oder älter als zwölf Stunden. <code>h</code> Stunden, <code>d</code> Tage, <code>w</code> Wochen, oder ein Datum wie <code>2026-12-01</code></td></tr>
+<tr><td><code>read:yes</code>, <code>read:no</code></td><td>Gelesene oder ungelesene Artikel</td></tr>
+<tr><td><code>summarized:yes</code>, <code>summarized:no</code></td><td>Artikel mit oder ohne Zusammenfassung</td></tr>
+</tbody></table></div>
+
+<p>Ein Begriff, den die App nicht lesen kann, bleibt als gewöhnliche Wörter im Feld.</p>
 
 <p>Die Sortierung schaltet weiter: <strong>Neueste zuerst → Älteste zuerst → Titel A–Z → Titel Z–A → Feed A–Z → Feed Z–A</strong> und wieder von vorn.</p>
 
@@ -124,6 +144,15 @@
 <tr><td><strong>Zeilenabstand</strong>, <strong>Spaltenbreite</strong></td><td><strong>Konfiguration › Grundlegend › Darstellung › Artikel</strong></td></tr>
 <tr><td>Wo der Artikel steht</td><td><strong>Konfiguration › Grundlegend › Navigation › Bereiche und Regal › Anordnung</strong></td></tr>
 <tr><td><strong>Nach Quelle gruppieren</strong></td><td><strong>Konfiguration › Grundlegend › Darstellung › Liste › Nach Quelle gruppieren</strong></td></tr>
+<tr><td><strong>Kopfzeile sichtbar halten</strong>: Name, Zahlen und Filter der Liste bleiben beim Scrollen oben. Anfangs aus</td><td><strong>Konfiguration › Grundlegend › Darstellung › Liste › Kopfzeile sichtbar halten</strong></td></tr>
+<tr><td><strong>Einträge pro Seite</strong>: 25, 50 (Standard), 100 oder 200</td><td><strong>Konfiguration › Grundlegend › Darstellung › Liste › Einträge pro Seite</strong></td></tr>
+<tr><td><strong>Schlagwörter unter Feeds im Regal</strong>. Anfangs aus</td><td><strong>Konfiguration › Grundlegend › Darstellung › Liste › Schlagwörter unter Feeds im Regal</strong></td></tr>
+<tr><td><strong>Erscheinungsbild</strong>: <strong>Systemeinstellung folgen</strong>, <strong>Papier</strong> oder <strong>Nacht</strong></td><td><strong>Konfiguration › Grundlegend › Darstellung › Erscheinungsbild</strong></td></tr>
+<tr><td><strong>Schrift des Geräts verwenden</strong> statt der eigenen Schrift der App</td><td><strong>Konfiguration › Grundlegend › Darstellung › Text › Schrift des Geräts verwenden</strong></td></tr>
+<tr><td>Die Tabs <strong>Zusammenfassung</strong>, <strong>Quelle</strong> und <strong>Details</strong> <strong>Über dem Artikel</strong> oder <strong>Unter dem Artikel</strong> (Standard)</td><td><strong>Konfiguration › Grundlegend › Darstellung › Artikel › Zusammenfassung, Quelle und Details</strong></td></tr>
+<tr><td><strong>Die Reiterzeile</strong>: <strong>Immer sichtbar</strong> (Standard) oder <strong>Teil des Artikels</strong>, dann scrollt sie mit dem Text</td><td><strong>Konfiguration › Grundlegend › Darstellung › Artikel › Die Reiterzeile</strong></td></tr>
+<tr><td><strong>Bild</strong></td><td><strong>Konfiguration › Grundlegend › Darstellung › Artikel › Bild</strong></td></tr>
+<tr><td><strong>Transkripte aufräumen</strong>: fügt die Teile der Untertitel zusammen. Anfangs an</td><td><strong>Konfiguration › Grundlegend › Darstellung › Artikel › Transkripte aufräumen</strong></td></tr>
 </tbody></table></div>
 
 <p><strong>Listendichte</strong> bestimmt, wie viel von jedem Eintrag die Liste zeichnet:</p>

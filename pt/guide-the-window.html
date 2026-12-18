@@ -55,12 +55,15 @@
 <div class="scroll"><table>
 <thead><tr><th>Controlo</th><th>O que faz</th></tr></thead>
 <tbody>
-<tr><td><strong>EN</strong></td><td>O idioma da interface</td></tr>
-<tr><td><strong>Filtrar</strong></td><td>Mostra e esconde o painel de filtros</td></tr>
+<tr><td><strong>EN</strong></td><td>O idioma da interface. Só numa janela larga</td></tr>
+<tr><td><strong>Filtrar</strong></td><td>Mostra e esconde o painel de filtros. Diz <strong>Ocultar filtros</strong> enquanto o painel está aberto</td></tr>
+<tr><td>O sino</td><td><strong>Avisos</strong>, com quantos há. Só enquanto houver algum</td></tr>
 <tr><td><strong>?</strong></td><td>Ajuda sobre o que está no ecrã</td></tr>
 </tbody></table></div>
 
-<p><strong>Filtrar</strong> aparece enquanto a lista está no ecrã — o que inclui ler um artigo ao lado dela. O botão Filtrar fica preenchido e passa a dizer <strong>Filtrado</strong> sempre que algo está a reduzir a lista, por isso uma lista que mostra só uma parte de si diz sempre porquê. Num telemóvel, <strong>☰</strong> abre a estante e <strong>Filtrar</strong> é o botão ao lado de <strong>?</strong>.</p>
+<p><strong>Filtrar</strong> aparece enquanto a lista está no ecrã — o que inclui ler um artigo ao lado dela. O botão Filtrar fica preenchido e passa a dizer <strong>Filtrado</strong> sempre que algo está a reduzir a lista, por isso uma lista que mostra só uma parte de si diz sempre porquê. Numa janela estreita é um ícone sem palavra. Num telemóvel, <strong>☰</strong> abre a estante e <strong>Filtrar</strong> fica ao lado de <strong>?</strong>, com o sino entre os dois quando há avisos. Enquanto um artigo está aberto, os seus próprios botões estão na mesma barra (veja <a href="guide-reading.html#the-toolbar">A barra de ferramentas</a>).</p>
+
+<p><strong>Configuração › Básico › Aspeto › Barra › Barra junto ao fundo</strong> passa a barra para a margem de baixo, onde a mão que segura o telemóvel lhe chega. <strong>Configuração › Básico › Aspeto › Barra › Botões da barra</strong> define que botões a barra tem: arraste um para mudar a ordem, e desligue um para o tirar. Um botão continua a aparecer só nos ecrãs onde se aplica.</p>
 
 <h2 id="the-shelf">A estante</h2>
 
@@ -95,8 +98,25 @@
 <tr><td><strong>Marcar tudo como lido</strong></td><td>Marca tudo o que o filtro abrange</td></tr>
 <tr><td><strong>Resumir tudo</strong></td><td>Resume tudo o que o filtro abrange</td></tr>
 <tr><td>Chips de tipo</td><td>Vídeos, feeds, publicações — clique para reduzir</td></tr>
-<tr><td>A caixa de texto</td><td>Procura uma palavra no título, na fonte ou no resumo, ou <code>tag:nome</code></td></tr>
+<tr><td><strong>Criar uma regra a partir deste filtro</strong></td><td>Só Premium. Veja <a href="guide-finding-things.html#rules-premium-only">Regras</a></td></tr>
+<tr><td>A caixa de texto (só Premium)</td><td>Procura uma palavra no título, no nome da fonte, no resumo, no texto do artigo ou nas suas etiquetas, e os termos abaixo</td></tr>
 </tbody></table></div>
+
+<p>A caixa de texto também aceita estes termos. Os termos reduzem em conjunto; ponha <code>OR</code> entre dois termos <code>tag:</code> para alargar em vez disso. Um valor com um espaço vai entre aspas.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Termo</th><th>Mostra</th></tr></thead>
+<tbody>
+<tr><td><code>tag:linux</code></td><td>Artigos com essa etiqueta, ou de uma fonte que a tenha</td></tr>
+<tr><td><code>!tag:linux</code></td><td>Artigos sem ela. <code>!</code> antes de qualquer termo inverte-o</td></tr>
+<tr><td><code>tag:linux OR tag:bsd</code></td><td>Artigos com uma das duas etiquetas</td></tr>
+<tr><td><code>title:palavra</code> ou <code>name:palavra</code></td><td>Artigos cujo título contém a palavra</td></tr>
+<tr><td><code>since:3d</code>, <code>until:12h</code></td><td>Artigos dos últimos três dias, ou com mais de doze horas. <code>h</code> horas, <code>d</code> dias, <code>w</code> semanas, ou uma data como <code>2026-12-01</code></td></tr>
+<tr><td><code>read:yes</code>, <code>read:no</code></td><td>Artigos lidos ou por ler</td></tr>
+<tr><td><code>summarized:yes</code>, <code>summarized:no</code></td><td>Artigos com ou sem resumo</td></tr>
+</tbody></table></div>
+
+<p>Um termo que a aplicação não consegue ler fica na caixa como palavras simples.</p>
 
 <p>A ordenação percorre: <strong>Mais recentes → Mais antigos → Título A–Z → Título Z–A → Fonte A–Z → Fonte Z–A</strong>, e volta ao início.</p>
 
@@ -124,6 +144,15 @@
 <tr><td><strong>Entrelinha</strong>, <strong>Largura da coluna</strong></td><td><strong>Configuração › Básico › Aspeto › Artigo</strong></td></tr>
 <tr><td>Onde fica o artigo</td><td><strong>Configuração › Básico › Navegação › Painéis e estante › Disposição</strong></td></tr>
 <tr><td><strong>Agrupar por fonte</strong></td><td><strong>Configuração › Básico › Aspeto › Lista › Agrupar por fonte</strong></td></tr>
+<tr><td><strong>Manter o cabeçalho à vista</strong>: o nome da lista, as contagens e o filtro ficam no topo enquanto desloca. Desligado de início</td><td><strong>Configuração › Básico › Aspeto › Lista › Manter o cabeçalho à vista</strong></td></tr>
+<tr><td><strong>Itens por página</strong>: 25, 50 (por omissão), 100 ou 200</td><td><strong>Configuração › Básico › Aspeto › Lista › Itens por página</strong></td></tr>
+<tr><td><strong>Etiquetas sob os feeds na estante</strong>. Desligado de início</td><td><strong>Configuração › Básico › Aspeto › Lista › Etiquetas sob os feeds na estante</strong></td></tr>
+<tr><td><strong>Tema</strong>: <strong>Seguir o sistema</strong>, <strong>Papel</strong> ou <strong>Noite</strong></td><td><strong>Configuração › Básico › Aspeto › Tema</strong></td></tr>
+<tr><td><strong>Usar o tipo de letra do dispositivo</strong> em vez do da aplicação</td><td><strong>Configuração › Básico › Aspeto › Texto › Usar o tipo de letra do dispositivo</strong></td></tr>
+<tr><td>Os separadores <strong>Resumo</strong>, <strong>Fonte</strong> e <strong>Detalhes</strong> <strong>Acima do artigo</strong> ou <strong>Abaixo do artigo</strong> (por omissão)</td><td><strong>Configuração › Básico › Aspeto › Artigo › Resumo, Fonte e Detalhes</strong></td></tr>
+<tr><td><strong>A linha de separadores</strong>: <strong>Sempre no ecrã</strong> (por omissão), ou <strong>Parte do artigo</strong>, que desliza com o texto</td><td><strong>Configuração › Básico › Aspeto › Artigo › A linha de separadores</strong></td></tr>
+<tr><td><strong>Imagem no artigo</strong></td><td><strong>Configuração › Básico › Aspeto › Artigo › Imagem no artigo</strong></td></tr>
+<tr><td><strong>Arrumar as transcrições</strong>: junta as partes das legendas. Ligado de início</td><td><strong>Configuração › Básico › Aspeto › Artigo › Arrumar as transcrições</strong></td></tr>
 </tbody></table></div>
 
 <p><strong>Densidade da lista</strong> decide quanto de cada item a lista desenha:</p>

@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where things are kept — SummaReader</title>
-<meta name="description" content="Each library is one SQLite file in the app&#x27;s data directory; with one library, that is the whole library. Backing those files up backs up everything:…">
+<meta name="description" content="Each library is one SQLite file in the app&#x27;s data directory: the first is summareader.sqlite, and each library made later is space-&lt;id&gt;.sqlite beside…">
 <link rel="canonical" href="https://summareader.dataiza.sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-where-things-are-kept.html">
@@ -48,7 +48,7 @@
 
 <h1 id="where-things-are-kept">Where things are kept</h1>
 
-<p>Each library is one SQLite file in the app's data directory; with one library, that is the whole library. Backing those files up backs up everything: articles, summaries, highlights and what you have read. <strong>Configuration › Advanced › Your data › Backup and restore</strong> copies the library in view as one file, without looking for the directory.</p>
+<p>Each library is one SQLite file in the app's data directory: the first is <code>summareader.sqlite</code>, and each library made later is <code>space-&lt;id&gt;.sqlite</code> beside it. <code>spaces.json</code> lists them and says which is in view. While the app runs, each file has a <code>-wal</code> file beside it holding the newest changes, so copy the two together, or close the app first. Backing those files up backs up everything in them: articles, summaries, highlights and what you have read. The library keys, sign-ins and tokens are not in them: they are in the system's keychain. <strong>Configuration › Advanced › Your data › Backup and restore</strong> copies the library in view as one file, without looking for the directory, and can add the sign-ins and tokens (see <a href="guide-configuration-reference.html#your-data">Your data</a>).</p>
 
 <figure><a href="img/phone-settings-data.png"><img src="img/phone-settings-data.png" alt="Your data on a phone" loading="lazy"></a></figure>
 

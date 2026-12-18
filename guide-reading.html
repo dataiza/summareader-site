@@ -61,7 +61,7 @@
 <h2 id="the-three-tabs">The three tabs</h2>
 
 <ul>
-<li><strong>Summary</strong> — what the model wrote, in three foldable sections: <strong>In short</strong> (three sentences), <strong>Key points</strong> (one per topic, each with a title and a couple of sentences explaining it) and <strong>Glossary</strong> (the terms it thought worth defining). Points from a video carry timestamps that seek. <code>Shift</code>+<code>1</code>–<code>3</code> fold them.</li>
+<li><strong>Summary</strong> — what the model wrote, in three foldable sections: <strong>In short</strong> (three sentences unless you set another length), <strong>Key points</strong> (one per topic, each with a title and a couple of sentences explaining it) and <strong>Glossary</strong> (the terms it thought worth defining). Points from a video carry timestamps that seek. <code>Shift</code>+<code>1</code>–<code>3</code> fold them.</li>
 <li><strong>Source</strong> — the article itself, or the transcript.</li>
 <li><strong>Details</strong> — where it came from, when, which model summarized it and what that cost.</li>
 </ul>
@@ -74,8 +74,10 @@
 
 <ul>
 <li><strong>Save</strong> — files it into the list the shelf shows filled in, which is <strong>Saved</strong> until you choose another. The <strong>▾</strong> beside it, a right-click or a press and hold picks a different list or makes one.</li>
-<li><strong>Mark read</strong> — on articles from a feed. With the unread filter on, this moves you to the next one; the last one closes the reader.</li>
-<li><strong>Delete</strong> — only on articles you have kept. It asks twice, and the second press says <strong>Delete everywhere?</strong> because it removes the article from every device you sync with and stops any feed bringing it back. It waits in the <a href="guide-keeping-things.html#trash">Trash</a> for 30 days.</li>
+<li><strong>Mark read</strong> — on any article. With the unread filter on, this moves you to the next one; the last one closes the reader.</li>
+<li><strong>Share</strong> — sends the article through the system's share sheet. What it sends is set under <strong>Share</strong> in Configuration.</li>
+<li><strong>Show trace</strong> — opens the trace with only this article's lines. Only with <strong>Configuration › Advanced › Debug › Trace › Show trace on articles</strong> on.</li>
+<li><strong>Delete</strong> — only on articles you have kept, and only in a wide window. It asks twice, and the second press says <strong>Delete everywhere?</strong> because it removes the article from every device you sync with and stops any feed bringing it back. It waits in the <a href="guide-keeping-things.html#trash">Trash</a> for 30 days.</li>
 </ul>
 
 <h2 id="moving-between-articles">Moving between articles</h2>
@@ -102,7 +104,7 @@
 
 <p><code>Space</code> is the key that goes on. It moves a page down, and when the article is already at its end it opens the next article, sliding in from below as <code>j</code> does. <code>Shift+Space</code> moves a page up, and from the start of the article it opens the previous one. An article that fits the window turns on the first <code>Space</code>. Holding the key does not turn more than one article.</p>
 
-<p><code>Tab</code> and <code>Shift+Tab</code> move between the shelf, the list and the article, and so do <code>→</code> and <code>←</code>. They stop at the first and the last pane instead of going round, and do nothing when the window shows one pane. Since this version <code>←</code> and <code>→</code> no longer step through the list or open the previous and next article, and they no longer fold or unfold a group in the shelf: <code>↵</code> folds a group there, and <code>⇧↵</code> filters to it. A drag sideways still turns the article.</p>
+<p><code>Tab</code> and <code>Shift+Tab</code> move between the shelf, the list and the article, and so do <code>→</code> and <code>←</code>. They stop at the first and the last pane instead of going round, and do nothing when the window shows one pane. <code>←</code> and <code>→</code> do not step through the list or open the previous and next article, and they do not fold or unfold a group in the shelf: <code>↵</code> folds a group there, and <code>⇧↵</code> filters to it. A drag sideways turns the article.</p>
 
 <p>These moves glide to the new place instead of jumping. <strong>Configuration › Basic › Navigation › Scrolling › Smooth scrolling</strong> turns that off. It is also off when your system is set to reduce motion.</p>
 
@@ -116,15 +118,24 @@
 <thead><tr><th>It says</th><th>What happened</th></tr></thead>
 <tbody>
 <tr><td>This video has no captions</td><td>There is no transcript to read</td></tr>
+<tr><td>This video is for the channel's members</td><td>There is no transcript to fetch</td></tr>
+<tr><td>This one has not been broadcast yet</td><td>A premiere or a live stream still to come</td></tr>
 <tr><td>YouTube asked the app to slow down</td><td>YouTube refused the captions for now. On Linux, the app first tries to get them from the video's page in its hidden page renderer, from its player or from its <strong>Show transcript</strong> panel</td></tr>
 <tr><td>The page arrived, but there was no article text in it</td><td>The page builds its text in the browser</td></tr>
+<tr><td>This address serves a file rather than a web page</td><td>There is no article text to show</td></tr>
+<tr><td>This PDF is a scan</td><td>The PDF has no text in it</td></tr>
 <tr><td>The site served a bot check</td><td>A "prove you are human" page</td></tr>
 <tr><td>Behind a subscription wall</td><td>What arrived was the offer</td></tr>
+<tr><td>The site no longer accepts the sign-in</td><td>The sign-in kept on this device has expired</td></tr>
+<tr><td>The site could not be reached</td><td>The site is down, or the device is offline</td></tr>
+<tr><td>The reply arrived but could not be read</td><td>Something garbled came back</td></tr>
 <tr><td>The page is gone</td><td>Taken down or moved</td></tr>
 <tr><td>Not on this device</td><td>Another device has it, or nobody has fetched it</td></tr>
 </tbody></table></div>
 
-<p>Later checks try the slow-down again by themselves, a few times. Of the others, only the last is worth retrying, and <strong>Fetch the text</strong> does that.</p>
+<p>Later checks try some of these again by themselves, a few times: the slow-down, the bot check, a site that could not be reached and a reply that could not be read. A video with no captions is tried again while it is a few days old, and one not yet broadcast for a fortnight. <strong>Fetch the text</strong> is offered whatever the reason, and tries now.</p>
+
+<p>When the feed described the article, its description shows above the sentence, under "From the feed" and the feed's name. In Premium, a bot check, a subscription wall, an expired sign-in, a members-only video or a consent page also offers <strong>Sign in to</strong> the site.</p>
 
 <p>When the checks stop trying, the bell shows "N articles from &lt;source&gt; could not be read". <strong>Fetch the text</strong> on that row tries all of them again in one run, and <strong>Stop</strong> in the status bar ends it.</p>
 

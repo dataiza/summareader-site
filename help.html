@@ -70,13 +70,13 @@
 
 <h2 id="configuration">Configuration</h2>
 
-<p>Grouped by what you came here to change rather than by which part of the app implements it, which is why cryptography is filed under your devices. The strip along the top is all of it; nothing is nested deeper, and each tab explains itself the same way this page does.</p>
+<p>Grouped by what you came here to change rather than by which part of the app implements it, which is why cryptography is filed under your devices. The pages are listed in the shelf, under Basic and Advanced; nothing is nested deeper, and each page explains itself the same way this one does.</p>
 <p>There is nothing to save and nothing to confirm — a change is made when you make it. Unless a tab says otherwise, what is set here belongs to this device alone, so a second device is configured on its own even when the two are syncing.</p>
 
 <h3 id="about">About</h3>
 
 <p>The one tab here that is read rather than changed: which build is running, what it was made from, and the licences that came with those parts.</p>
-<p>It is also where a newer build is asked for, which is the only thing on the page that does anything. Nothing arrives on its own: a version is offered and then waits, because replacing the program somebody is using is not something to do because they pressed check.</p>
+<p>On an AppImage it is also where a newer build is asked for, which is the only thing on the page that does anything. Nothing arrives on its own: a version is offered and then waits, because replacing the program somebody is using is not something to do because they pressed check.</p>
 <p>Which build this is is worth having to hand before reporting anything that looks wrong, since what the app does moves between them.</p>
 
 <h3 id="appearance">Appearance</h3>
@@ -96,8 +96,8 @@
 
 <h3 id="share">Share</h3>
 
-<p>Sending an article somewhere else. On a phone or a Mac that means the system sheet, and what you pick here is what the sheet is handed. Elsewhere there is no sheet, so the same three switches decide what is copied to the clipboard, and a message says when it has been.</p>
-<p>The switches are about content, not about the destination: a link on its own travels as a link, which is what a chat window turns into a preview, while asking for the summary composes one block of text and puts the link inside it. One of the three always stays on, because handing anything an empty message is worse than handing it the wrong thing.</p>
+<p>Sending an article somewhere else. On a phone or a Mac that means the system sheet, and what you pick here is what the sheet is handed. Elsewhere there is no sheet, so the same five switches decide what is copied to the clipboard, and a message says when it has been.</p>
+<p>The switches are about content, not about the destination: a link on its own travels as a link, which is what a chat window turns into a preview, while asking for the summary composes one block of text and puts the link inside it. One of the five always stays on, because handing anything an empty message is worse than handing it the wrong thing.</p>
 
 <h3 id="fetching">Fetching</h3>
 
@@ -141,12 +141,12 @@
 
 <h3 id="rules">Rules</h3>
 
-<p>A rule acts on new articles that match a filter: it can mark them read, add a tag, keep them out of the automatic summaries, or move them to the Trash. Rules run on the articles this device fetches, and sync to your other devices with the library.</p>
+<p>A rule acts on new articles that match a filter: it can mark them read, add a tag, keep them out of the automatic summaries, or move them to the Trash. Rules run on the articles this device fetches, and sync to your other devices with the library. Also apply, offered when a rule is saved, extends it to the articles that match now; Run again, on a rule already made, acts on the matching articles once more.</p>
 <p>Each source has a Rules switch beside Update and Summarize. A rule acts on an article only when that switch and Run rules on this device are both on.</p>
 
 <h3 id="sources">Sources</h3>
 
-<p>Everything the app follows, and the only place a new one is added. Following something is a standing promise to keep checking it: how often that happens is on Fetching, and what is done with whatever comes back is on Summaries.</p>
+<p>Everything the app follows. A new one is added from the + in the shelf, an OPML file, a link shared to the app, the browser extension or MCP, and lands here with the rest. Following something is a standing promise to keep checking it: how often that happens is on Fetching, and what is done with whatever comes back is on Summaries.</p>
 <p>The order is for reading rather than for fetching. It arranges the shelf and the list; it does not decide which sources are looked at first. A site that wants you signed in needs an account on the Accounts tab before anything here will fetch from it.</p>
 
 <h3 id="library">Library</h3>
@@ -162,7 +162,7 @@
 <h3 id="api--mcp">API &amp; MCP</h3>
 
 <p>Ways for something that is not this app to reach your library: a plain HTTP door that scripts and browser extensions post links through, and one that agents on this machine talk to. Each is opened on its own and neither needs the other.</p>
-<p>Whatever can reach the address a door answers on can reach the door, so the thing keeping it yours is the credential rather than the port number. The credentials are on Tokens, apart from the metrics door&#x27;s one secret, which is on its own card here: a door standing open and nothing being allowed through it are two separate settings, and that is the safe way round to leave it.</p>
+<p>Whatever can reach the address a door answers on can reach the door, so the thing keeping it yours is the credential rather than the port number. All the credentials are on Tokens, whichever door they open: a door standing open and nothing being allowed through it are two separate settings, and that is the safe way round to leave it.</p>
 
 <h3 id="tokens">Tokens</h3>
 
@@ -171,18 +171,18 @@
 
 <h3 id="your-data">Your data</h3>
 
-<p>Three operations over the whole library rather than three settings: moving a list of sources between readers, taking a copy of what this device holds, and finding the sources you are following twice.</p>
+<p>Four operations over the whole library rather than four settings: moving a list of sources out of the app or into it, taking a copy of what this device holds, and finding the sources you are following twice. Beside them are Storage time and, on a phone, System backup.</p>
 <p>The two copies are not the same copy. An export is the list of what you follow, which any reader can take; a backup is the library itself — the articles, the summaries, the highlights — and only this app can read one back. Neither of them is sync, and sync is not a substitute for either.</p>
 
 <h3 id="debug">Debug</h3>
 
-<p>For working out why something behaved the way it did. Nothing here is needed to use the app, and the recording is off by default because it is chatty and it writes down what you have been reading.</p>
-<p>The order is switch it on, do the thing that went wrong, then read it back: a recording started afterwards has nothing in it. An article&#x27;s own trace, opened from the article, arrives here already narrowed to that article.</p>
+<p>For working out why something behaved the way it did. Nothing here is needed to use the app. The trace always keeps what was done and what went wrong; the detailed level is off by default because it is chatty and it writes down what you have been reading.</p>
+<p>For the detailed level the order is switch it on, do the thing that went wrong, then read it back: it records from the moment it is switched on and has nothing from before. An article&#x27;s own trace, opened from the article, arrives here already narrowed to that article.</p>
 
 <h3 id="statistics">Statistics</h3>
 
 <p>Reports, not settings: nothing on this page changes anything. Token usage is what summarizing has used so far, per model, because two models summarizing the same library give two answers and one total says less than either.</p>
-<p>The charts count the last 30 days. Arrivals are what this device fetched; reads include reads made on other devices that sync with this one, but only since this device began to record the time of a read, and the chart says from which day. The numbers are counted when the page is opened, so they are as fresh as the visit. Now, at the top, is read again every 3 seconds while it is open: this app&#x27;s share of the processor and its memory, the system memory, the database file and the model in use.</p>
+<p>The charts show a day, a week or a month, the current month first, and page back to earlier ones. Arrivals are what this device fetched; reads include reads made on other devices that sync with this one, but only since this device began to record the time of a read, and the chart says from which day. The numbers are counted when the page is opened, so they are as fresh as the visit. Now, at the top, is read again every 3 seconds while it is open: this app&#x27;s share of the processor and its memory, the system memory, the database file and the model in use.</p>
 
 <h3 id="development">Development</h3>
 

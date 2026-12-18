@@ -55,12 +55,15 @@
 <div class="scroll"><table>
 <thead><tr><th>Control</th><th>Qué hace</th></tr></thead>
 <tbody>
-<tr><td><strong>EN</strong></td><td>El idioma de la interfaz</td></tr>
-<tr><td><strong>Filtrar</strong></td><td>Muestra y oculta el panel de filtros</td></tr>
+<tr><td><strong>EN</strong></td><td>El idioma de la interfaz. Solo en una ventana ancha</td></tr>
+<tr><td><strong>Filtrar</strong></td><td>Muestra y oculta el panel de filtros. Dice <strong>Ocultar filtros</strong> mientras el panel está abierto</td></tr>
+<tr><td>La campana</td><td><strong>Avisos</strong>, con cuántos hay. Solo mientras haya alguno</td></tr>
 <tr><td><strong>?</strong></td><td>Ayuda sobre lo que hay en pantalla</td></tr>
 </tbody></table></div>
 
-<p><strong>Filtrar</strong> aparece mientras la lista está en pantalla, también cuando lees un artículo junto a ella. El botón Filtrar se rellena y pasa a decir <strong>Filtrado</strong> siempre que algo reduce la lista, así que una lista que muestra solo una parte de sí misma siempre dice por qué. En un teléfono, <strong>☰</strong> abre la estantería y <strong>Filtrar</strong> es el botón junto a <strong>?</strong>.</p>
+<p><strong>Filtrar</strong> aparece mientras la lista está en pantalla, también cuando lees un artículo junto a ella. El botón Filtrar se rellena y pasa a decir <strong>Filtrado</strong> siempre que algo reduce la lista, así que una lista que muestra solo una parte de sí misma siempre dice por qué. En una ventana estrecha es un icono sin palabra. En un teléfono, <strong>☰</strong> abre la estantería y <strong>Filtrar</strong> está junto a <strong>?</strong>, con la campana entre ellos cuando hay avisos. Mientras un artículo está abierto, sus propios botones están en la misma barra (mira <a href="guide-reading.html#the-toolbar">La barra de herramientas</a>).</p>
+
+<p><strong>Configuración › Básico › Apariencia › Barra › Barra en el borde inferior</strong> lleva la barra al borde de abajo, donde la alcanza la mano que sostiene el teléfono. <strong>Configuración › Básico › Apariencia › Barra › Botones de la barra</strong> fija qué botones lleva la barra: arrastra uno para cambiar el orden y desactiva uno para quitarlo. Un botón sigue apareciendo solo en las pantallas donde tiene sentido.</p>
 
 <h2 id="the-shelf">La estantería</h2>
 
@@ -95,8 +98,25 @@
 <tr><td><strong>Marcar todo como leído</strong></td><td>Marca todo lo que abarca el filtro</td></tr>
 <tr><td><strong>Resumir todo</strong></td><td>Resume todo lo que abarca el filtro</td></tr>
 <tr><td>Chips de tipo</td><td>Vídeos, feeds, publicaciones: haz clic para reducir</td></tr>
-<tr><td>El cuadro de texto</td><td>Busca una palabra en el título, la fuente o el resumen, o <code>tag:nombre</code></td></tr>
+<tr><td><strong>Crear una regla con este filtro</strong></td><td>Solo Premium. Mira <a href="guide-finding-things.html#rules-premium-only">Reglas</a></td></tr>
+<tr><td>El cuadro de texto (solo Premium)</td><td>Busca una palabra en el título, el nombre de la fuente, el resumen, el texto del artículo o sus etiquetas, y los términos de abajo</td></tr>
 </tbody></table></div>
+
+<p>El cuadro de texto también acepta estos términos. Los términos reducen juntos; pon <code>OR</code> entre dos términos <code>tag:</code> para ampliar en su lugar. Un valor con un espacio va entre comillas.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Término</th><th>Muestra</th></tr></thead>
+<tbody>
+<tr><td><code>tag:linux</code></td><td>Artículos con esa etiqueta, o de una fuente que la tiene</td></tr>
+<tr><td><code>!tag:linux</code></td><td>Artículos sin ella. <code>!</code> delante de cualquier término le da la vuelta</td></tr>
+<tr><td><code>tag:linux OR tag:bsd</code></td><td>Artículos con cualquiera de las dos etiquetas</td></tr>
+<tr><td><code>title:palabra</code> o <code>name:palabra</code></td><td>Artículos cuyo título contiene la palabra</td></tr>
+<tr><td><code>since:3d</code>, <code>until:12h</code></td><td>Artículos de los últimos tres días, o de hace más de doce horas. <code>h</code> horas, <code>d</code> días, <code>w</code> semanas, o una fecha como <code>2026-12-01</code></td></tr>
+<tr><td><code>read:yes</code>, <code>read:no</code></td><td>Artículos leídos o sin leer</td></tr>
+<tr><td><code>summarized:yes</code>, <code>summarized:no</code></td><td>Artículos con o sin resumen</td></tr>
+</tbody></table></div>
+
+<p>Un término que la aplicación no entiende se queda en el cuadro como palabras normales.</p>
 
 <p>El orden va rotando: <strong>Más recientes → Más antiguos → Título A–Z → Título Z–A → Fuente A–Z → Fuente Z–A</strong>, y vuelta a empezar.</p>
 
@@ -124,6 +144,15 @@
 <tr><td><strong>Interlineado</strong>, <strong>Ancho de la columna</strong></td><td><strong>Configuración › Básico › Apariencia › Artículo</strong></td></tr>
 <tr><td>Dónde se coloca el artículo</td><td><strong>Configuración › Básico › Navegación › Paneles y estantería › Disposición</strong></td></tr>
 <tr><td><strong>Agrupar por fuente</strong></td><td><strong>Configuración › Básico › Apariencia › Lista › Agrupar por fuente</strong></td></tr>
+<tr><td><strong>Mantener el encabezado a la vista</strong>: el nombre de la lista, los contadores y el filtro se quedan arriba mientras te desplazas. Desactivado al principio</td><td><strong>Configuración › Básico › Apariencia › Lista › Mantener el encabezado a la vista</strong></td></tr>
+<tr><td><strong>Elementos por página</strong>: 25, 50 (por defecto), 100 o 200</td><td><strong>Configuración › Básico › Apariencia › Lista › Elementos por página</strong></td></tr>
+<tr><td><strong>Etiquetas bajo los feeds en la estantería</strong>. Desactivado al principio</td><td><strong>Configuración › Básico › Apariencia › Lista › Etiquetas bajo los feeds en la estantería</strong></td></tr>
+<tr><td><strong>Tema</strong>: <strong>Seguir el sistema</strong>, <strong>Papel</strong> o <strong>Noche</strong></td><td><strong>Configuración › Básico › Apariencia › Tema</strong></td></tr>
+<tr><td><strong>Usar la fuente del dispositivo</strong> en lugar de la propia de la aplicación</td><td><strong>Configuración › Básico › Apariencia › Texto › Usar la fuente del dispositivo</strong></td></tr>
+<tr><td>Las pestañas <strong>Resumen</strong>, <strong>Fuente</strong> y <strong>Detalles</strong> <strong>Encima del artículo</strong> o <strong>Debajo del artículo</strong> (por defecto)</td><td><strong>Configuración › Básico › Apariencia › Artículo › Resumen, Fuente y Detalles</strong></td></tr>
+<tr><td><strong>La fila de pestañas</strong>: <strong>Siempre en pantalla</strong> (por defecto), o <strong>Parte del artículo</strong>, que se desplaza con el texto</td><td><strong>Configuración › Básico › Apariencia › Artículo › La fila de pestañas</strong></td></tr>
+<tr><td><strong>Imagen en el artículo</strong></td><td><strong>Configuración › Básico › Apariencia › Artículo › Imagen en el artículo</strong></td></tr>
+<tr><td><strong>Ordenar las transcripciones</strong>: une las partes de los subtítulos. Activado al principio</td><td><strong>Configuración › Básico › Apariencia › Artículo › Ordenar las transcripciones</strong></td></tr>
 </tbody></table></div>
 
 <p><strong>Densidad de la lista</strong> decide cuánto de cada elemento dibuja la lista:</p>

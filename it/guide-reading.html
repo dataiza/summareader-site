@@ -61,7 +61,7 @@
 <h2 id="the-three-tabs">Le tre schede</h2>
 
 <ul>
-<li><strong>Riassunto</strong>: ciò che ha scritto il modello, in tre sezioni richiudibili: <strong>In breve</strong> (tre frasi), <strong>Punti chiave</strong> (uno per argomento, ciascuno con un titolo e un paio di frasi che lo spiegano) e <strong>Glossario</strong> (i termini che il modello ha ritenuto utile definire). I punti di un video hanno marcature temporali che portano a quel momento. <code>Shift</code>+<code>1</code>–<code>3</code> li richiudono.</li>
+<li><strong>Riassunto</strong>: ciò che ha scritto il modello, in tre sezioni richiudibili: <strong>In breve</strong> (tre frasi, se non imposti un’altra lunghezza), <strong>Punti chiave</strong> (uno per argomento, ciascuno con un titolo e un paio di frasi che lo spiegano) e <strong>Glossario</strong> (i termini che il modello ha ritenuto utile definire). I punti di un video hanno marcature temporali che portano a quel momento. <code>Shift</code>+<code>1</code>–<code>3</code> li richiudono.</li>
 <li><strong>Fonte</strong>: l’articolo stesso, o la trascrizione.</li>
 <li><strong>Dettagli</strong>: da dove viene, quando, quale modello l’ha riassunto e quanto è costato.</li>
 </ul>
@@ -74,8 +74,10 @@
 
 <ul>
 <li><strong>Salva</strong>: archivia l’articolo nell’elenco che lo scaffale mostra pieno, cioè <strong>Salvati</strong> finché non ne scegli un altro. Il <strong>▾</strong> accanto, un clic destro o una pressione prolungata scelgono un altro elenco o ne creano uno.</li>
-<li><strong>Segna letto</strong>: sugli articoli di un feed. Con il filtro dei da leggere attivo, ti porta al successivo; l’ultimo chiude il lettore.</li>
-<li><strong>Elimina</strong>: solo sugli articoli che hai conservato. Chiede conferma due volte, e la seconda dice <strong>Eliminare ovunque?</strong> perché toglie l’articolo da tutti i dispositivi che sincronizzi e impedisce a qualsiasi feed di riportarlo.</li>
+<li><strong>Segna letto</strong>: su qualsiasi articolo. Con il filtro dei da leggere attivo, ti porta al successivo; l’ultimo chiude il lettore.</li>
+<li><strong>Condividi</strong>: invia l’articolo con il foglio di condivisione del sistema. Che cosa invia si imposta sotto <strong>Condividi</strong> in Configurazione.</li>
+<li><strong>Mostra il registro</strong>: apre il registro delle attività con le sole righe di questo articolo. Solo con <strong>Configurazione › Avanzate › Debug › Registro delle attività › Mostra il registro sugli articoli</strong> attivo.</li>
+<li><strong>Elimina</strong>: solo sugli articoli che hai conservato, e solo in una finestra larga. Chiede conferma due volte, e la seconda dice <strong>Eliminare ovunque?</strong> perché toglie l’articolo da tutti i dispositivi che sincronizzi e impedisce a qualsiasi feed di riportarlo.</li>
 </ul>
 
 <h2 id="moving-between-articles">Passare da un articolo all’altro</h2>
@@ -102,7 +104,7 @@
 
 <p><code>Spazio</code> è il tasto che va avanti. Sposta di una pagina in giù e, quando l’articolo è già alla fine, apre l’articolo successivo, che scorre dentro dal basso come con <code>j</code>. <code>Maiusc+Spazio</code> sposta di una pagina in su e, dall’inizio dell’articolo, apre il precedente. Un articolo che sta nella finestra gira già con il primo <code>Spazio</code>. Tenere premuto il tasto non gira più di un articolo.</p>
 
-<p><code>Tab</code> e <code>Maiusc+Tab</code> passano tra scaffale, elenco e articolo, e così anche <code>→</code> e <code>←</code>. Si fermano al primo e all’ultimo riquadro invece di girare in tondo, e non fanno nulla quando la finestra mostra un solo riquadro. Da questa versione <code>←</code> e <code>→</code> non scorrono più l’elenco né aprono l’articolo precedente e successivo, e non chiudono né aprono più un gruppo nello scaffale: lì <code>↵</code> chiude e apre un gruppo, e <code>⇧↵</code> filtra su di esso. Un trascinamento di lato continua a girare l’articolo.</p>
+<p><code>Tab</code> e <code>Maiusc+Tab</code> passano tra scaffale, elenco e articolo, e così anche <code>→</code> e <code>←</code>. Si fermano al primo e all’ultimo riquadro invece di girare in tondo, e non fanno nulla quando la finestra mostra un solo riquadro. <code>←</code> e <code>→</code> non scorrono l’elenco né aprono l’articolo precedente e successivo, e non chiudono né aprono un gruppo nello scaffale: lì <code>↵</code> chiude e apre un gruppo, e <code>⇧↵</code> filtra su di esso. Un trascinamento di lato gira l’articolo.</p>
 
 <p>Questi spostamenti scivolano nel nuovo punto invece di saltare. <strong>Configurazione › Base › Navigazione › Scorrimento › Scorrimento fluido</strong> lo disattiva. È disattivato anche quando il sistema chiede di ridurre il movimento.</p>
 
@@ -116,15 +118,24 @@
 <thead><tr><th>Dice</th><th>Che cosa è successo</th></tr></thead>
 <tbody>
 <tr><td>Questo video non ha sottotitoli</td><td>Non c’è una trascrizione da leggere</td></tr>
+<tr><td>Questo video è per i membri del canale</td><td>Non c’è una trascrizione da scaricare</td></tr>
+<tr><td>Questo non è ancora stato trasmesso</td><td>Una prima o una diretta che deve ancora arrivare</td></tr>
 <tr><td>YouTube ha chiesto all’app di rallentare</td><td>YouTube per ora ha rifiutato i sottotitoli. Su Linux, l’app prova prima a prenderli dalla pagina del video, nel suo renderer di pagine nascosto, dal player o dal pannello <strong>Mostra trascrizione</strong></td></tr>
 <tr><td>La pagina è arrivata, ma non conteneva alcun articolo</td><td>La pagina costruisce il testo nel browser</td></tr>
+<tr><td>Questo indirizzo fornisce un file, non una pagina web</td><td>Non c’è un testo dell’articolo da mostrare</td></tr>
+<tr><td>Questo PDF è una scansione</td><td>Il PDF non contiene testo</td></tr>
 <tr><td>Il sito ha mostrato un controllo anti-bot</td><td>Una pagina «dimostra di essere umano»</td></tr>
 <tr><td>Dietro un abbonamento</td><td>È arrivata l’offerta, non l’articolo</td></tr>
+<tr><td>Il sito non accetta più l’accesso</td><td>L’accesso conservato su questo dispositivo è scaduto</td></tr>
+<tr><td>Non è stato possibile raggiungere il sito</td><td>Il sito non funziona, o il dispositivo è offline</td></tr>
+<tr><td>La risposta è arrivata ma non si è potuta leggere</td><td>È tornato qualcosa di illeggibile</td></tr>
 <tr><td>La pagina non c’è più</td><td>Rimossa o spostata</td></tr>
 <tr><td>Non su questo dispositivo</td><td>Ce l’ha un altro dispositivo, o nessuno l’ha ancora scaricato</td></tr>
 </tbody></table></div>
 
-<p>I controlli successivi riprovano da soli, qualche volta, il caso del rallentamento. Degli altri, vale la pena riprovare solo l’ultimo, e <strong>Recupera il testo</strong> fa proprio questo.</p>
+<p>I controlli successivi riprovano da soli alcuni di questi casi, qualche volta: il rallentamento, il controllo anti-bot, un sito che non si è potuto raggiungere e una risposta che non si è potuta leggere. Un video senza sottotitoli viene riprovato finché ha pochi giorni, e uno non ancora trasmesso per due settimane. <strong>Recupera il testo</strong> è offerto qualunque sia il motivo, e riprova subito.</p>
+
+<p>Quando il feed descriveva l’articolo, la sua descrizione compare sopra la frase, sotto «Dalla fonte» e il nome del feed. In Premium, un controllo anti-bot, un abbonamento, un accesso scaduto, un video per i membri o una pagina di consenso offrono anche <strong>Accedi a</strong> il sito.</p>
 
 <p>Quando i controlli smettono di provare, la campanella mostra «N articoli di &lt;fonte&gt; non si sono potuti leggere». <strong>Recupera il testo</strong> su quella riga li riprova tutti in un solo giro, e <strong>Ferma</strong> nella barra di stato lo termina.</p>
 

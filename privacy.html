@@ -43,7 +43,7 @@
 
 <h1 id="privacy-policy">Privacy policy</h1>
 
-<p><strong>Last updated:</strong> 11 December 2026</p>
+<p><strong>Last updated:</strong> 18 December 2026</p>
 
 <blockquote>
 <p>Published at <a href="https://summareader.dataiza.sk/privacy.html">https://summareader.dataiza.sk/privacy.html</a>. This text applies to the SummaReader app for Linux, Android, iOS and macOS, in its free and its Premium edition, and to the pages at summareader.dataiza.sk.</p>
@@ -57,7 +57,7 @@
 
 <p>The app must use the internet to get what you follow. This policy is mostly about where the app connects, and what each of those places can see.</p>
 
-<p>Some things leave the device only because you switch them on. Others happen on their own, and this policy names them: the system backup of your phone, the hidden page renderer, and one Google component in the Android app.</p>
+<p>Some things leave the device only because you switch them on. Others happen on their own, and this policy names them: the system backup of your phone and the hidden page renderer.</p>
 
 <h2 id="who-is-responsible">Who is responsible</h2>
 
@@ -120,6 +120,7 @@
 <tr><td>You summarize on your device</td><td>Nowhere</td><td>Nothing leaves</td></tr>
 <tr><td>You summarize with an endpoint you set</td><td>That provider</td><td>The title, description and text of the item, and your tag names when tags are asked for</td></tr>
 <tr><td>You search for or download a model</td><td>Hugging Face</td><td>Your IP address, what you searched for, which model, and your Hugging Face token if you entered one</td></tr>
+<tr><td>You download a model from an address you typed</td><td>The server at that address, and any server it sends the app on to</td><td>Your IP address and which file was asked for; over plain <code>http://</code> also the network on the way. Never your Hugging Face token</td></tr>
 <tr><td>You press "Check for updates" (Linux, free)</td><td>GitHub</td><td>Your IP address, and that a copy of the app asked for the latest release</td></tr>
 <tr><td>You look for a sync server on your network</td><td>Your local network only</td><td>That this device is looking</td></tr>
 <tr><td>Sync is on</td><td>The sync server that you set</td><td>Encrypted data, plus the metadata in <a href="#sync">Sync</a></td></tr>
@@ -168,7 +169,9 @@
 
 <h3 id="models-from-hugging-face">Models from Hugging Face</h3>
 
-<p>The model search, the model information and the downloads come from <code>huggingface.co</code> and the download hosts it sends the app to. A Hugging Face token is sent only to Hugging Face, and only if you enter one (for gated models).</p>
+<p>The model search and the model information come from <code>huggingface.co</code>, and so do the downloads you pick from it, together with the download hosts it sends the app to.</p>
+
+<p>You can also type any <code>http://</code> or <code>https://</code> address as the place to download a model from, on your own server or anywhere else. That server, and any server it sends the app on to, sees your IP address and which file was asked for. Over plain <code>http://</code> the network on the way sees that too, and can change the file. A Hugging Face token is sent only to <code>https://</code> addresses on <code>huggingface.co</code>, and only if you enter one (for gated models). The app checks this again at every redirect, so a token never follows a download to another host.</p>
 
 <h3 id="the-update-check-linux">The update check (Linux)</h3>
 
@@ -186,7 +189,7 @@
 
 <h2 id="what-we-collect">What we collect</h2>
 
-<p>We collect no analytics, no usage statistics, no crash reports, no device identifiers and no advertising identifiers. See <a href="#third-party-components">Third-party components</a> for the one component that we have not yet cleared.</p>
+<p>We collect no analytics, no usage statistics, no crash reports, no device identifiers and no advertising identifiers.</p>
 
 <h2 id="permissions">Permissions</h2>
 
@@ -218,7 +221,7 @@
 
 <p><strong>A sync server cannot read your library.</strong> Everything is encrypted on your device before it is sent, with a key that only your devices have. The key is never sent to the server. This is a property of the design: it holds even if the server is hostile.</p>
 
-<p>What syncs: your sources and their groups, items, what you read and saved, summaries, highlights, article text and title pictures, and the names of your sign-in accounts. Site cookies, API keys and tokens do not sync.</p>
+<p>What syncs: your sources and their groups, items, what you read and saved, summaries, highlights, tags, lists, the tags and answers of model suggestions, article text and title pictures, the names of your sign-in accounts, and your rules (name, filter, in-app actions and switches) with the record of which articles a rule has acted on. Site cookies, API keys and tokens do not sync.</p>
 
 <p>What a sync server holds and sees:</p>
 

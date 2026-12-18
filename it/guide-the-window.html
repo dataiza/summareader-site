@@ -55,12 +55,15 @@
 <div class="scroll"><table>
 <thead><tr><th>Controllo</th><th>Che cosa fa</th></tr></thead>
 <tbody>
-<tr><td><strong>EN</strong></td><td>La lingua dell’interfaccia</td></tr>
-<tr><td><strong>Filtra</strong></td><td>Mostra e nasconde il pannello dei filtri</td></tr>
+<tr><td><strong>EN</strong></td><td>La lingua dell’interfaccia. Solo in una finestra larga</td></tr>
+<tr><td><strong>Filtra</strong></td><td>Mostra e nasconde il pannello dei filtri. Mentre il pannello è aperto diventa <strong>Nascondi i filtri</strong></td></tr>
+<tr><td>La campanella</td><td>Gli <strong>Avvisi</strong>, con quanti sono. Solo quando ce ne sono</td></tr>
 <tr><td><strong>?</strong></td><td>Aiuto per ciò che è sullo schermo</td></tr>
 </tbody></table></div>
 
-<p><strong>Filtra</strong> compare quando l’elenco è sullo schermo, anche mentre leggi un articolo accanto a esso. Il pulsante Filtra si riempie e diventa <strong>Filtrato</strong> ogni volta che qualcosa restringe l’elenco, così un elenco che mostra solo una parte di sé dice sempre perché. Su un telefono, <strong>☰</strong> apre lo scaffale e <strong>Filtra</strong> è il pulsante accanto a <strong>?</strong>.</p>
+<p><strong>Filtra</strong> compare quando l’elenco è sullo schermo, anche mentre leggi un articolo accanto a esso. Il pulsante Filtra si riempie e diventa <strong>Filtrato</strong> ogni volta che qualcosa restringe l’elenco, così un elenco che mostra solo una parte di sé dice sempre perché. In una finestra stretta è un’icona senza parola. Su un telefono, <strong>☰</strong> apre lo scaffale e <strong>Filtra</strong> è accanto a <strong>?</strong>, con la campanella in mezzo quando ci sono avvisi. Mentre un articolo è aperto, i suoi pulsanti sono sulla stessa barra (vedi <a href="guide-reading.html#the-toolbar">La barra degli strumenti</a>).</p>
+
+<p><strong>Configurazione › Base › Aspetto › Barra › Barra lungo il bordo inferiore</strong> sposta la barra sul bordo in basso, dove la raggiunge la mano che tiene il telefono. <strong>Configurazione › Base › Aspetto › Barra › Pulsanti della barra</strong> decide quali pulsanti porta la barra: trascinane uno per cambiare l’ordine, e disattivane uno per toglierlo. Un pulsante compare comunque solo nelle schermate dove serve.</p>
 
 <h2 id="the-shelf">Lo scaffale</h2>
 
@@ -95,8 +98,25 @@
 <tr><td><strong>Segna tutto come letto</strong></td><td>Segna tutto ciò che il filtro include</td></tr>
 <tr><td><strong>Riassumi tutto</strong></td><td>Riassume tutto ciò che il filtro include</td></tr>
 <tr><td>Chip dei tipi</td><td>Video, feed, post: fai clic per restringere</td></tr>
-<tr><td>La casella di testo</td><td>Cerca una parola nel titolo, nella fonte o nel riassunto, oppure <code>tag:nome</code></td></tr>
+<tr><td><strong>Crea una regola da questo filtro</strong></td><td>Solo Premium. Vedi <a href="guide-finding-things.html#rules-premium-only">Regole</a></td></tr>
+<tr><td>La casella di testo (solo Premium)</td><td>Cerca una parola nel titolo, nel nome della fonte, nel riassunto, nel testo dell’articolo o nelle sue etichette, e i termini qui sotto</td></tr>
 </tbody></table></div>
+
+<p>La casella di testo accetta anche questi termini. I termini restringono insieme; metti <code>OR</code> fra due termini <code>tag:</code> per allargare invece. Un valore con uno spazio va fra virgolette.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Termine</th><th>Mostra</th></tr></thead>
+<tbody>
+<tr><td><code>tag:linux</code></td><td>Gli articoli con quell’etichetta, o di una fonte che ce l’ha</td></tr>
+<tr><td><code>!tag:linux</code></td><td>Gli articoli senza. <code>!</code> prima di un termine lo rovescia</td></tr>
+<tr><td><code>tag:linux OR tag:bsd</code></td><td>Gli articoli con l’una o l’altra etichetta</td></tr>
+<tr><td><code>title:parola</code> o <code>name:parola</code></td><td>Gli articoli il cui titolo contiene la parola</td></tr>
+<tr><td><code>since:3d</code>, <code>until:12h</code></td><td>Gli articoli degli ultimi tre giorni, o più vecchi di dodici ore. <code>h</code> ore, <code>d</code> giorni, <code>w</code> settimane, oppure una data come <code>2026-12-01</code></td></tr>
+<tr><td><code>read:yes</code>, <code>read:no</code></td><td>Gli articoli letti o da leggere</td></tr>
+<tr><td><code>summarized:yes</code>, <code>summarized:no</code></td><td>Gli articoli con o senza riassunto</td></tr>
+</tbody></table></div>
+
+<p>Un termine che l’app non sa leggere resta nella casella come semplici parole.</p>
 
 <p>L’ordinamento scorre così: <strong>Più recenti → Meno recenti → Titolo A–Z → Titolo Z–A → Fonte A–Z → Fonte Z–A</strong>, e poi ricomincia.</p>
 
@@ -124,6 +144,15 @@
 <tr><td><strong>Interlinea</strong>, <strong>Larghezza della colonna</strong></td><td><strong>Configurazione › Base › Aspetto › Articolo</strong></td></tr>
 <tr><td>Dove si trova l’articolo</td><td><strong>Configurazione › Base › Navigazione › Riquadri e scaffale › Disposizione</strong></td></tr>
 <tr><td><strong>Raggruppa per fonte</strong></td><td><strong>Configurazione › Base › Aspetto › Elenco › Raggruppa per fonte</strong></td></tr>
+<tr><td><strong>Tieni l’intestazione in vista</strong>: il nome dell’elenco, i conteggi e il filtro restano in alto mentre scorri. All’inizio è disattivato</td><td><strong>Configurazione › Base › Aspetto › Elenco › Tieni l’intestazione in vista</strong></td></tr>
+<tr><td><strong>Elementi per pagina</strong>: 25, 50 (predefinito), 100 o 200</td><td><strong>Configurazione › Base › Aspetto › Elenco › Elementi per pagina</strong></td></tr>
+<tr><td><strong>Etichette sotto i feed nello scaffale</strong>. All’inizio è disattivato</td><td><strong>Configurazione › Base › Aspetto › Elenco › Etichette sotto i feed nello scaffale</strong></td></tr>
+<tr><td><strong>Tema</strong>: <strong>Segui il sistema</strong>, <strong>Carta</strong> o <strong>Notte</strong></td><td><strong>Configurazione › Base › Aspetto › Tema</strong></td></tr>
+<tr><td><strong>Usa il carattere del dispositivo</strong> invece di quello dell’app</td><td><strong>Configurazione › Base › Aspetto › Testo › Usa il carattere del dispositivo</strong></td></tr>
+<tr><td>Le schede <strong>Riassunto</strong>, <strong>Fonte</strong> e <strong>Dettagli</strong> <strong>Sopra l’articolo</strong> o <strong>Sotto l’articolo</strong> (predefinito)</td><td><strong>Configurazione › Base › Aspetto › Articolo › Riassunto, Fonte e Dettagli</strong></td></tr>
+<tr><td><strong>La riga delle schede</strong>: <strong>Sempre sullo schermo</strong> (predefinito), oppure <strong>Parte dell’articolo</strong>, che scorre con il testo</td><td><strong>Configurazione › Base › Aspetto › Articolo › La riga delle schede</strong></td></tr>
+<tr><td><strong>Immagine nell’articolo</strong></td><td><strong>Configurazione › Base › Aspetto › Articolo › Immagine nell’articolo</strong></td></tr>
+<tr><td><strong>Sistema le trascrizioni</strong>: unisce le parti dei sottotitoli. All’inizio è attivo</td><td><strong>Configurazione › Base › Aspetto › Articolo › Sistema le trascrizioni</strong></td></tr>
 </tbody></table></div>
 
 <p><strong>Densità dell’elenco</strong> decide quanto di ogni elemento disegna l’elenco:</p>

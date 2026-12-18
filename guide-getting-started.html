@@ -61,7 +61,10 @@
 <tbody>
 <tr><td>A feed address (<code>…/feed.xml</code>, <code>…/rss</code>, <code>feeds.…</code>)</td><td>A feed</td></tr>
 <tr><td>A site's home page</td><td>A feed, if the page advertises one</td></tr>
-<tr><td>A YouTube channel or video address</td><td>That channel</td></tr>
+<tr><td>A YouTube channel address</td><td>That channel</td></tr>
+<tr><td>A YouTube playlist address</td><td>That playlist</td></tr>
+<tr><td>A YouTube video address</td><td>The video itself, kept once</td></tr>
+<tr><td>A PeerTube channel, account or playlist</td><td>That channel, account or playlist; each video is read from its captions</td></tr>
 <tr><td>A Mastodon account (<code>@name@server</code>)</td><td>That account's posts</td></tr>
 <tr><td>A Nostr profile (<code>npub1…</code> or <code>nprofile1…</code>)</td><td>That author's notes and articles</td></tr>
 <tr><td>A public Telegram channel (<code>t.me/name</code>)</td><td>That channel's posts</td></tr>
@@ -84,9 +87,9 @@
 
 <h2 id="what-happens-on-the-first-check">What happens on the first check</h2>
 
-<p>A feed's first poll delivers whatever archive it currently advertises — fifteen videos, thirty articles. None of that is new to you, so <strong>none of it is summarized automatically</strong>. Only things published after you subscribed are.</p>
+<p>A feed lists its recent archive — fifteen videos, thirty articles. The first check keeps only the three newest of them, and later checks skip anything older than those three. None of the three is new to you, so <strong>none of it is summarized automatically</strong>. Only things published after you subscribed are.</p>
 
-<p>Anything older can still be summarized whenever you want it: open it and press <strong>Summarize</strong>, or use the bulk button described under <a href="guide-summaries.html#summaries">Summaries</a>.</p>
+<p>To bring in older items, use <strong>Load older items…</strong> in the source's panel (<a href="guide-managing-sources.html#managing-sources">Managing sources</a>). Anything can still be summarized whenever you want it: open it and press <strong>Summarize</strong>, or use the bulk button described under <a href="guide-summaries.html#summaries">Summaries</a>.</p>
 
 <p class="muted small"><a href="guide-first-steps.html">← First steps</a> · <a href="guide.html">Contents</a> · <a href="guide-the-window.html">The window →</a></p>
 

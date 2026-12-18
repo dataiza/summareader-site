@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kde sú uložené údaje — SummaReader</title>
-<meta name="description" content="Každá knižnica je jeden súbor SQLite v dátovom priečinku aplikácie; s jedinou je to celá knižnica. Záloha týchto súborov zálohuje všetko: články, zhrnutia,…">
+<meta name="description" content="Každá knižnica je jeden súbor SQLite v dátovom priečinku aplikácie: prvá je summareader.sqlite a každá neskôr vytvorená je space-&lt;id&gt;.sqlite vedľa…">
 <link rel="canonical" href="https://summareader.dataiza.sk/sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="en" href="https://summareader.dataiza.sk/guide-where-things-are-kept.html">
 <link rel="alternate" hreflang="cs" href="https://summareader.dataiza.sk/cs/guide-where-things-are-kept.html">
@@ -48,7 +48,7 @@
 
 <h1 id="where-things-are-kept">Kde sú uložené údaje</h1>
 
-<p>Každá knižnica je jeden súbor SQLite v dátovom priečinku aplikácie; s jedinou je to celá knižnica. Záloha týchto súborov zálohuje všetko: články, zhrnutia, zvýraznenia a to, čo ste prečítali. <strong>Nastavenia › Pokročilé › Vaše údaje › Záloha a obnova</strong> skopíruje zobrazenú knižnicu ako jeden súbor bez toho, aby ste priečinok hľadali.</p>
+<p>Každá knižnica je jeden súbor SQLite v dátovom priečinku aplikácie: prvá je <code>summareader.sqlite</code> a každá neskôr vytvorená je <code>space-&lt;id&gt;.sqlite</code> vedľa nej. <code>spaces.json</code> ich vypisuje a hovorí, ktorá je zobrazená. Kým aplikácia beží, vedľa každého súboru je súbor <code>-wal</code> s najnovšími zmenami, preto kopírujte oba spolu, alebo najprv aplikáciu zatvorte. Záloha týchto súborov zálohuje všetko, čo je v nich: články, zhrnutia, zvýraznenia a to, čo ste prečítali. Kľúče knižníc, prihlásenia a tokeny v nich nie sú: sú v systémovej kľúčenke. <strong>Nastavenia › Pokročilé › Vaše údaje › Záloha a obnova</strong> skopíruje zobrazenú knižnicu ako jeden súbor bez toho, aby ste priečinok hľadali, a môže pridať prihlásenia a tokeny (pozri <a href="guide-configuration-reference.html#your-data">Vaše údaje</a>).</p>
 
 <figure><a href="../img/sk/phone-settings-data.png"><img src="../img/sk/phone-settings-data.png" alt="Vaše údaje v telefóne" loading="lazy"></a></figure>
 

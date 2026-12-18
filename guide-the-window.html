@@ -55,12 +55,15 @@
 <div class="scroll"><table>
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><strong>EN</strong></td><td>The interface language</td></tr>
-<tr><td><strong>Filter</strong></td><td>Shows and hides the filter panel</td></tr>
+<tr><td><strong>EN</strong></td><td>The interface language. Only in a wide window</td></tr>
+<tr><td><strong>Filter</strong></td><td>Shows and hides the filter panel. It reads <strong>Hide filters</strong> while the panel is open</td></tr>
+<tr><td>The bell</td><td><strong>Notices</strong>, with how many there are. Only while there are some</td></tr>
 <tr><td><strong>?</strong></td><td>Help for what is on screen</td></tr>
 </tbody></table></div>
 
-<p><strong>Filter</strong> appears while the list is on screen — which includes reading an article beside it. The Filter button fills in and reads <strong>Filtered</strong> whenever something is narrowing the list, so a list showing a fraction of itself always says why. On a phone, <strong>☰</strong> opens the shelf, and <strong>Filter</strong> is the button beside <strong>?</strong>.</p>
+<p><strong>Filter</strong> appears while the list is on screen — which includes reading an article beside it. The Filter button fills in and reads <strong>Filtered</strong> whenever something is narrowing the list, so a list showing a fraction of itself always says why. In a narrow window it is an icon with no word. On a phone, <strong>☰</strong> opens the shelf, and <strong>Filter</strong> is beside <strong>?</strong>, with the bell between them when there are notices. While an article is open, its own buttons are on the same bar (see <a href="guide-reading.html#the-toolbar">The toolbar</a>).</p>
+
+<p><strong>Configuration › Basic › Appearance › Bar › Bar along the bottom</strong> moves the bar to the bottom edge, where the hand that holds the phone reaches it. <strong>Configuration › Basic › Appearance › Bar › Bar buttons</strong> sets which buttons the bar carries: drag one to change the order, and turn one off to take it away. A button still shows only on the screens where it applies.</p>
 
 <h2 id="the-shelf">The shelf</h2>
 
@@ -96,8 +99,25 @@
 <tr><td><strong>Mark all read</strong></td><td>Marks everything the filter covers</td></tr>
 <tr><td><strong>Summarize all</strong></td><td>Summarizes everything the filter covers</td></tr>
 <tr><td>Kind chips</td><td>Videos, feeds, posts — click to narrow</td></tr>
-<tr><td>The text box</td><td>Matches a word in the title, source or summary, or <code>tag:name</code></td></tr>
+<tr><td><strong>Make a rule from this filter</strong></td><td>Premium only. See <a href="guide-finding-things.html#rules-premium-only">Rules</a></td></tr>
+<tr><td>The text box (Premium only)</td><td>Matches a word in the title, the source's name, the summary, the article's text or its tags, and the terms below</td></tr>
 </tbody></table></div>
+
+<p>The text box also takes these terms. Terms narrow together; put <code>OR</code> between two <code>tag:</code> terms to widen instead. A value with a space goes in quotes.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Term</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>tag:linux</code></td><td>Articles with that tag, or from a source with it</td></tr>
+<tr><td><code>!tag:linux</code></td><td>Articles without it. <code>!</code> before any term turns it round</td></tr>
+<tr><td><code>tag:linux OR tag:bsd</code></td><td>Articles with either tag</td></tr>
+<tr><td><code>title:word</code> or <code>name:word</code></td><td>Articles whose title contains the word</td></tr>
+<tr><td><code>since:3d</code>, <code>until:12h</code></td><td>Articles from the last three days, or older than twelve hours. <code>h</code> hours, <code>d</code> days, <code>w</code> weeks, or a date such as <code>2026-12-01</code></td></tr>
+<tr><td><code>read:yes</code>, <code>read:no</code></td><td>Read or unread articles</td></tr>
+<tr><td><code>summarized:yes</code>, <code>summarized:no</code></td><td>Articles with or without a summary</td></tr>
+</tbody></table></div>
+
+<p>A term the app cannot read stays in the box as plain words.</p>
 
 <p>Sorting cycles: <strong>Newest first → Oldest first → Title A–Z → Title Z–A → Feed A–Z → Feed Z–A</strong>, and back.</p>
 
@@ -125,6 +145,15 @@
 <tr><td><strong>Line spacing</strong>, <strong>Column width</strong></td><td><strong>Configuration › Basic › Appearance › Article</strong></td></tr>
 <tr><td>Where the article sits</td><td><strong>Configuration › Basic › Navigation › Panes and shelf › Layout</strong></td></tr>
 <tr><td><strong>Group by source</strong></td><td><strong>Configuration › Basic › Appearance › List › Group by source</strong></td></tr>
+<tr><td><strong>Keep the heading visible</strong>: the list's name, counts and filter stay at the top while you scroll. Off at first</td><td><strong>Configuration › Basic › Appearance › List › Keep the heading visible</strong></td></tr>
+<tr><td><strong>Items per page</strong>: 25, 50 (the default), 100 or 200</td><td><strong>Configuration › Basic › Appearance › List › Items per page</strong></td></tr>
+<tr><td><strong>Tags under sources in the shelf</strong>. Off at first</td><td><strong>Configuration › Basic › Appearance › List › Tags under sources in the shelf</strong></td></tr>
+<tr><td><strong>Theme</strong>: <strong>Follow the system</strong>, <strong>Paper</strong> or <strong>Night</strong></td><td><strong>Configuration › Basic › Appearance › Theme</strong></td></tr>
+<tr><td><strong>Use the device's font</strong> instead of the app's own</td><td><strong>Configuration › Basic › Appearance › Text › Use the device's font</strong></td></tr>
+<tr><td>The <strong>Summary</strong>, <strong>Source</strong> and <strong>Details</strong> tabs <strong>Above the article</strong> or <strong>Below the article</strong> (the default)</td><td><strong>Configuration › Basic › Appearance › Article › Summary, Source and Details</strong></td></tr>
+<tr><td><strong>The row of tabs</strong>: <strong>Always on screen</strong> (the default), or <strong>Part of the article</strong>, which scrolls with the text</td><td><strong>Configuration › Basic › Appearance › Article › The row of tabs</strong></td></tr>
+<tr><td><strong>Picture in article</strong></td><td><strong>Configuration › Basic › Appearance › Article › Picture in article</strong></td></tr>
+<tr><td><strong>Make transcripts into paragraphs</strong>: joins the parts of the captions. On at first</td><td><strong>Configuration › Basic › Appearance › Article › Make transcripts into paragraphs</strong></td></tr>
 </tbody></table></div>
 
 <p><strong>List density</strong> decides how much of each item the list draws:</p>

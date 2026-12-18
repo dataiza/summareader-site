@@ -61,7 +61,10 @@
 <tbody>
 <tr><td>Um endereço de feed (<code>…/feed.xml</code>, <code>…/rss</code>, <code>feeds.…</code>)</td><td>Um feed</td></tr>
 <tr><td>A página inicial de um site</td><td>Um feed, se a página anunciar um</td></tr>
-<tr><td>O endereço de um canal ou vídeo do YouTube</td><td>Esse canal</td></tr>
+<tr><td>O endereço de um canal do YouTube</td><td>Esse canal</td></tr>
+<tr><td>O endereço de uma playlist do YouTube</td><td>Essa playlist</td></tr>
+<tr><td>O endereço de um vídeo do YouTube</td><td>O próprio vídeo, guardado uma vez</td></tr>
+<tr><td>Um canal, uma conta ou uma playlist do PeerTube</td><td>Esse canal, essa conta ou essa playlist; cada vídeo é lido a partir das suas legendas</td></tr>
 <tr><td>Uma conta do Mastodon (<code>@nome@servidor</code>)</td><td>As publicações dessa conta</td></tr>
 <tr><td>Um perfil do Nostr (<code>npub1…</code> ou <code>nprofile1…</code>)</td><td>As notas e os artigos desse autor</td></tr>
 <tr><td>Um canal público do Telegram (<code>t.me/nome</code>)</td><td>As publicações desse canal</td></tr>
@@ -84,9 +87,9 @@
 
 <h2 id="what-happens-on-the-first-check">O que acontece na primeira verificação</h2>
 
-<p>A primeira consulta de um feed traz o arquivo que ele anuncia nesse momento — quinze vídeos, trinta artigos. Nada disso é novidade para si, por isso <strong>nada disso é resumido automaticamente</strong>. Só o que é publicado depois de subscrever.</p>
+<p>Um feed lista o seu arquivo recente — quinze vídeos, trinta artigos. A primeira verificação guarda só os três mais recentes, e as verificações seguintes saltam tudo o que for mais antigo do que esses três. Nenhum dos três é novidade para si, por isso <strong>nada disso é resumido automaticamente</strong>. Só o que é publicado depois de subscrever.</p>
 
-<p>Tudo o que for mais antigo pode ser resumido sempre que quiser: abra-o e prima <strong>Resumir</strong>, ou use o botão para muitos de uma vez descrito em <a href="guide-summaries.html#summaries">Resumos</a>.</p>
+<p>Para trazer itens mais antigos, use <strong>Carregar itens mais antigos…</strong> no painel da fonte (<a href="guide-managing-sources.html#managing-sources">Gerir fontes</a>). Tudo pode ser resumido sempre que quiser: abra-o e prima <strong>Resumir</strong>, ou use o botão para muitos de uma vez descrito em <a href="guide-summaries.html#summaries">Resumos</a>.</p>
 
 <p class="muted small"><a href="guide-first-steps.html">← Passos iniciais</a> · <a href="guide.html">Índice</a> · <a href="guide-the-window.html">A janela →</a></p>
 

@@ -61,7 +61,7 @@
 <h2 id="the-three-tabs">Os três separadores</h2>
 
 <ul>
-<li><strong>Resumo</strong> — o que o modelo escreveu, em três secções que se podem recolher: <strong>Em resumo</strong> (três frases), <strong>Pontos principais</strong> (um por tema, cada um com um título e um par de frases a explicá-lo) e <strong>Glossário</strong> (os termos que achou que valia a pena definir). Os pontos de um vídeo têm marcas de tempo que saltam para esse momento. <code>Shift</code>+<code>1</code>–<code>3</code> recolhem-nas.</li>
+<li><strong>Resumo</strong> — o que o modelo escreveu, em três secções que se podem recolher: <strong>Em resumo</strong> (três frases, a não ser que defina outro tamanho), <strong>Pontos principais</strong> (um por tema, cada um com um título e um par de frases a explicá-lo) e <strong>Glossário</strong> (os termos que achou que valia a pena definir). Os pontos de um vídeo têm marcas de tempo que saltam para esse momento. <code>Shift</code>+<code>1</code>–<code>3</code> recolhem-nas.</li>
 <li><strong>Fonte</strong> — o próprio artigo, ou a transcrição.</li>
 <li><strong>Detalhes</strong> — de onde veio, quando, que modelo o resumiu e quanto isso custou.</li>
 </ul>
@@ -74,8 +74,10 @@
 
 <ul>
 <li><strong>Guardar</strong> — arquiva-o na lista que a estante mostra preenchida, que é <strong>Guardados</strong> até escolher outra. O <strong>▾</strong> ao lado, um clique com o botão direito ou manter premido escolhe outra lista ou cria uma.</li>
-<li><strong>Marcar lido</strong> — nos artigos de um feed. Com o filtro de por ler ativo, isto passa para o seguinte; o último fecha o leitor.</li>
-<li><strong>Eliminar</strong> — só nos artigos que guardou. Pergunta duas vezes, e a segunda diz <strong>Eliminar em todo o lado?</strong> porque remove o artigo de todos os dispositivos com que sincroniza e impede que qualquer feed o traga de volta.</li>
+<li><strong>Marcar lido</strong> — em qualquer artigo. Com o filtro de por ler ativo, isto passa para o seguinte; o último fecha o leitor.</li>
+<li><strong>Partilhar</strong> — envia o artigo pela folha de partilha do sistema. O que envia define-se em <strong>Partilhar</strong> na Configuração.</li>
+<li><strong>Mostrar o rastreio</strong> — abre o rastreio só com as linhas deste artigo. Só com <strong>Configuração › Avançado › Depuração › Rastreio › Mostrar o rastreio nos artigos</strong> ligado.</li>
+<li><strong>Eliminar</strong> — só nos artigos que guardou, e só numa janela larga. Pergunta duas vezes, e a segunda diz <strong>Eliminar em todo o lado?</strong> porque remove o artigo de todos os dispositivos com que sincroniza e impede que qualquer feed o traga de volta.</li>
 </ul>
 
 <h2 id="moving-between-articles">Passar de um artigo para outro</h2>
@@ -102,7 +104,7 @@
 
 <p><code>Espaço</code> é a tecla que segue em frente. Move uma página para baixo e, quando o artigo já está no fim, abre o artigo seguinte, que entra deslizando por baixo como com <code>j</code>. <code>Shift+Espaço</code> move uma página para cima e, a partir do início do artigo, abre o anterior. Um artigo que cabe na janela passa logo com o primeiro <code>Espaço</code>. Manter a tecla premida não passa mais de um artigo.</p>
 
-<p><code>Tab</code> e <code>Shift+Tab</code> movem entre a estante, a lista e o artigo, e <code>→</code> e <code>←</code> também. Param no primeiro e no último painel em vez de dar a volta, e não fazem nada quando a janela mostra um só painel. Desde esta versão <code>←</code> e <code>→</code> já não percorrem a lista nem abrem o artigo anterior e o seguinte, e também já não recolhem nem expandem um grupo na estante: aí <code>↵</code> recolhe e expande um grupo, e <code>⇧↵</code> filtra por ele. Arrastar para o lado continua a passar o artigo.</p>
+<p><code>Tab</code> e <code>Shift+Tab</code> movem entre a estante, a lista e o artigo, e <code>→</code> e <code>←</code> também. Param no primeiro e no último painel em vez de dar a volta, e não fazem nada quando a janela mostra um só painel. <code>←</code> e <code>→</code> não percorrem a lista nem abrem o artigo anterior e o seguinte, e não recolhem nem expandem um grupo na estante: aí <code>↵</code> recolhe e expande um grupo, e <code>⇧↵</code> filtra por ele. Arrastar para o lado passa o artigo.</p>
 
 <p>Estes movimentos deslizam até ao novo lugar em vez de saltar. <strong>Configuração › Básico › Navegação › Deslocamento › Deslocamento suave</strong> desliga isto. Também fica desligado quando o sistema pede menos movimento.</p>
 
@@ -116,15 +118,24 @@
 <thead><tr><th>O que diz</th><th>O que aconteceu</th></tr></thead>
 <tbody>
 <tr><td>Este vídeo não tem legendas</td><td>Não há transcrição para ler</td></tr>
+<tr><td>Este vídeo é para os membros do canal</td><td>Não há transcrição para obter</td></tr>
+<tr><td>Este ainda não foi emitido</td><td>Uma estreia ou uma transmissão em direto ainda por vir</td></tr>
 <tr><td>O YouTube pediu à aplicação para abrandar</td><td>O YouTube recusou as legendas por agora. No Linux, a aplicação tenta primeiro obtê-las da página do vídeo, no seu renderizador de páginas oculto, a partir do leitor ou do painel <strong>Mostrar transcrição</strong></td></tr>
 <tr><td>A página chegou, mas não tinha artigo nenhum</td><td>A página constrói o texto no navegador</td></tr>
+<tr><td>Este endereço serve um ficheiro e não uma página web</td><td>Não há texto de artigo para mostrar</td></tr>
+<tr><td>Este PDF é uma digitalização</td><td>O PDF não tem texto</td></tr>
 <tr><td>O site mostrou uma verificação anti-robôs</td><td>Uma página do tipo "prove que é humano"</td></tr>
 <tr><td>Atrás de uma barreira de subscrição</td><td>O que chegou foi a oferta</td></tr>
+<tr><td>O site já não aceita a sessão</td><td>A sessão guardada neste dispositivo expirou</td></tr>
+<tr><td>Não foi possível contactar o site</td><td>O site está em baixo, ou o dispositivo está sem ligação</td></tr>
+<tr><td>A resposta chegou mas não foi possível lê-la</td><td>Voltou algo ilegível</td></tr>
 <tr><td>A página desapareceu</td><td>Retirada ou movida</td></tr>
 <tr><td>Não está neste dispositivo</td><td>Outro dispositivo tem-no, ou ninguém o foi buscar</td></tr>
 </tbody></table></div>
 
-<p>As verificações seguintes voltam a tentar o abrandamento sozinhas, algumas vezes. Dos outros casos, só vale a pena tentar de novo o último, e <strong>Obter o texto</strong> faz isso.</p>
+<p>As verificações seguintes voltam a tentar alguns destes sozinhas, algumas vezes: o abrandamento, a verificação anti-robôs, um site que não foi possível contactar e uma resposta que não foi possível ler. Um vídeo sem legendas é tentado de novo enquanto tem poucos dias, e um ainda não emitido durante quinze dias. <strong>Obter o texto</strong> aparece qualquer que seja o motivo, e tenta já.</p>
+
+<p>Quando o feed descreveu o artigo, a sua descrição aparece acima da frase, sob "Da fonte" e o nome do feed. Na Premium, uma verificação anti-robôs, uma barreira de subscrição, uma sessão expirada, um vídeo só para membros ou uma página de consentimento também oferecem <strong>Iniciar sessão em</strong> no site.</p>
 
 <p>Quando as verificações deixam de tentar, o sino mostra «Não foi possível ler N artigos de &lt;fonte&gt;». <strong>Obter o texto</strong> nessa linha tenta todos outra vez de uma só vez, e <strong>Parar</strong> na faixa de estado termina-o.</p>
 
