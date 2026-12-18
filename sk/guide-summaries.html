@@ -65,6 +65,8 @@
 
 <p><strong>Nastavenia › Pokročilé › Model v zariadení › Nájsť model.</strong> Vyhľadajte, otvorte pri výsledku <strong>Varianty</strong> a uvidíte súbory v ňom — líšia sa veľkosťou a práve veľkosť rozhoduje, či sa súbor zmestí — a stiahnite ten, ktorý chcete.</p>
 
+<p>Ak chcete stiahnuť model odinakiaľ, otvorte <strong>Nastavenia › Pokročilé › Model v zariadení › Modely v tomto zariadení</strong>, ťuknite na <strong>Pokročilé</strong>, do <strong>Pridať podľa názvu</strong> napíšte názov modelu, do <strong>Odkiaľ ho stiahnuť</strong> jeho adresu a ťuknite na <strong>Pridať</strong>. Adresa môže byť ľubovoľná webová adresa začínajúca <code>http://</code> alebo <code>https://</code>, ktorá vedie priamo k súboru modelu, napríklad na domácom serveri alebo na vašom vlastnom počítači. Čokoľvek iné sa pod poľom odmietne. Váš token Hugging Face sa posiela iba Hugging Face, nikdy na inú adresu. Neúspešné sťahovanie povie prečo: adresa neodpovedala, odpovedala chybovým kódom, alebo poslala webovú stránku namiesto súboru modelu.</p>
+
 <p><strong>Nastavenia › Pokročilé › LLM server › LLM server › Model.</strong> <strong>Načítať modely</strong> vypíše všetko, čo server ponúka, bez zmienky o tom, ktoré z modelov vedia zhŕňať. Pod adresou server s vyskúšaným modelom (dnes iba Ollama Cloud, <strong>gemma4:31b</strong>) ukáže tento model pod <strong>Fungovalo pri skúške</strong> s dňom, keď sa skúšal. To je výpoveď o tom dni, nie odporúčanie, a služba sa odvtedy mohla zmeniť. Aplikácia si tiež pamätá, iba v tomto zariadení (nesynchronizuje sa), čo sa s každým modelom na každom serveri stalo: <strong>funguje tu</strong> po dokončenom zhrnutí (samotné tlačidlo <strong>Otestovať</strong> to nenastaví), <strong>najprv premýšľa</strong> pri modeli, ktorý pred odpoveďou uvažuje, a <strong>odpovedal 400</strong>, keď server povedal, že model sa nedá použiť na chat, s uvedeným dôvodom. Modely, ktoré fungovali, sú v zozname prvé, model, ktorý odpovedal 400, je posledný a zosivený. Žiaden model sa neskrýva a zosivený sa dá tiež vybrať.</p>
 
 <p><strong>Nastavenia › Pokročilé › LLM server › LLM server › Cena vstupu</strong> a <strong>Cena výstupu</strong> sú ceny modelu v amerických dolároch za milión tokenov, ako ich uvádza váš poskytovateľ. Aplikácia ich použije, len keď server sám neuvedie, koľko volanie stálo; OpenRouter to uvádza a jeho vlastná suma zostáva. Zhrnutie sa ocení podľa počtu tokenov, ktoré uvedie server, takže server, ktorý žiadne neuvedie, nechá zhrnutie bez ceny. Ceny patria k adrese a modelu, pre ktoré boli zadané: zvoľte iný model a polia sú prázdne, kým nezadáte jeho ceny; po návrate k prvému modelu sa jeho ceny vrátia. Prázdne pole znamená, že sa cena neukáže, nie že je model zadarmo. Cena platí len pre zhrnutia vytvorené po jej zadaní; staršie zhrnutia zostanú bez ceny.</p>
@@ -152,7 +154,7 @@
   <a href="../privacy.html">Súkromie</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Podmienky</a></p>
-  <p>Opisuje SummaReader 0.167.0, vydané 15. decembra 2026.</p>
+  <p>Opisuje SummaReader 0.168.0, vydané 18. decembra 2026.</p>
 </footer>
 
 </main>

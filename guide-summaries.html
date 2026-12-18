@@ -65,6 +65,8 @@
 
 <p><strong>Configuration › Advanced › On-device model › Find a model.</strong> Search, open a result's <strong>Variants</strong> to see the files inside it — they differ in size, and size is what decides whether one fits — and download the one you want.</p>
 
+<p>To download a model from anywhere else, open <strong>Configuration › Advanced › On-device model › Models on this device</strong>, tap <strong>Advanced</strong>, type the model's name in <strong>Add by name</strong> and its address in <strong>Where to download it from</strong>, and tap <strong>Add</strong>. The address can be any web address that starts with <code>http://</code> or <code>https://</code> and leads straight to the model file, on a home server, say, or on your own computer. Anything else is refused under the field. Your Hugging Face token is sent only to Hugging Face, never to another address. A download that fails says why: the address did not answer, it answered with an error code, or it sent a web page instead of a model file.</p>
+
 <p><strong>Configuration › Advanced › LLM server › LLM server › Model.</strong> <strong>Fetch models</strong> lists everything the server offers, with no word on which of them can summarize. Under the address, a server that has a tested pick (today only Ollama Cloud, <strong>gemma4:31b</strong>) shows it under <strong>Worked when tested</strong>, with the day it was tried. That is a statement about that day, not a recommendation, and the service may have changed since. The app also remembers, on this device only (it does not sync), what happened with each model on each server: <strong>worked here</strong> after a finished summary (the <strong>Test</strong> button alone does not set it), <strong>thinks first</strong> for a model that reasons before it answers, and <strong>answered 400</strong> when the server said the model cannot be used for chat, with the reason it gave. Models that worked are listed first, and a model that answered 400 is listed last and greyed. No model is hidden, and a greyed one can still be chosen.</p>
 
 <p><strong>Configuration › Advanced › LLM server › LLM server › Price in</strong> and <strong>Price out</strong> are what the model costs, in US dollars per million tokens, as your provider lists them. The app uses them only when the server does not report what a call cost; OpenRouter does, and its own figure is kept. A summary is priced from the numbers of tokens the server reports, so a server that reports none leaves the summary without a cost. The prices belong to the address and model they were typed for: choose another model and the fields are empty until you type its prices, and choosing the first model again brings its prices back. An empty field means no cost is shown, not that the model is free. A price counts only for summaries made after you type it; older summaries keep no cost.</p>
@@ -152,7 +154,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.167.0, published 15 December 2026.</p>
+  <p>Describes SummaReader 0.168.0, published 18 December 2026.</p>
 </footer>
 
 </main>

@@ -65,6 +65,8 @@
 
 <p><strong>Configuração › Avançado › Modelo no dispositivo › Encontrar um modelo.</strong> Pesquise, abra as <strong>Variantes</strong> de um resultado para ver os ficheiros que tem — diferem no tamanho, e é o tamanho que decide se um cabe — e transfira o que quiser.</p>
 
+<p>Para descarregar um modelo de qualquer outro lado, abra <strong>Configuração › Avançado › Modelo no dispositivo › Modelos neste dispositivo</strong>, toque em <strong>Avançado</strong>, escreva o nome do modelo em <strong>Adicionar por nome</strong> e o seu endereço em <strong>De onde o descarregar</strong>, e toque em <strong>Adicionar</strong>. O endereço pode ser qualquer endereço web que comece por <code>http://</code> ou <code>https://</code> e leve diretamente ao ficheiro do modelo, num servidor doméstico, por exemplo, ou no seu próprio computador. Qualquer outra coisa é recusada por baixo do campo. O seu token do Hugging Face é enviado apenas ao Hugging Face, nunca a outro endereço. Uma transferência que falha diz porquê: o endereço não respondeu, respondeu com um código de erro, ou enviou uma página web em vez de um ficheiro de modelo.</p>
+
 <p><strong>Configuração › Avançado › Servidor LLM › Servidor LLM › Modelo.</strong> <strong>Obter os modelos</strong> lista tudo o que o servidor oferece, sem dizer quais conseguem resumir. Por baixo do endereço, um servidor que tem um modelo testado (hoje só o Ollama Cloud, <strong>gemma4:31b</strong>) mostra-o em <strong>Funcionou no teste</strong>, com o dia em que foi experimentado. É uma afirmação sobre esse dia, não uma recomendação, e o serviço pode ter mudado entretanto. A aplicação também lembra, só neste dispositivo (não sincroniza), o que aconteceu com cada modelo em cada servidor: <strong>funciona aqui</strong> depois de um resumo concluído (o botão <strong>Testar</strong> sozinho não o define), <strong>pensa primeiro</strong> num modelo que raciocina antes de responder, e <strong>respondeu 400</strong> quando o servidor disse que o modelo não serve para chat, com o motivo que deu. Os modelos que funcionaram aparecem primeiro, e um que respondeu 400 aparece por último e a cinzento. Nenhum modelo é escondido, e um a cinzento ainda pode ser escolhido.</p>
 
 <p><strong>Configuração › Avançado › Servidor LLM › Servidor LLM › Preço de entrada</strong> e <strong>Preço de saída</strong> são o que o modelo custa, em dólares americanos por milhão de tokens, tal como o seu fornecedor os indica. A app usa-os só quando o servidor não indica quanto custou uma chamada; o OpenRouter indica-o, e mantém-se o valor dele. Um resumo é calculado com os tokens que o servidor indica, por isso um servidor que não indica nenhum deixa o resumo sem custo. Os preços pertencem ao endereço e ao modelo para os quais foram escritos: escolha outro modelo e os campos ficam vazios até escrever os preços dele, e ao voltar ao primeiro modelo voltam os seus preços. Um campo vazio quer dizer que não se mostra custo, não que o modelo seja grátis. Um preço vale só para os resumos feitos depois de o escrever; os anteriores ficam sem custo.</p>
@@ -152,7 +154,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.167.0, publicado a 15 de dezembro de 2026.</p>
+  <p>Descreve o SummaReader 0.168.0, publicado a 18 de dezembro de 2026.</p>
 </footer>
 
 </main>
