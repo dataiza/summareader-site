@@ -70,7 +70,7 @@
 
 <h2 id="rules-premium-only">Pravidla (jen Premium)</h2>
 
-<p>Pravidlo působí na nové články, které odpovídají filtru. Může je označit jako přečtené, přidat jim štítek, vyřadit je z automatických shrnutí nebo je přesunout do Koše a jedno pravidlo může dělat několik těchto věcí. Pravidlo, které článek přesune do Koše, s ním nic jiného nedělá. Článek v Koši lze jako obvykle obnovit po dobu 30 dnů.</p>
+<p>Pravidlo působí na nové články, které odpovídají filtru. Může je označit jako přečtené, přidat jim štítek, uložit je do seznamu, shrnout je, i když má jejich zdroj automatická shrnutí vypnutá, vyřadit je z automatických shrnutí nebo je přesunout do Koše a jedno pravidlo může dělat několik těchto věcí. Pravidlo, které článek přesune do Koše, s ním nic jiného nedělá. Článek v Koši lze jako obvykle obnovit po dobu 30 dnů. Shrnutí počká na příští automatické shrnování. Vyřadí-li článek ze shrnutí kterékoli pravidlo, shrnut nebude, ať jiné pravidlo říká cokoli. Seznam odebraný od vytvoření pravidla se přeskočí a znovu nevznikne, a článek, který jste ze seznamu odebrali, pravidlo do žádného seznamu neuloží.</p>
 
 <p>Pravidla jsou v <strong>Nastavení › Základní › Pravidla</strong>, s tlačítkem <strong>Nové pravidlo</strong> a přepínačem u každého pravidla. Filtr může určit zdroje, skupiny, druhy a štítky, slova, která název obsahuje nebo neobsahuje, a část adresy článku. Článek musí odpovídat všemu z toho. Pro nabídky práce jsou tedy názvy obsahující „is hiring“ a adresy obsahující <code>jobs.ashbyhq.com</code> dvě pravidla a každé hned po příchodu označí své články jako přečtené. Pravidlo jde uložit jen s názvem, s něčím ve filtru a alespoň jednou akcí. Koš na řádku pravidla ho smaže hned; do Koše nejde.</p>
 
@@ -84,6 +84,28 @@
 
 <p>Pravidla se přenášejí na vaše další zařízení a s nimi i to, co udělala. Pravidlo se spouští na zařízení, které článek stáhlo, nikdy na tom, které ho dostalo synchronizací. <strong>Nastavení › Základní › Pravidla › Pravidla › Spouštět pravidla na tomto zařízení</strong> je zpočátku zapnuto a pamatuje se pro každé zařízení zvlášť: vypněte to na telefonu, který má jen ukazovat, co udělala pravidla na stolním počítači. Každý zdroj má také přepínač <strong>Pravidla</strong> vedle <strong>Aktualizovat</strong> a <strong>Shrnout</strong> v <strong>Zdroje</strong>, který se přenáší s knihovnou. Pravidlo na článek působí, jen když jsou zapnuty oba přepínače.</p>
 
+<p>Na počítači (Linux, macOS) může pravidlo také <strong>Spustit program</strong>, buď <strong>Když článek dorazí</strong>, nebo <strong>Když je hotové shrnutí</strong>. To druhé běží jednou na článek, když se jeho shrnutí na tom počítači uloží poprvé: článek, který pravidlo ze shrnutí vynechá, nebo který shrnutí nikdy nedostane, nespustí nic, a nové shrnutí program znovu nespustí. Vyberte program a jeho argumenty napište po jednom na řádek; dostane je přesně tak, jak jsou napsané, bez shellu mezi nimi. Pravidlo se přenese na vaše další zařízení, program ne: zůstává na počítači, kde jste ho vybrali, a počítač, který žádný nastavený nemá, akci vynechá a zapíše to do trasování. Telefony a tablety akci nenabízejí a nic nespouštějí. Použití na články, které odpovídají teď, při uložení pravidla a <strong>Spustit znovu na odpovídajících článcích</strong> program nespouštějí.</p>
+
+<p>Program dostane na standardní vstup jeden objekt JSON:</p>
+
+<pre><code>{
+  &quot;event&quot;: &quot;arrived&quot;,
+  &quot;rule&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Jobs&quot;},
+  &quot;item&quot;: {
+    &quot;id&quot;: &quot;…&quot;,
+    &quot;url&quot;: &quot;https://example.com/acme-is-hiring&quot;,
+    &quot;title&quot;: &quot;Acme is hiring&quot;,
+    &quot;source&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Example jobs&quot;},
+    &quot;published&quot;: &quot;2026-12-01T09:00:00.000Z&quot;,
+    &quot;tags&quot;: [&quot;jobs&quot;],
+    &quot;read&quot;: false,
+    &quot;text&quot;: &quot;…&quot;,
+    &quot;summary&quot;: {&quot;tldr&quot;: &quot;…&quot;, &quot;points&quot;: []}
+  }
+}</code></pre>
+
+<p><code>event</code> je <code>arrived</code> nebo <code>summarized</code>. <code>published</code> je v UTC a je null, když kanál datum neuvedl. <code>source</code> je zdroj, ve kterém se článek objevil poprvé. <code>text</code> je tam jen tehdy, když aplikace text článku má, což při příchodu většinou ještě nemá, a <code>summary</code> jen tehdy, když shrnutí existuje, tak, jak ho aplikace ukládá. Najednou běží nejvýš dva programy a ostatní čekají; ten, který běží déle než 30 sekund, se zastaví. Co program vypíše, se nečte; když selže, jeho návratový kód a první řádky chybového výstupu jdou do trasování. Program běží pod vaším účtem a může vše, co vy, proto vyberte takový, kterému věříte.</p>
+
 <p class="muted small"><a href="guide-summaries.html">← Shrnutí</a> · <a href="guide.html">Obsah</a> · <a href="guide-keeping-things.html">Uchovávání →</a></p>
 
 <footer>
@@ -94,7 +116,7 @@
   <a href="../privacy.html">Soukromí</a> ·
   <a href="../eula.html">Licence</a> ·
   <a href="../terms.html">Podmínky</a></p>
-  <p>Popisuje SummaReader 0.168.1, vydáno 19. prosince 2026.</p>
+  <p>Popisuje SummaReader 0.169.0, vydáno 20. prosince 2026.</p>
 </footer>
 
 </main>

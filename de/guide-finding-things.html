@@ -70,7 +70,7 @@
 
 <h2 id="rules-premium-only">Regeln (nur Premium)</h2>
 
-<p>Eine Regel wirkt auf neue Artikel, die zu einem Filter passen. Sie kann sie als gelesen markieren, ein Schlagwort hinzufügen, sie aus den automatischen Zusammenfassungen heraushalten oder in den Papierkorb verschieben, und eine Regel kann mehrere dieser Dinge tun. Eine Regel, die einen Artikel in den Papierkorb verschiebt, tut sonst nichts mit ihm. Ein Artikel im Papierkorb lässt sich wie gewohnt 30 Tage lang wiederherstellen.</p>
+<p>Eine Regel wirkt auf neue Artikel, die zu einem Filter passen. Sie kann sie als gelesen markieren, ein Schlagwort hinzufügen, sie zu einer Liste hinzufügen, sie zusammenfassen, auch wenn die automatischen Zusammenfassungen ihrer Quelle aus sind, sie aus den automatischen Zusammenfassungen heraushalten oder in den Papierkorb verschieben, und eine Regel kann mehrere dieser Dinge tun. Eine Regel, die einen Artikel in den Papierkorb verschiebt, tut sonst nichts mit ihm. Ein Artikel im Papierkorb lässt sich wie gewohnt 30 Tage lang wiederherstellen. Das Zusammenfassen wartet auf den nächsten automatischen Durchgang. Hält irgendeine Regel einen Artikel aus den Zusammenfassungen heraus, wird er nicht zusammengefasst, was eine andere Regel auch sagt. Eine Liste, die seit dem Anlegen der Regel entfernt wurde, wird übersprungen und nicht neu angelegt, und einen Artikel, den Sie von einer Liste genommen haben, legt eine Regel auf keine Liste.</p>
 
 <p>Die Regeln stehen unter <strong>Konfiguration › Grundlegend › Regeln</strong>, mit <strong>Neue Regel</strong> und einem Schalter an jeder Regel. Ein Filter kann Quellen, Gruppen, Arten und Schlagwörter benennen, Wörter, die der Titel enthält oder nicht enthält, und einen Teil der Adresse des Artikels. Ein Artikel muss zu allem davon passen. Für Stellenanzeigen sind Titel mit „is hiring“ und Adressen mit <code>jobs.ashbyhq.com</code> also zwei Regeln, die ihre Artikel beim Eintreffen jeweils als gelesen markieren. Eine Regel lässt sich nur mit einem Namen, etwas in ihrem Filter und mindestens einer Aktion speichern. Der Mülleimer in der Zeile einer Regel löscht sie sofort; sie kommt nicht in den Papierkorb.</p>
 
@@ -84,6 +84,28 @@
 
 <p>Regeln wandern auf Ihre anderen Geräte, und ebenso, was sie getan haben. Eine Regel läuft auf dem Gerät, das den Artikel abgerufen hat, nie auf einem, das ihn per Sync erhalten hat. <strong>Konfiguration › Grundlegend › Regeln › Regeln › Regeln auf diesem Gerät ausführen</strong> ist anfangs eingeschaltet und wird für jedes Gerät einzeln gespeichert: Schalten Sie es auf einem Telefon aus, das nur zeigen soll, was die Regeln auf einem Desktop getan haben. Jede Quelle hat außerdem einen Schalter <strong>Regeln</strong> neben <strong>Aktualisieren</strong> und <strong>Zusammenfassen</strong> unter <strong>Quellen</strong>, der mit der Bibliothek wandert. Eine Regel wirkt nur dann auf einen Artikel, wenn beide Schalter an sind.</p>
 
+<p>Auf einem Computer (Linux, macOS) kann eine Regel außerdem <strong>Ein Programm starten</strong>, entweder <strong>Wenn er eintrifft</strong> oder <strong>Wenn seine Zusammenfassung fertig ist</strong>. Letzteres läuft einmal pro Artikel, wenn seine Zusammenfassung auf diesem Computer zum ersten Mal gespeichert wird: Ein Artikel, den die Regel aus den Zusammenfassungen heraushält, oder einer, der nie eine Zusammenfassung erhält, startet nichts, und eine erneute Zusammenfassung startet das Programm nicht noch einmal. Wählen Sie das Programm und schreiben Sie seine Argumente eines pro Zeile; sie erreichen es genau so, wie sie geschrieben sind, ohne Shell dazwischen. Die Regel wandert auf Ihre anderen Geräte, das Programm nicht: Es bleibt auf dem Computer, auf dem Sie es gewählt haben, und ein Computer ohne eingestelltes Programm überspringt die Aktion und vermerkt das im Protokoll. Telefone und Tablets bieten die Aktion nicht an und starten nichts. Das Anwenden auf die jetzt passenden Artikel beim Speichern einer Regel und <strong>Erneut auf passende Artikel anwenden</strong> starten das Programm nicht.</p>
+
+<p>Das Programm liest ein JSON-Objekt von seiner Standardeingabe:</p>
+
+<pre><code>{
+  &quot;event&quot;: &quot;arrived&quot;,
+  &quot;rule&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Jobs&quot;},
+  &quot;item&quot;: {
+    &quot;id&quot;: &quot;…&quot;,
+    &quot;url&quot;: &quot;https://example.com/acme-is-hiring&quot;,
+    &quot;title&quot;: &quot;Acme is hiring&quot;,
+    &quot;source&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Example jobs&quot;},
+    &quot;published&quot;: &quot;2026-12-01T09:00:00.000Z&quot;,
+    &quot;tags&quot;: [&quot;jobs&quot;],
+    &quot;read&quot;: false,
+    &quot;text&quot;: &quot;…&quot;,
+    &quot;summary&quot;: {&quot;tldr&quot;: &quot;…&quot;, &quot;points&quot;: []}
+  }
+}</code></pre>
+
+<p><code>event</code> ist <code>arrived</code> oder <code>summarized</code>. <code>published</code> ist in UTC und null, wenn der Feed kein Datum angab. <code>source</code> ist die Quelle, in der der Artikel zuerst gesehen wurde. <code>text</code> ist nur dabei, wenn die App den Text des Artikels hat, was beim Eintreffen meist noch nicht der Fall ist, und <code>summary</code> nur, wenn es eine Zusammenfassung gibt, so wie die App sie speichert. Höchstens zwei Programme laufen gleichzeitig, die übrigen warten; eines, das nach 30 Sekunden noch läuft, wird beendet. Was ein Programm ausgibt, wird ignoriert; schlägt es fehl, gehen sein Exit-Code und die ersten Zeilen seiner Fehlerausgabe ins Protokoll. Das Programm läuft unter Ihrem Konto und kann alles, was Sie können; wählen Sie also eines, dem Sie vertrauen.</p>
+
 <p class="muted small"><a href="guide-summaries.html">← Zusammenfassungen</a> · <a href="guide.html">Inhalt</a> · <a href="guide-keeping-things.html">Dinge aufbewahren →</a></p>
 
 <footer>
@@ -94,7 +116,7 @@
   <a href="../privacy.html">Datenschutz</a> ·
   <a href="../eula.html">Lizenz</a> ·
   <a href="../terms.html">Bedingungen</a></p>
-  <p>Beschreibt SummaReader 0.168.1, veröffentlicht am 19. Dezember 2026.</p>
+  <p>Beschreibt SummaReader 0.169.0, veröffentlicht am 20. Dezember 2026.</p>
 </footer>
 
 </main>

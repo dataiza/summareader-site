@@ -70,7 +70,7 @@
 
 <h2 id="rules-premium-only">Regras (só Premium)</h2>
 
-<p>Uma regra atua nos artigos novos que correspondem a um filtro. Pode marcá-los como lidos, juntar-lhes uma etiqueta, deixá-los fora dos resumos automáticos ou movê-los para o Lixo, e uma regra pode fazer várias destas coisas. Uma regra que move um artigo para o Lixo não lhe faz mais nada. Um artigo no Lixo pode ser restaurado durante 30 dias como habitualmente.</p>
+<p>Uma regra atua nos artigos novos que correspondem a um filtro. Pode marcá-los como lidos, juntar-lhes uma etiqueta, guardá-los numa lista, resumi-los mesmo com os resumos automáticos da sua fonte desligados, deixá-los fora dos resumos automáticos ou movê-los para o Lixo, e uma regra pode fazer várias destas coisas. Uma regra que move um artigo para o Lixo não lhe faz mais nada. Um artigo no Lixo pode ser restaurado durante 30 dias como habitualmente. O resumo espera pela próxima passagem automática. Se qualquer regra deixar um artigo fora dos resumos, ele não é resumido, diga outra regra o que disser. Uma lista removida depois de a regra ser criada é ignorada e não volta a ser criada, e um artigo que retirou de uma lista não é posto em nenhuma lista por uma regra.</p>
 
 <p>As regras estão em <strong>Configuração › Básico › Regras</strong>, com <strong>Nova regra</strong> e um interruptor em cada regra. Um filtro pode indicar fontes, grupos, tipos e etiquetas, palavras que o título contém ou não contém, e parte do endereço do artigo. Um artigo tem de corresponder a todos. Para ofertas de emprego, então, títulos que contenham «is hiring» e endereços que contenham <code>jobs.ashbyhq.com</code> são duas regras, cada uma a marcar os seus artigos como lidos à medida que chegam. Uma regra só pode ser guardada com um nome, algo no seu filtro e pelo menos uma ação. O caixote do lixo na linha de uma regra apaga-a logo; ela não vai para o Lixo.</p>
 
@@ -84,6 +84,28 @@
 
 <p>As regras viajam para os seus outros dispositivos, e o que fizeram também. Uma regra corre no dispositivo que obteve o artigo, nunca num que o recebeu por sincronização. <strong>Configuração › Básico › Regras › Regras › Executar regras neste dispositivo</strong> está ativo no início e é guardado em cada dispositivo: desative-o num telemóvel que deva apenas mostrar o que as regras de um computador fizeram. Cada fonte tem também um interruptor <strong>Regras</strong> ao lado de <strong>Atualizar</strong> e <strong>Resumir</strong> em <strong>Fontes</strong>, que viaja com a biblioteca. Uma regra atua num artigo apenas quando os dois interruptores estão ativos.</p>
 
+<p>Num computador (Linux, macOS), uma regra pode também <strong>Executar um programa</strong>, <strong>Quando chega</strong> o artigo ou <strong>Quando o resumo fica pronto</strong>. A segunda opção executa-o uma vez por artigo, da primeira vez que um resumo dele é guardado nesse computador: um artigo que a regra deixa fora dos resumos, ou que nunca recebe um, não executa nada, e voltar a resumi-lo não volta a executar o programa. Escolha o programa e escreva os seus argumentos um por linha; chegam-lhe exatamente como estão escritos, sem nenhuma shell pelo meio. A regra viaja para os seus outros dispositivos e o programa não: fica no computador onde o escolheu, e um computador que não tenha nenhum definido salta a ação e regista-o no rastreio. Telemóveis e tablets não oferecem a ação e não executam nada. Aplicar a regra aos artigos que correspondem agora, ao guardá-la, e <strong>Executar de novo nos artigos correspondentes</strong> não iniciam o programa.</p>
+
+<p>O programa lê um objeto JSON na sua entrada padrão:</p>
+
+<pre><code>{
+  &quot;event&quot;: &quot;arrived&quot;,
+  &quot;rule&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Jobs&quot;},
+  &quot;item&quot;: {
+    &quot;id&quot;: &quot;…&quot;,
+    &quot;url&quot;: &quot;https://example.com/acme-is-hiring&quot;,
+    &quot;title&quot;: &quot;Acme is hiring&quot;,
+    &quot;source&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Example jobs&quot;},
+    &quot;published&quot;: &quot;2026-12-01T09:00:00.000Z&quot;,
+    &quot;tags&quot;: [&quot;jobs&quot;],
+    &quot;read&quot;: false,
+    &quot;text&quot;: &quot;…&quot;,
+    &quot;summary&quot;: {&quot;tldr&quot;: &quot;…&quot;, &quot;points&quot;: []}
+  }
+}</code></pre>
+
+<p><code>event</code> é <code>arrived</code> ou <code>summarized</code>. <code>published</code> está em UTC e é null quando o feed não deu data. <code>source</code> é a fonte onde o artigo foi visto pela primeira vez. <code>text</code> só aparece quando a aplicação tem o texto do artigo, o que à chegada normalmente ainda não acontece, e <code>summary</code> só quando há um resumo, tal como a aplicação o guarda. No máximo dois programas correm ao mesmo tempo e os outros esperam a sua vez; um que ainda esteja a correr ao fim de 30 segundos é parado. O que um programa escreve é ignorado; quando falha, o seu código de saída e as primeiras linhas da sua saída de erro vão para o rastreio. O programa corre com o seu utilizador e pode fazer tudo o que o utilizador pode, por isso escolha um em que confie.</p>
+
 <p class="muted small"><a href="guide-summaries.html">← Resumos</a> · <a href="guide.html">Índice</a> · <a href="guide-keeping-things.html">Guardar coisas →</a></p>
 
 <footer>
@@ -94,7 +116,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.168.1, publicado a 19 de dezembro de 2026.</p>
+  <p>Descreve o SummaReader 0.169.0, publicado a 20 de dezembro de 2026.</p>
 </footer>
 
 </main>

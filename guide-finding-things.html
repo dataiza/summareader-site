@@ -70,7 +70,7 @@
 
 <h2 id="rules-premium-only">Rules (Premium only)</h2>
 
-<p>A rule acts on new articles that match a filter. It can mark them read, add a tag, keep them out of the automatic summaries, or move them to the Trash, and one rule can do several of these. A rule that moves an article to the Trash does nothing else to it. An article in the Trash can be restored for 30 days as usual.</p>
+<p>A rule acts on new articles that match a filter. It can mark them read, add a tag, put them on a list, summarize them even where their source's automatic summaries are off, keep them out of the automatic summaries, or move them to the Trash, and one rule can do several of these. A rule that moves an article to the Trash does nothing else to it. An article in the Trash can be restored for 30 days as usual. Summarizing waits for the next automatic summary pass. If any rule keeps an article out of the summaries, it is not summarized, whatever another rule says. A list removed since the rule was made is skipped, not made again, and an article you took off a list is not put on one by a rule.</p>
 
 <p>Rules are under <strong>Configuration › Basic › Rules</strong>, with <strong>New rule</strong> and a switch on each rule. A filter can name sources, groups, kinds and tags, words the title contains or does not contain, and part of the article's address. An article must match all of them. For job posts, then, titles containing "is hiring" and addresses containing <code>jobs.ashbyhq.com</code> are two rules, each marking its articles read as they arrive. A rule can be saved only with a name, something in its filter and at least one action. The bin on a rule's row deletes it at once; it does not go to the Trash.</p>
 
@@ -84,6 +84,28 @@
 
 <p>Rules travel to your other devices, and so does what they did. A rule runs on the device that fetched the article, never on one that received it by sync. <strong>Configuration › Basic › Rules › Rules › Run rules on this device</strong> is on at first and is kept on each device: switch it off on a phone that should only show what the rules on a desktop did. Each source also has a <strong>Rules</strong> switch beside <strong>Update</strong> and <strong>Summarize</strong> in <strong>Sources</strong>, which travels with the library. A rule acts on an article only when both switches are on.</p>
 
+<p>On a computer (Linux, macOS), a rule can also <strong>Run a program</strong>, either <strong>When it arrives</strong> or <strong>When its summary is ready</strong>. The second runs once per article, the first time a summary of it is stored on that computer: an article the rule keeps out of the summaries, or one that never gets a summary, runs nothing, and summarizing it again does not run it again. Choose the program and put its arguments one per line; they reach it exactly as written, with no shell in between. The rule travels to your other devices and the program does not: it is kept on the computer where you chose it, and a computer with none set skips the action and says so in the trace. Phones and tablets do not offer the action and run nothing. Acting on the articles that match now, when a rule is saved, and <strong>Run again on matching articles</strong> do not start the program.</p>
+
+<p>The program reads one JSON object on its standard input:</p>
+
+<pre><code>{
+  &quot;event&quot;: &quot;arrived&quot;,
+  &quot;rule&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Jobs&quot;},
+  &quot;item&quot;: {
+    &quot;id&quot;: &quot;…&quot;,
+    &quot;url&quot;: &quot;https://example.com/acme-is-hiring&quot;,
+    &quot;title&quot;: &quot;Acme is hiring&quot;,
+    &quot;source&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Example jobs&quot;},
+    &quot;published&quot;: &quot;2026-12-01T09:00:00.000Z&quot;,
+    &quot;tags&quot;: [&quot;jobs&quot;],
+    &quot;read&quot;: false,
+    &quot;text&quot;: &quot;…&quot;,
+    &quot;summary&quot;: {&quot;tldr&quot;: &quot;…&quot;, &quot;points&quot;: []}
+  }
+}</code></pre>
+
+<p><code>event</code> is <code>arrived</code> or <code>summarized</code>. <code>published</code> is in UTC, and null when the feed gave no date. <code>source</code> is the source the article was first seen in. <code>text</code> is there only when the app has the article's text, which at arrival it usually does not yet, and <code>summary</code> only when there is one, as the app stores it. Two programs run at once at most and the rest wait their turn; one still running after 30 seconds is stopped. What a program prints is ignored; when it fails, its exit code and the first lines of its error output go to the trace. The program runs as you and can do anything you can, so choose one you trust.</p>
+
 <p class="muted small"><a href="guide-summaries.html">← Summaries</a> · <a href="guide.html">Contents</a> · <a href="guide-keeping-things.html">Keeping things →</a></p>
 
 <footer>
@@ -94,7 +116,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.168.1, published 19 December 2026.</p>
+  <p>Describes SummaReader 0.169.0, published 20 December 2026.</p>
 </footer>
 
 </main>

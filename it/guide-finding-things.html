@@ -70,7 +70,7 @@
 
 <h2 id="rules-premium-only">Regole (solo Premium)</h2>
 
-<p>Una regola agisce sui nuovi articoli che corrispondono a un filtro. Può segnarli come letti, aggiungere un’etichetta, tenerli fuori dai riassunti automatici o spostarli nel Cestino, e una regola può fare più di queste cose. Una regola che sposta un articolo nel Cestino non gli fa nient’altro. Un articolo nel Cestino si può ripristinare per 30 giorni come al solito.</p>
+<p>Una regola agisce sui nuovi articoli che corrispondono a un filtro. Può segnarli come letti, aggiungere un’etichetta, aggiungerli a un elenco, riassumerli anche se i riassunti automatici della loro fonte sono disattivati, tenerli fuori dai riassunti automatici o spostarli nel Cestino, e una regola può fare più di queste cose. Una regola che sposta un articolo nel Cestino non gli fa nient’altro. Un articolo nel Cestino si può ripristinare per 30 giorni come al solito. Il riassunto aspetta il prossimo passaggio automatico. Se una regola qualsiasi tiene un articolo fuori dai riassunti, non viene riassunto, qualunque cosa dica un’altra regola. Un elenco rimosso dopo la creazione della regola viene saltato e non ricreato, e un articolo che hai tolto da un elenco non viene messo in nessun elenco da una regola.</p>
 
 <p>Le regole sono in <strong>Configurazione › Base › Regole</strong>, con <strong>Nuova regola</strong> e un interruttore su ogni regola. Un filtro può indicare fonti, gruppi, tipi ed etichette, parole che il titolo contiene o non contiene, e una parte dell’indirizzo dell’articolo. Un articolo deve corrispondere a tutte queste cose. Per le offerte di lavoro, quindi, i titoli che contengono «is hiring» e gli indirizzi che contengono <code>jobs.ashbyhq.com</code> sono due regole, ognuna delle quali segna come letti i suoi articoli appena arrivano. Una regola si può salvare solo con un nome, qualcosa nel suo filtro e almeno un’azione. Il cestino sulla riga di una regola la elimina subito; non va nel Cestino.</p>
 
@@ -84,6 +84,28 @@
 
 <p>Le regole viaggiano verso i tuoi altri dispositivi, e così ciò che hanno fatto. Una regola gira sul dispositivo che ha recuperato l’articolo, mai su uno che lo ha ricevuto con la sincronizzazione. <strong>Configurazione › Base › Regole › Regole › Esegui le regole su questo dispositivo</strong> è attivo all’inizio e viene ricordato su ogni dispositivo: disattivalo su un telefono che deve solo mostrare ciò che hanno fatto le regole su un desktop. Ogni fonte ha anche un interruttore <strong>Regole</strong> accanto a <strong>Aggiorna</strong> e <strong>Riassumi</strong> in <strong>Fonti</strong>, che viaggia con la libreria. Una regola agisce su un articolo solo quando entrambi gli interruttori sono attivi.</p>
 
+<p>Su un computer (Linux, macOS), una regola può anche <strong>Avviare un programma</strong>, <strong>Quando arriva</strong> l'articolo o <strong>Quando il riassunto è pronto</strong>. La seconda scelta lo avvia una volta per articolo, la prima volta che un suo riassunto viene salvato su quel computer: un articolo che la regola tiene fuori dai riassunti, o che non ne riceve mai uno, non avvia nulla, e riassumerlo di nuovo non avvia di nuovo il programma. Scegli il programma e scrivi i suoi argomenti uno per riga; gli arrivano esattamente come sono scritti, senza nessuna shell in mezzo. La regola passa agli altri tuoi dispositivi, il programma no: resta sul computer dove l'hai scelto, e un computer che non ne ha uno impostato salta l'azione e lo annota nel registro delle attività. Telefoni e tablet non offrono l'azione e non avviano nulla. Applicare la regola agli articoli che corrispondono ora, al salvataggio, e <strong>Esegui di nuovo sugli articoli corrispondenti</strong> non avviano il programma.</p>
+
+<p>Il programma legge un oggetto JSON dal suo standard input:</p>
+
+<pre><code>{
+  &quot;event&quot;: &quot;arrived&quot;,
+  &quot;rule&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Jobs&quot;},
+  &quot;item&quot;: {
+    &quot;id&quot;: &quot;…&quot;,
+    &quot;url&quot;: &quot;https://example.com/acme-is-hiring&quot;,
+    &quot;title&quot;: &quot;Acme is hiring&quot;,
+    &quot;source&quot;: {&quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Example jobs&quot;},
+    &quot;published&quot;: &quot;2026-12-01T09:00:00.000Z&quot;,
+    &quot;tags&quot;: [&quot;jobs&quot;],
+    &quot;read&quot;: false,
+    &quot;text&quot;: &quot;…&quot;,
+    &quot;summary&quot;: {&quot;tldr&quot;: &quot;…&quot;, &quot;points&quot;: []}
+  }
+}</code></pre>
+
+<p><code>event</code> è <code>arrived</code> o <code>summarized</code>. <code>published</code> è in UTC, ed è null quando il feed non dava una data. <code>source</code> è la fonte in cui l'articolo è stato visto per primo. <code>text</code> c'è solo quando l'app ha il testo dell'articolo, cosa che all'arrivo di solito non ha ancora, e <code>summary</code> solo quando c'è un riassunto, così come l'app lo salva. Al massimo due programmi girano insieme e gli altri aspettano il loro turno; uno ancora in corso dopo 30 secondi viene fermato. Quello che un programma stampa viene ignorato; quando fallisce, il suo codice di uscita e le prime righe del suo output di errore vanno nel registro delle attività. Il programma gira con il tuo utente e può fare tutto quello che puoi fare tu, quindi scegline uno di cui ti fidi.</p>
+
 <p class="muted small"><a href="guide-summaries.html">← Riassunti</a> · <a href="guide.html">Indice</a> · <a href="guide-keeping-things.html">Conservare le cose →</a></p>
 
 <footer>
@@ -94,7 +116,7 @@
   <a href="../privacy.html">Privacy</a> ·
   <a href="../eula.html">Licenza</a> ·
   <a href="../terms.html">Termini</a></p>
-  <p>Descrive SummaReader 0.168.1, pubblicato il 19 dicembre 2026.</p>
+  <p>Descrive SummaReader 0.169.0, pubblicato il 20 dicembre 2026.</p>
 </footer>
 
 </main>

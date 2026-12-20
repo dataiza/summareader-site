@@ -43,7 +43,7 @@
 
 <h1 id="privacy-policy">Privacy policy</h1>
 
-<p><strong>Last updated:</strong> 18 December 2026</p>
+<p><strong>Last updated:</strong> 20 December 2026</p>
 
 <blockquote>
 <p>Published at <a href="https://summareader.dataiza.sk/privacy.html">https://summareader.dataiza.sk/privacy.html</a>. This text applies to the SummaReader app for Linux, Android, iOS and macOS, in its free and its Premium edition, and to the pages at summareader.dataiza.sk.</p>
@@ -123,6 +123,7 @@
 <tr><td>You download a model from an address you typed</td><td>The server at that address, and any server it sends the app on to</td><td>Your IP address and which file was asked for; over plain <code>http://</code> also the network on the way. Never your Hugging Face token</td></tr>
 <tr><td>You press "Check for updates" (Linux, free)</td><td>GitHub</td><td>Your IP address, and that a copy of the app asked for the latest release</td></tr>
 <tr><td>You look for a sync server on your network</td><td>Your local network only</td><td>That this device is looking</td></tr>
+<tr><td>A rule runs a program (Premium, computers)</td><td>The program you chose, on that computer</td><td>The article, as below, and whatever that program then sends on</td></tr>
 <tr><td>Sync is on</td><td>The sync server that you set</td><td>Encrypted data, plus the metadata in <a href="#sync">Sync</a></td></tr>
 <tr><td>Your phone makes a system backup</td><td>Apple's or Google's backup service</td><td>The library, unless you switch it off (see <a href="#backups">Backups</a>)</td></tr>
 </tbody></table></div>
@@ -177,6 +178,12 @@
 
 <p>The free Linux AppImage can check GitHub for a newer release. It checks only when you press <strong>Check for updates</strong> at <strong>Configuration › About</strong>. Premium and the other platforms update through their stores and do not use this.</p>
 
+<h3 id="rules-that-run-a-program-premium-computers">Rules that run a program (Premium, computers)</h3>
+
+<p>On Linux and macOS, a rule can start a program that you choose when an article arrives or when its summary is ready. The app hands that program the article on its standard input: the rule's name, the article's address, title, source, publication date, tags and read state, and its text and summary when the app has them. The program runs on your computer, as you, and the app does not see what it does next: if it sends the article by mail or posts it somewhere, that is between the program and where it sends it.</p>
+
+<p>Which program a rule runs, and its arguments, are kept on that computer only. They do not sync, they are not in the rule or in a library backup, and they are not written to the trace. The trace records that a program ran or failed, its exit code, and the first lines it printed as an error. What it prints otherwise is not read.</p>
+
 <h3 id="finding-a-sync-server-on-your-network">Finding a sync server on your network</h3>
 
 <p>When you press the button that looks for a sync server, the app listens on your local network for a server that announces itself (mDNS, the service <code>_summareader-sync._tcp</code>). Nothing leaves your local network. iOS and macOS ask your permission for this the first time.</p>
@@ -221,7 +228,7 @@
 
 <p><strong>A sync server cannot read your library.</strong> Everything is encrypted on your device before it is sent, with a key that only your devices have. The key is never sent to the server. This is a property of the design: it holds even if the server is hostile.</p>
 
-<p>What syncs: your sources and their groups, items, what you read and saved, summaries, highlights, tags, lists, the tags and answers of model suggestions, article text and title pictures, the names of your sign-in accounts, and your rules (name, filter, in-app actions and switches) with the record of which articles a rule has acted on. Site cookies, API keys and tokens do not sync.</p>
+<p>What syncs: your sources and their groups, items, what you read and saved, summaries, highlights, tags, lists, the tags and answers of model suggestions, article text and title pictures, the names of your sign-in accounts, and your rules (name, filter, actions and switches; for a rule that runs a program, only when it runs, never which program) with the record of which articles a rule has acted on. Site cookies, API keys and tokens do not sync.</p>
 
 <p>What a sync server holds and sees:</p>
 
@@ -392,7 +399,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.168.1, published 19 December 2026.</p>
+  <p>Describes SummaReader 0.169.0, published 20 December 2026.</p>
 </footer>
 
 </main>
