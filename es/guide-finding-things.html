@@ -104,7 +104,7 @@
   }
 }</code></pre>
 
-<p><code>event</code> es <code>arrived</code> o <code>summarized</code>. <code>published</code> está en UTC y es null cuando el feed no dio fecha. <code>source</code> es la fuente en la que se vio el artículo por primera vez. <code>text</code> aparece solo cuando la aplicación tiene el texto del artículo, cosa que al llegar casi nunca ocurre todavía, y <code>summary</code> solo cuando hay resumen, tal como lo guarda la aplicación. Se ejecutan como mucho dos programas a la vez y el resto espera su turno; uno que sigue en marcha a los 30 segundos se detiene. Lo que un programa imprime se ignora; cuando falla, su código de salida y las primeras líneas de su salida de error van al registro de actividad. El programa se ejecuta con tu usuario y puede hacer todo lo que tú puedes, así que elige uno de confianza.</p>
+<p><code>event</code> es <code>arrived</code> o <code>summarized</code>. <code>published</code> está en UTC y es null cuando el feed no dio fecha. <code>source</code> es la fuente en la que se vio el artículo por primera vez. <code>text</code> aparece solo cuando la aplicación tiene el texto del artículo, cosa que al llegar casi nunca ocurre todavía, y <code>summary</code> solo cuando hay resumen, tal como lo guarda la aplicación. Se ejecutan como mucho dos programas a la vez y el resto espera su turno; uno que sigue en marcha a los 30 segundos se detiene. Lo que un programa imprime se ignora; cuando falla, solo su código de salida y el número de líneas de su salida de error van al registro de actividad, nunca su texto. El programa se ejecuta con tu usuario y puede hacer todo lo que tú puedes, así que elige uno de confianza. El título, el texto y el resumen del artículo vienen de la web, así que el programa debe tratarlos como entrada no fiable y no pasarlos nunca a un shell, a <code>eval</code> ni sin comillas a una línea de órdenes.</p>
 
 <p class="muted small"><a href="guide-summaries.html">← Resúmenes</a> · <a href="guide.html">Contenido</a> · <a href="guide-keeping-things.html">Guardar cosas →</a></p>
 
@@ -116,7 +116,7 @@
   <a href="../privacy.html">Privacidad</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Condiciones</a></p>
-  <p>Describe SummaReader 0.169.0, publicado el 20 de diciembre de 2026.</p>
+  <p>Describe SummaReader 0.169.1, publicado el 25 de diciembre de 2026.</p>
 </footer>
 
 </main>

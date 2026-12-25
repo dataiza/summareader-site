@@ -104,7 +104,7 @@
   }
 }</code></pre>
 
-<p><code>event</code> é <code>arrived</code> ou <code>summarized</code>. <code>published</code> está em UTC e é null quando o feed não deu data. <code>source</code> é a fonte onde o artigo foi visto pela primeira vez. <code>text</code> só aparece quando a aplicação tem o texto do artigo, o que à chegada normalmente ainda não acontece, e <code>summary</code> só quando há um resumo, tal como a aplicação o guarda. No máximo dois programas correm ao mesmo tempo e os outros esperam a sua vez; um que ainda esteja a correr ao fim de 30 segundos é parado. O que um programa escreve é ignorado; quando falha, o seu código de saída e as primeiras linhas da sua saída de erro vão para o rastreio. O programa corre com o seu utilizador e pode fazer tudo o que o utilizador pode, por isso escolha um em que confie.</p>
+<p><code>event</code> é <code>arrived</code> ou <code>summarized</code>. <code>published</code> está em UTC e é null quando o feed não deu data. <code>source</code> é a fonte onde o artigo foi visto pela primeira vez. <code>text</code> só aparece quando a aplicação tem o texto do artigo, o que à chegada normalmente ainda não acontece, e <code>summary</code> só quando há um resumo, tal como a aplicação o guarda. No máximo dois programas correm ao mesmo tempo e os outros esperam a sua vez; um que ainda esteja a correr ao fim de 30 segundos é parado. O que um programa escreve é ignorado; quando falha, só o seu código de saída e o número de linhas da sua saída de erro vão para o rastreio, nunca o seu texto. O programa corre com o seu utilizador e pode fazer tudo o que o utilizador pode, por isso escolha um em que confie. O título, o texto e o resumo do artigo vêm da web, por isso o programa deve tratá-los como entrada não fiável e nunca os passar a uma shell, a <code>eval</code> nem sem aspas a uma linha de comandos.</p>
 
 <p class="muted small"><a href="guide-summaries.html">← Resumos</a> · <a href="guide.html">Índice</a> · <a href="guide-keeping-things.html">Guardar coisas →</a></p>
 
@@ -116,7 +116,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.169.0, publicado a 20 de dezembro de 2026.</p>
+  <p>Descreve o SummaReader 0.169.1, publicado a 25 de dezembro de 2026.</p>
 </footer>
 
 </main>

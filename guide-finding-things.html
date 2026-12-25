@@ -104,7 +104,7 @@
   }
 }</code></pre>
 
-<p><code>event</code> is <code>arrived</code> or <code>summarized</code>. <code>published</code> is in UTC, and null when the feed gave no date. <code>source</code> is the source the article was first seen in. <code>text</code> is there only when the app has the article's text, which at arrival it usually does not yet, and <code>summary</code> only when there is one, as the app stores it. Two programs run at once at most and the rest wait their turn; one still running after 30 seconds is stopped. What a program prints is ignored; when it fails, its exit code and the first lines of its error output go to the trace. The program runs as you and can do anything you can, so choose one you trust.</p>
+<p><code>event</code> is <code>arrived</code> or <code>summarized</code>. <code>published</code> is in UTC, and null when the feed gave no date. <code>source</code> is the source the article was first seen in. <code>text</code> is there only when the app has the article's text, which at arrival it usually does not yet, and <code>summary</code> only when there is one, as the app stores it. Two programs run at once at most and the rest wait their turn; one still running after 30 seconds is stopped. What a program prints is ignored; when it fails, the trace gets its exit code and how many lines of error output it printed, never the lines themselves. The program runs as you and can do anything you can, so choose one you trust. The article's title, text and summary come from the web, so the program must treat them as untrusted input and never pass them to a shell, <code>eval</code> or an unquoted command line.</p>
 
 <p class="muted small"><a href="guide-summaries.html">← Summaries</a> · <a href="guide.html">Contents</a> · <a href="guide-keeping-things.html">Keeping things →</a></p>
 
@@ -116,7 +116,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.169.0, published 20 December 2026.</p>
+  <p>Describes SummaReader 0.169.1, published 25 December 2026.</p>
 </footer>
 
 </main>

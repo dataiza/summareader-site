@@ -104,7 +104,7 @@
   }
 }</code></pre>
 
-<p><code>event</code> ist <code>arrived</code> oder <code>summarized</code>. <code>published</code> ist in UTC und null, wenn der Feed kein Datum angab. <code>source</code> ist die Quelle, in der der Artikel zuerst gesehen wurde. <code>text</code> ist nur dabei, wenn die App den Text des Artikels hat, was beim Eintreffen meist noch nicht der Fall ist, und <code>summary</code> nur, wenn es eine Zusammenfassung gibt, so wie die App sie speichert. Höchstens zwei Programme laufen gleichzeitig, die übrigen warten; eines, das nach 30 Sekunden noch läuft, wird beendet. Was ein Programm ausgibt, wird ignoriert; schlägt es fehl, gehen sein Exit-Code und die ersten Zeilen seiner Fehlerausgabe ins Protokoll. Das Programm läuft unter Ihrem Konto und kann alles, was Sie können; wählen Sie also eines, dem Sie vertrauen.</p>
+<p><code>event</code> ist <code>arrived</code> oder <code>summarized</code>. <code>published</code> ist in UTC und null, wenn der Feed kein Datum angab. <code>source</code> ist die Quelle, in der der Artikel zuerst gesehen wurde. <code>text</code> ist nur dabei, wenn die App den Text des Artikels hat, was beim Eintreffen meist noch nicht der Fall ist, und <code>summary</code> nur, wenn es eine Zusammenfassung gibt, so wie die App sie speichert. Höchstens zwei Programme laufen gleichzeitig, die übrigen warten; eines, das nach 30 Sekunden noch läuft, wird beendet. Was ein Programm ausgibt, wird ignoriert; schlägt es fehl, kommen nur sein Exit-Code und die Zahl der Zeilen seiner Fehlerausgabe ins Protokoll, nie ihr Text. Das Programm läuft unter Ihrem Konto und kann alles, was Sie können; wählen Sie also eines, dem Sie vertrauen. Titel, Text und Zusammenfassung des Artikels stammen aus dem Web; das Programm muss sie als nicht vertrauenswürdige Eingabe behandeln und darf sie nie an eine Shell, an <code>eval</code> oder ungequotet an eine Befehlszeile weitergeben.</p>
 
 <p class="muted small"><a href="guide-summaries.html">← Zusammenfassungen</a> · <a href="guide.html">Inhalt</a> · <a href="guide-keeping-things.html">Dinge aufbewahren →</a></p>
 
@@ -116,7 +116,7 @@
   <a href="../privacy.html">Datenschutz</a> ·
   <a href="../eula.html">Lizenz</a> ·
   <a href="../terms.html">Bedingungen</a></p>
-  <p>Beschreibt SummaReader 0.169.0, veröffentlicht am 20. Dezember 2026.</p>
+  <p>Beschreibt SummaReader 0.169.1, veröffentlicht am 25. Dezember 2026.</p>
 </footer>
 
 </main>

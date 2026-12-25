@@ -104,7 +104,7 @@
   }
 }</code></pre>
 
-<p><code>event</code> è <code>arrived</code> o <code>summarized</code>. <code>published</code> è in UTC, ed è null quando il feed non dava una data. <code>source</code> è la fonte in cui l'articolo è stato visto per primo. <code>text</code> c'è solo quando l'app ha il testo dell'articolo, cosa che all'arrivo di solito non ha ancora, e <code>summary</code> solo quando c'è un riassunto, così come l'app lo salva. Al massimo due programmi girano insieme e gli altri aspettano il loro turno; uno ancora in corso dopo 30 secondi viene fermato. Quello che un programma stampa viene ignorato; quando fallisce, il suo codice di uscita e le prime righe del suo output di errore vanno nel registro delle attività. Il programma gira con il tuo utente e può fare tutto quello che puoi fare tu, quindi scegline uno di cui ti fidi.</p>
+<p><code>event</code> è <code>arrived</code> o <code>summarized</code>. <code>published</code> è in UTC, ed è null quando il feed non dava una data. <code>source</code> è la fonte in cui l'articolo è stato visto per primo. <code>text</code> c'è solo quando l'app ha il testo dell'articolo, cosa che all'arrivo di solito non ha ancora, e <code>summary</code> solo quando c'è un riassunto, così come l'app lo salva. Al massimo due programmi girano insieme e gli altri aspettano il loro turno; uno ancora in corso dopo 30 secondi viene fermato. Quello che un programma stampa viene ignorato; quando fallisce, nel registro delle attività vanno solo il suo codice di uscita e il numero di righe del suo output di errore, mai il loro testo. Il programma gira con il tuo utente e può fare tutto quello che puoi fare tu, quindi scegline uno di cui ti fidi. Il titolo, il testo e il riassunto dell'articolo vengono dal web, quindi il programma deve trattarli come input non affidabile e non passarli mai a una shell, a <code>eval</code> o senza virgolette a una riga di comando.</p>
 
 <p class="muted small"><a href="guide-summaries.html">← Riassunti</a> · <a href="guide.html">Indice</a> · <a href="guide-keeping-things.html">Conservare le cose →</a></p>
 
@@ -116,7 +116,7 @@
   <a href="../privacy.html">Privacy</a> ·
   <a href="../eula.html">Licenza</a> ·
   <a href="../terms.html">Termini</a></p>
-  <p>Descrive SummaReader 0.169.0, pubblicato il 20 dicembre 2026.</p>
+  <p>Descrive SummaReader 0.169.1, pubblicato il 25 dicembre 2026.</p>
 </footer>
 
 </main>

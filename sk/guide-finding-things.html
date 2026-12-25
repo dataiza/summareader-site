@@ -104,7 +104,7 @@
   }
 }</code></pre>
 
-<p><code>event</code> je <code>arrived</code> alebo <code>summarized</code>. <code>published</code> je v UTC a je null, keď kanál dátum neuviedol. <code>source</code> je zdroj, v ktorom sa článok objavil prvýkrát. <code>text</code> je tam len vtedy, keď aplikácia text článku má, čo pri príchode väčšinou ešte nemá, a <code>summary</code> len vtedy, keď zhrnutie existuje, tak, ako ho aplikácia ukladá. Naraz bežia najviac dva programy a ostatné čakajú; ten, ktorý beží dlhšie ako 30 sekúnd, sa zastaví. Čo program vypíše, sa nečíta; keď zlyhá, jeho návratový kód a prvé riadky chybového výstupu idú do trasovania. Program beží pod vaším účtom a môže všetko, čo vy, preto vyberte taký, ktorému veríte.</p>
+<p><code>event</code> je <code>arrived</code> alebo <code>summarized</code>. <code>published</code> je v UTC a je null, keď kanál dátum neuviedol. <code>source</code> je zdroj, v ktorom sa článok objavil prvýkrát. <code>text</code> je tam len vtedy, keď aplikácia text článku má, čo pri príchode väčšinou ešte nemá, a <code>summary</code> len vtedy, keď zhrnutie existuje, tak, ako ho aplikácia ukladá. Naraz bežia najviac dva programy a ostatné čakajú; ten, ktorý beží dlhšie ako 30 sekúnd, sa zastaví. Čo program vypíše, sa nečíta; keď zlyhá, do trasovania ide len jeho návratový kód a počet riadkov chybového výstupu, nikdy ich text. Program beží pod vaším účtom a môže všetko, čo vy, preto vyberte taký, ktorému veríte. Názov, text a zhrnutie článku pochádzajú z webu, preto s nimi program musí zaobchádzať ako s nedôveryhodným vstupom a nikdy ich neposielať shellu, <code>eval</code> ani na príkazový riadok bez úvodzoviek.</p>
 
 <p class="muted small"><a href="guide-summaries.html">← Zhrnutia</a> · <a href="guide.html">Obsah</a> · <a href="guide-keeping-things.html">Uchovávanie →</a></p>
 
@@ -116,7 +116,7 @@
   <a href="../privacy.html">Súkromie</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Podmienky</a></p>
-  <p>Opisuje SummaReader 0.169.0, vydané 20. decembra 2026.</p>
+  <p>Opisuje SummaReader 0.169.1, vydané 25. decembra 2026.</p>
 </footer>
 
 </main>
