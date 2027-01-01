@@ -170,6 +170,11 @@
 <p>One list, because a credential does not belong to a door. The same token can be ticked for several, and it opens exactly what it is ticked for and nothing else.</p>
 <p>Make one per client rather than one to share, so that withdrawing a client&#x27;s access does not lock out everything else at the same time. A token is shown once, when it is made, and cannot be read back afterwards.</p>
 
+<h3 id="e-reader">E-reader</h3>
+
+<p>What an e-reader needs to browse the library over your network: one switch, the address to type in, and a token to sign in with. An e-reader with an OPDS catalogue downloads articles from it as books, with nothing installed on it.</p>
+<p>The catalogue is a route on the REST API rather than a door of its own, so the switch here is that door&#x27;s switch. Turning it on moves the REST API from this computer only to every interface, and its other routes become reachable from the network with it; each of them still opens only for a token ticked for it. The token is made on Tokens with the E-reader preset, which ticks the catalogue and nothing else, and this page lists the tokens that already have it by name only.</p>
+
 <h3 id="your-data">Your data</h3>
 
 <p>Four operations over the whole library rather than four settings: moving a list of sources out of the app or into it, taking a copy of what this device holds, and finding the sources you are following twice. Beside them are Storage time and, on a phone, System backup.</p>
@@ -198,7 +203,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.171.0, published 31 December 2026.</p>
+  <p>Describes SummaReader 0.172.0, published 1 January 2027.</p>
 </footer>
 
 </main>

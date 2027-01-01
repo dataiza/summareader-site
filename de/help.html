@@ -170,6 +170,11 @@
 <p>Eine Liste, weil eine Zugangsberechtigung nicht zu einer Tür gehört. Dasselbe Token kann für mehrere angekreuzt werden, und es öffnet genau das, wofür es angekreuzt ist, und nichts sonst.</p>
 <p>Legen Sie eines pro Client an statt eines zum Teilen, damit der Entzug des Zugangs eines Clients nicht alle anderen zugleich aussperrt. Ein Token wird einmal angezeigt, wenn es erstellt wird, und lässt sich danach nicht mehr auslesen.</p>
 
+<h3 id="e-reader">E-Reader</h3>
+
+<p>Was ein E-Reader braucht, um die Bibliothek über Ihr Netzwerk zu durchsuchen: einen Schalter, die einzugebende Adresse und einen Token zum Anmelden. Ein E-Reader mit OPDS-Katalog lädt daraus Artikel als Bücher herunter, ohne dass auf ihm etwas installiert wird.</p>
+<p>Der Katalog ist eine Route der REST API und kein eigener Zugang, daher ist der Schalter hier der Schalter dieses Zugangs. Einschalten verlegt die REST API von nur diesem Computer auf alle Schnittstellen, und ihre anderen Routen werden damit ebenfalls aus dem Netzwerk erreichbar; jede öffnet sich weiterhin nur für einen Token, der für sie angehakt ist. Der Token wird auf Tokens mit der Vorgabe E-Reader erstellt, die den Katalog anhakt und sonst nichts, und diese Seite nennt die Tokens, die ihn schon haben, nur beim Namen.</p>
+
 <h3 id="ihre-daten">Ihre Daten</h3>
 
 <p>Vier Vorgänge über die ganze Bibliothek, nicht vier Einstellungen: eine Liste von Quellen aus der App heraus- oder in sie hineinbewegen, eine Kopie dessen anlegen, was dieses Gerät hält, und die Quellen finden, denen Sie doppelt folgen. Daneben stehen Aufbewahren und, auf einem Telefon, Systemsicherung.</p>
@@ -198,7 +203,7 @@
   <a href="../privacy.html">Datenschutz</a> ·
   <a href="../eula.html">Lizenz</a> ·
   <a href="../terms.html">Bedingungen</a></p>
-  <p>Beschreibt SummaReader 0.171.0, veröffentlicht am 31. Dezember 2026.</p>
+  <p>Beschreibt SummaReader 0.172.0, veröffentlicht am 1. Januar 2027.</p>
 </footer>
 
 </main>

@@ -170,6 +170,11 @@
 <p>Jeden seznam, protože přihlašovací údaj nepatří ke dveřím. Stejný token lze zaškrtnout pro několik z nich a otevírá přesně to, pro co je zaškrtnut, a nic jiného.</p>
 <p>Vytvořte jeden pro každého klienta, ne jeden společný, aby odebrání přístupu jednoho klienta nezamklo všechny ostatní zároveň. Token se zobrazí jednou, když se vytvoří, a poté se nedá přečíst.</p>
 
+<h3 id="čtečka">Čtečka</h3>
+
+<p>Co čtečka potřebuje, aby mohla procházet knihovnu přes vaši síť: jeden přepínač, adresu k zadání a token, kterým se přihlásí. Čtečka s katalogem OPDS si z něj stahuje články jako knihy a nic se do ní neinstaluje.</p>
+<p>Katalog je cesta na REST API, ne samostatný vstup, takže přepínač zde je přepínačem toho vstupu. Jeho zapnutí přesune REST API z jen tohoto počítače na všechna rozhraní a s ním se ze sítě stanou dosažitelné i jeho ostatní cesty; každá se stále otevře jen tokenu, který ji má zaškrtnutou. Token se vytváří na stránce Tokeny předvolbou Čtečka, která zaškrtne katalog a nic jiného, a tato stránka tokeny, které ho už mají, uvádí jen jménem.</p>
+
 <h3 id="vaše-data">Vaše data</h3>
 
 <p>Čtyři operace nad celou knihovnou, ne čtyři nastavení: přesun seznamu zdrojů ven z aplikace nebo do ní, pořízení kopie toho, co toto zařízení drží, a hledání zdrojů, které sledujete dvakrát. Vedle nich je Uchovávání a na telefonu Systémová záloha.</p>
@@ -198,7 +203,7 @@
   <a href="../privacy.html">Soukromí</a> ·
   <a href="../eula.html">Licence</a> ·
   <a href="../terms.html">Podmínky</a></p>
-  <p>Popisuje SummaReader 0.171.0, vydáno 31. prosince 2026.</p>
+  <p>Popisuje SummaReader 0.172.0, vydáno 1. ledna 2027.</p>
 </footer>
 
 </main>

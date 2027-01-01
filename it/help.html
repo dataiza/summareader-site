@@ -170,6 +170,11 @@
 <p>Un solo elenco, perché una credenziale non appartiene a una porta. Lo stesso token si può spuntare per più d’una, e apre esattamente ciò per cui è spuntato e nient’altro.</p>
 <p>Creane uno per client invece di uno da condividere, così che ritirare l’accesso di un client non escluda tutti gli altri nello stesso momento. Un token viene mostrato una volta, quando viene creato, e dopo non si può rileggere.</p>
 
+<h3 id="e-reader">E-reader</h3>
+
+<p>Ciò che serve a un e-reader per sfogliare la libreria sulla tua rete: un interruttore, l&#x27;indirizzo da digitare e un token con cui accedere. Un e-reader con un catalogo OPDS ne scarica gli articoli come libri, senza installarci nulla.</p>
+<p>Il catalogo è una rotta della REST API e non una porta a sé, quindi l&#x27;interruttore qui è quello di quella porta. Accenderlo sposta la REST API da solo questo computer a tutte le interfacce, e con lei le sue altre rotte diventano raggiungibili dalla rete; ognuna si apre ancora solo per un token spuntato per lei. Il token si crea su Token con la preimpostazione E-reader, che spunta il catalogo e nient&#x27;altro, e questa pagina elenca i token che già lo hanno solo per nome.</p>
+
 <h3 id="i-tuoi-dati">I tuoi dati</h3>
 
 <p>Quattro operazioni sull’intera libreria più che quattro impostazioni: portare una lista di fonti fuori dall’app o dentro, fare una copia di ciò che questo dispositivo contiene e trovare le fonti che segui due volte. Accanto ci sono Conservazione e, su un telefono, Backup di sistema.</p>
@@ -198,7 +203,7 @@
   <a href="../privacy.html">Privacy</a> ·
   <a href="../eula.html">Licenza</a> ·
   <a href="../terms.html">Termini</a></p>
-  <p>Descrive SummaReader 0.171.0, pubblicato il 31 dicembre 2026.</p>
+  <p>Descrive SummaReader 0.172.0, pubblicato il 1 gennaio 2027.</p>
 </footer>
 
 </main>

@@ -89,13 +89,27 @@
 
 <p>Three doors, each with its own port, its own choice of which addresses it answers on and its own switch: the <strong>REST API</strong> a browser extension or another program puts something in through, <strong>Metrics</strong> for a monitoring system, and <strong>MCP</strong>, which a model answers on. They start on 8765 (REST API), 8766 (MCP) and 8767 (Metrics), and none of them needs another to be open.</p>
 
-<p>Every door takes the named tokens from <strong>Configuration › Advanced › Tokens</strong>. The first time you open a door and no token can open it, the app makes one. A token opens only what it is ticked for, in <strong>Configuration › Advanced › Tokens › Tokens › Edit permissions</strong>. The permissions are folded by subject, and the field above them filters them by name or description. The presets fill the ticks: <strong>All except removals</strong>, <strong>Read only</strong>, <strong>Browser extension</strong>, which ticks exactly what the browser extension uses, <strong>Monitoring</strong>, which ticks only <strong>metrics</strong>, and <strong>Nothing</strong>.</p>
+<p>Every door takes the named tokens from <strong>Configuration › Advanced › Tokens</strong>. The first time you open a door and no token can open it, the app makes one. A token opens only what it is ticked for, in <strong>Configuration › Advanced › Tokens › Tokens › Edit permissions</strong>. The permissions are folded by subject, and the field above them filters them by name or description. The presets fill the ticks: <strong>All except removals</strong>, <strong>Read only</strong>, <strong>Browser extension</strong>, which ticks exactly what the browser extension uses, <strong>Monitoring</strong>, which ticks only <strong>metrics</strong>, <strong>E-reader</strong>, which ticks only <strong>opds_catalogue</strong> (see <a href="#e-reader-catalogue-premium-only">E-reader catalogue</a>), and <strong>Nothing</strong>.</p>
 
 <p>The Metrics door takes only a Monitoring token: a token with the <strong>metrics</strong> permission and no other. It refuses a token with any other permission, because a monitoring system keeps its token as plain text in its configuration. A Monitoring token opens nothing at the REST API and MCP doors. If you had a Metrics token from an earlier version, it is now a token called <strong>Monitoring</strong> with the same value, so your monitoring system keeps working.</p>
 
 <p><strong>Use TLS (HTTPS)</strong>, under the three doors, is off by default and switches all three to HTTPS at once. The first time, the app makes a certificate for this device, naming its host name and its addresses, and keeps the key with the other secrets. Clients must then use <code>https://</code> and trust that certificate: the page shows its SHA-256 fingerprint, with a button to copy it, so a client can pin it. <strong>New certificate</strong> makes another one, and every client that pinned the old fingerprint must be given the new one. The MCP command-line wrapper picks the certificate up by itself; restart its client after a new certificate.</p>
 
 <p>The terminal reader is not one of these. It opens the library file directly, needs no door open and no port, and is free.</p>
+
+<h2 id="e-reader-catalogue-premium-only">E-reader catalogue (Premium only)</h2>
+
+<p>An e-reader with an OPDS catalogue can browse the library and download articles as EPUB books over your home network, with nothing installed on it. The catalogue is part of the REST API: it is there while that door is open, for a token with the <strong>opds_catalogue</strong> permission. Its page, <strong>Configuration › Advanced › E-reader</strong>, has the switch, the address and the tokens in one place.</p>
+
+<ol>
+<li>Turn on <strong>Configuration › Advanced › E-reader › E-reader catalogue</strong>. This opens the REST API door, and if the door was answering on <strong>This computer only</strong>, which the e-reader cannot reach, moves it to <strong>Every interface</strong>. The door's other routes are then reachable from the network too, each still only for a token ticked for it.</li>
+<li>Press <strong>Open Tokens</strong>, make a token there and press the <strong>E-reader</strong> preset, which ticks only <strong>opds_catalogue</strong>. A token kept on an e-reader then opens the library for reading and nothing else. Back on the E-reader page, <strong>Tokens for the e-reader</strong> lists the names of the tokens that open the catalogue, never their values.</li>
+<li>The page shows the address, such as <code>http://192.168.1.20:8765/opds</code>, with a <strong>Copy</strong> button. Add it as a catalogue on the e-reader. The e-reader asks for a user name, which can be anything, and a password, which is the token.</li>
+</ol>
+
+<p>The catalogue starts with <strong>Unread</strong>, <strong>Lists</strong>, <strong>Groups</strong>, <strong>Sources</strong>, <strong>Tags</strong> and a search. A group with groups inside it opens onto them, with one entry for everything in it. Every list of articles is newest first, fifty to a page. Its first entry downloads all of them as one book, and each article below it downloads as a book of its own. The books are made when asked for, the same way as <a href="guide-keeping-things.html#export-as-a-book">Export as a book</a>, with the summary, the key points and the article text. A download marks nothing read. Each file name ends with the article's id in brackets, such as <code>[sr-…].epub</code>, so leave the names as they are.</p>
+
+<p>Over plain HTTP the token crosses your home network in the clear, and anyone on that network who listens can read it and the articles. <strong>Use TLS (HTTPS)</strong> prevents that, but many e-readers refuse a certificate they were not given. On a network you do not trust, turn the catalogue off when you have finished, which closes the REST API door with it.</p>
 
 <h2 id="your-data">Your data</h2>
 
@@ -115,7 +129,7 @@
   <a href="privacy.html">Privacy</a> ·
   <a href="eula.html">Licence</a> ·
   <a href="terms.html">Terms</a></p>
-  <p>Describes SummaReader 0.171.0, published 31 December 2026.</p>
+  <p>Describes SummaReader 0.172.0, published 1 January 2027.</p>
 </footer>
 
 </main>

@@ -89,13 +89,27 @@
 
 <p>Tři vstupy, každý s vlastním portem, vlastní volbou adres, na kterých odpovídá, a vlastním přepínačem: <strong>REST API</strong>, přes které něco vloží rozšíření prohlížeče nebo jiný program, <strong>Metriky</strong> pro monitorovací systém a <strong>MCP</strong>, na kterém odpovídá model. Začínají na portech 8765, 8766 a 8767 a žádný z nich nepotřebuje, aby byl otevřený jiný.</p>
 
-<p>Každý vstup bere pojmenované tokeny z <strong>Nastavení › Pokročilé › Tokeny</strong>. Když poprvé otevřete vstup a žádný token ho otevřít nemůže, aplikace jeden vytvoří. Token otevře jen to, co má zaškrtnuté, v <strong>Nastavení › Pokročilé › Tokeny › Tokeny › Upravit oprávnění</strong>. Oprávnění jsou sbalená podle témat a pole nad nimi je filtruje podle názvu nebo popisu. Předvolby vyplní zaškrtnutí: <strong>Vše kromě odstraňování</strong>, <strong>Jen čtení</strong>, <strong>Rozšíření prohlížeče</strong>, které zaškrtne přesně to, co rozšíření prohlížeče používá, <strong>Monitorování</strong>, které zaškrtne jen <strong>metrics</strong>, a <strong>Nic</strong>.</p>
+<p>Každý vstup bere pojmenované tokeny z <strong>Nastavení › Pokročilé › Tokeny</strong>. Když poprvé otevřete vstup a žádný token ho otevřít nemůže, aplikace jeden vytvoří. Token otevře jen to, co má zaškrtnuté, v <strong>Nastavení › Pokročilé › Tokeny › Tokeny › Upravit oprávnění</strong>. Oprávnění jsou sbalená podle témat a pole nad nimi je filtruje podle názvu nebo popisu. Předvolby vyplní zaškrtnutí: <strong>Vše kromě odstraňování</strong>, <strong>Jen čtení</strong>, <strong>Rozšíření prohlížeče</strong>, které zaškrtne přesně to, co rozšíření prohlížeče používá, <strong>Monitorování</strong>, které zaškrtne jen <strong>metrics</strong>, <strong>Čtečka</strong>, které zaškrtne jen <strong>opds_catalogue</strong> (viz <a href="#e-reader-catalogue-premium-only">Katalog pro čtečku</a>), a <strong>Nic</strong>.</p>
 
 <p>Vstup Metriky bere jen token Monitorování: token s oprávněním <strong>metrics</strong> a žádným jiným. Token s jakýmkoli jiným oprávněním odmítne, protože monitorovací systém drží svůj token jako prostý text ve své konfiguraci. Token Monitorování neotevře nic na vstupech REST API a MCP. Pokud jste měli token pro Metriky z dřívější verze, je z něj teď token s názvem <strong>Monitorování</strong> se stejnou hodnotou, takže váš monitorovací systém funguje dál.</p>
 
 <p><strong>Použít TLS (HTTPS)</strong>, pod třemi vstupy, je ve výchozím stavu vypnuté a přepne všechny tři najednou na HTTPS. Poprvé aplikace vytvoří certifikát pro toto zařízení s jeho názvem hostitele a adresami a klíč uchová s ostatními tajnými údaji. Klienti pak musí používat <code>https://</code> a tomuto certifikátu důvěřovat: stránka ukazuje jeho otisk SHA-256 s tlačítkem pro zkopírování, aby si ho klient mohl připnout. <strong>Nový certifikát</strong> vytvoří jiný a každý klient, který si připnul starý otisk, musí dostat nový. Obal MCP pro příkazový řádek si certifikát převezme sám; po novém certifikátu restartujte jeho klienta.</p>
 
 <p>Terminálová čtečka mezi tyto vstupy nepatří. Otevírá soubor knihovny přímo, nepotřebuje otevřený vstup ani port a je zdarma.</p>
+
+<h2 id="e-reader-catalogue-premium-only">Katalog pro čtečku (jen Premium)</h2>
+
+<p>Čtečka s katalogem OPDS si může knihovnu procházet a stahovat články jako knihy EPUB přes domácí síť, aniž by na ní bylo cokoli nainstalováno. Katalog je součástí REST API: je k dispozici, dokud je tento vstup otevřený, pro token s oprávněním <strong>opds_catalogue</strong>. Jeho stránka, <strong>Nastavení › Pokročilé › Čtečka</strong>, má přepínač, adresu a tokeny na jednom místě.</p>
+
+<ol>
+<li>Zapněte <strong>Nastavení › Pokročilé › Čtečka › Katalog pro čtečku</strong>. Tím se otevře vstup REST API, a pokud odpovídal na <strong>Jen tento počítač</strong>, na který čtečka nedosáhne, přesune se na <strong>Všechna rozhraní</strong>. Ostatní cesty vstupu jsou pak ze sítě dosažitelné také, každá stále jen pro token, který ji má zaškrtnutou.</li>
+<li>Stiskněte <strong>Otevřít Tokeny</strong>, vytvořte tam token a stiskněte předvolbu <strong>Čtečka</strong>, která zaškrtne jen <strong>opds_catalogue</strong>. Token uložený ve čtečce pak otevře knihovnu ke čtení a nic dalšího. Zpět na stránce Čtečka <strong>Tokeny pro čtečku</strong> uvádějí jména tokenů, které katalog otevřou, nikdy jejich hodnoty.</li>
+<li>Stránka ukazuje adresu, například <code>http://192.168.1.20:8765/opds</code>, s tlačítkem <strong>Kopírovat</strong>. Přidejte ji ve čtečce jako katalog. Čtečka se zeptá na uživatelské jméno, které může být jakékoli, a na heslo, kterým je token.</li>
+</ol>
+
+<p>Katalog začíná položkami <strong>Nepřečtené</strong>, <strong>Seznamy</strong>, <strong>Skupiny</strong>, <strong>Zdroje</strong>, <strong>Štítky</strong> a hledáním. Skupina, ve které jsou další skupiny, se otevře na ně, s jednou položkou pro vše, co obsahuje. Každý seznam článků je od nejnovějších, padesát na stránku. Jeho první položka stáhne všechny jako jednu knihu a každý článek pod ní se stáhne jako samostatná kniha. Knihy vznikají, až když o ně čtečka požádá, stejně jako u <a href="guide-keeping-things.html#export-as-a-book">Export jako kniha</a>, se shrnutím, hlavními body a textem článku. Stažení nic neoznačí jako přečtené. Název každého souboru končí id článku v hranatých závorkách, například <code>[sr-…].epub</code>, proto názvy neměňte.</p>
+
+<p>Přes prosté HTTP jde token domácí sítí nezašifrovaný a kdokoli v té síti, kdo poslouchá, si ho i články může přečíst. <strong>Použít TLS (HTTPS)</strong> tomu zabrání, ale mnoho čteček odmítne certifikát, který nedostaly. V síti, které nevěříte, vstup po skončení zavřete.</p>
 
 <h2 id="your-data">Vaše data</h2>
 
@@ -117,7 +131,7 @@
   <a href="../privacy.html">Soukromí</a> ·
   <a href="../eula.html">Licence</a> ·
   <a href="../terms.html">Podmínky</a></p>
-  <p>Popisuje SummaReader 0.171.0, vydáno 31. prosince 2026.</p>
+  <p>Popisuje SummaReader 0.172.0, vydáno 1. ledna 2027.</p>
 </footer>
 
 </main>

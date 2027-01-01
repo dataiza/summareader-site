@@ -170,6 +170,11 @@
 <p>Uma só lista, porque uma credencial não pertence a uma porta. O mesmo token pode ser assinalado para várias, e abre exatamente aquilo para que está assinalado e nada mais.</p>
 <p>Crie um por cliente em vez de um para partilhar, para que retirar o acesso de um cliente não tranque todos os outros ao mesmo tempo. Um token é mostrado uma vez, quando é criado, e não pode ser lido depois.</p>
 
+<h3 id="leitor-de-e-books">Leitor de e-books</h3>
+
+<p>O que um leitor de e-books precisa para percorrer a biblioteca pela sua rede: um interruptor, o endereço a escrever e um token com que iniciar sessão. Um leitor de e-books com catálogo OPDS descarrega dele os artigos como livros, sem nada instalado nele.</p>
+<p>O catálogo é uma rota da API REST e não uma porta própria, por isso o interruptor aqui é o dessa porta. Ligá-lo passa a API REST de só este computador para todas as interfaces, e com ela as suas outras rotas ficam acessíveis a partir da rede; cada uma continua a abrir-se só para um token marcado para ela. O token cria-se em Tokens com a predefinição Leitor de e-books, que marca o catálogo e nada mais, e esta página mostra os tokens que já o têm só pelo nome.</p>
+
 <h3 id="os-seus-dados">Os seus dados</h3>
 
 <p>Quatro operações sobre toda a biblioteca e não quatro definições: tirar uma lista de fontes da aplicação ou trazê-la para lá, fazer uma cópia do que este dispositivo guarda e encontrar as fontes que segue duas vezes. Ao lado estão Conservar e, num telefone, Cópia de segurança do sistema.</p>
@@ -198,7 +203,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.171.0, publicado a 31 de dezembro de 2026.</p>
+  <p>Descreve o SummaReader 0.172.0, publicado a 1 de janeiro de 2027.</p>
 </footer>
 
 </main>

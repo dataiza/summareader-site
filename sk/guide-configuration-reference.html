@@ -89,13 +89,27 @@
 
 <p>Tri brány, každá s vlastným portom, vlastným výberom adries, na ktorých odpovedá, a vlastným prepínačom: <strong>REST API</strong>, cez ktoré niečo vkladá rozšírenie prehliadača alebo iný program, <strong>Metriky</strong> pre monitorovací systém a <strong>MCP</strong>, na ktorom odpovedá model. Začínajú na portoch 8765, 8766 a 8767 a žiadna nepotrebuje, aby bola otvorená iná.</p>
 
-<p>Každá brána berie pomenované tokeny z <strong>Nastavenia › Pokročilé › Tokeny</strong>. Keď prvýkrát otvoríte bránu a žiadny token ju nemôže otvoriť, aplikácia jeden vytvorí. Token otvorí len to, čo má zaškrtnuté, v <strong>Nastavenia › Pokročilé › Tokeny › Tokeny › Upraviť oprávnenia</strong>. Oprávnenia sú zbalené podľa tém a pole nad nimi ich filtruje podľa názvu alebo popisu. Predvoľby vyplnia zaškrtnutia: <strong>Všetko okrem odstraňovania</strong>, <strong>Len čítanie</strong>, <strong>Rozšírenie prehliadača</strong>, ktoré zaškrtne presne to, čo rozšírenie prehliadača používa, <strong>Monitorovanie</strong>, ktoré zaškrtne len <strong>metrics</strong>, a <strong>Nič</strong>.</p>
+<p>Každá brána berie pomenované tokeny z <strong>Nastavenia › Pokročilé › Tokeny</strong>. Keď prvýkrát otvoríte bránu a žiadny token ju nemôže otvoriť, aplikácia jeden vytvorí. Token otvorí len to, čo má zaškrtnuté, v <strong>Nastavenia › Pokročilé › Tokeny › Tokeny › Upraviť oprávnenia</strong>. Oprávnenia sú zbalené podľa tém a pole nad nimi ich filtruje podľa názvu alebo popisu. Predvoľby vyplnia zaškrtnutia: <strong>Všetko okrem odstraňovania</strong>, <strong>Len čítanie</strong>, <strong>Rozšírenie prehliadača</strong>, ktoré zaškrtne presne to, čo rozšírenie prehliadača používa, <strong>Monitorovanie</strong>, ktoré zaškrtne len <strong>metrics</strong>, <strong>Čítačka</strong>, ktoré zaškrtne len <strong>opds_catalogue</strong> (pozri <a href="#e-reader-catalogue-premium-only">Katalóg pre čítačku</a>), a <strong>Nič</strong>.</p>
 
 <p>Brána Metriky berie len token Monitorovanie: token s oprávnením <strong>metrics</strong> a žiadnym iným. Token s akýmkoľvek iným oprávnením odmietne, pretože monitorovací systém drží svoj token ako obyčajný text vo svojej konfigurácii. Token Monitorovanie neotvorí nič na bránach REST API a MCP. Ak ste mali token pre Metriky z predchádzajúcej verzie, je z neho teraz token s názvom <strong>Monitorovanie</strong> s rovnakou hodnotou, takže váš monitorovací systém funguje ďalej.</p>
 
 <p><strong>Použiť TLS (HTTPS)</strong>, pod tromi bránami, je predvolene vypnuté a prepne všetky tri naraz na HTTPS. Pri prvom zapnutí aplikácia vytvorí certifikát pre toto zariadenie s jeho názvom hostiteľa a adresami a kľúč uchová spolu s ostatnými tajomstvami. Klienti potom musia používať <code>https://</code> a tomuto certifikátu dôverovať: stránka ukazuje jeho odtlačok SHA-256 s tlačidlom na kopírovanie, aby si ho klient mohol pripnúť. <strong>Nový certifikát</strong> vytvorí ďalší a každý klient, ktorý mal pripnutý starý odtlačok, musí dostať nový. Obal MCP pre príkazový riadok si certifikát prevezme sám; po novom certifikáte reštartujte jeho klienta.</p>
 
 <p>Terminálová čítačka medzi tieto brány nepatrí. Otvára súbor knižnice priamo, nepotrebuje žiadnu otvorenú bránu ani port a je bezplatná.</p>
+
+<h2 id="e-reader-catalogue-premium-only">Katalóg pre čítačku (len Premium)</h2>
+
+<p>Čítačka s katalógom OPDS si môže knižnicu prezerať a sťahovať články ako knihy EPUB cez domácu sieť bez toho, aby na nej bolo čokoľvek nainštalované. Katalóg je súčasťou REST API: je k dispozícii, kým je táto brána otvorená, pre token s oprávnením <strong>opds_catalogue</strong>. Jeho stránka, <strong>Nastavenia › Pokročilé › Čítačka</strong>, má prepínač, adresu a tokeny na jednom mieste.</p>
+
+<ol>
+<li>Zapnite <strong>Nastavenia › Pokročilé › Čítačka › Katalóg pre čítačku</strong>. Tým sa otvorí brána REST API, a ak odpovedala na <strong>Len tento počítač</strong>, na ktorý čítačka nedosiahne, presunie sa na <strong>Každé rozhranie</strong>. Ostatné cesty brány sú potom zo siete dosiahnuteľné tiež, každá stále len pre token, ktorý ju má zaškrtnutú.</li>
+<li>Stlačte <strong>Otvoriť Tokeny</strong>, vytvorte tam token a stlačte predvoľbu <strong>Čítačka</strong>, ktorá zaškrtne len <strong>opds_catalogue</strong>. Token uložený v čítačke potom otvorí knižnicu na čítanie a nič iné. Späť na stránke Čítačka <strong>Tokeny pre čítačku</strong> uvádzajú mená tokenov, ktoré katalóg otvoria, nikdy ich hodnoty.</li>
+<li>Stránka ukazuje adresu, napríklad <code>http://192.168.1.20:8765/opds</code>, s tlačidlom <strong>Kopírovať</strong>. Pridajte ju v čítačke ako katalóg. Čítačka sa opýta na používateľské meno, ktoré môže byť akékoľvek, a na heslo, ktorým je token.</li>
+</ol>
+
+<p>Katalóg začína položkami <strong>Neprečítané</strong>, <strong>Zoznamy</strong>, <strong>Skupiny</strong>, <strong>Zdroje</strong>, <strong>Štítky</strong> a hľadaním. Skupina, v ktorej sú ďalšie skupiny, sa otvorí na ne, s jednou položkou pre všetko, čo obsahuje. Každý zoznam článkov je od najnovších, päťdesiat na stránku. Jeho prvá položka stiahne všetky ako jednu knihu a každý článok pod ňou sa stiahne ako samostatná kniha. Knihy vznikajú, až keď o ne čítačka požiada, rovnako ako pri <a href="guide-keeping-things.html#export-as-a-book">Export ako kniha</a>, so zhrnutím, hlavnými bodmi a textom článku. Stiahnutie nič neoznačí ako prečítané. Názov každého súboru končí id článku v hranatých zátvorkách, napríklad <code>[sr-…].epub</code>, preto názvy nemeňte.</p>
+
+<p>Cez obyčajné HTTP ide token domácou sieťou nezašifrovaný a ktokoľvek v tej sieti, kto počúva, si ho aj články môže prečítať. <strong>Použiť TLS (HTTPS)</strong> tomu zabráni, no mnohé čítačky odmietnu certifikát, ktorý nedostali. V sieti, ktorej nedôverujete, bránu po skončení zatvorte.</p>
 
 <h2 id="your-data">Vaše údaje</h2>
 
@@ -117,7 +131,7 @@
   <a href="../privacy.html">Súkromie</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Podmienky</a></p>
-  <p>Opisuje SummaReader 0.171.0, vydané 31. decembra 2026.</p>
+  <p>Opisuje SummaReader 0.172.0, vydané 1. januára 2027.</p>
 </footer>
 
 </main>

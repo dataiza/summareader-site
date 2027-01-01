@@ -89,13 +89,27 @@
 
 <p>Tre porte, ciascuna con la sua porta di rete, la sua scelta degli indirizzi su cui risponde e il suo interruttore: la <strong>REST API</strong>, attraverso cui un’estensione del browser o un altro programma inserisce qualcosa, <strong>Metriche</strong> per un sistema di monitoraggio, e <strong>MCP</strong>, su cui risponde un modello. Partono da 8765, 8766 e 8767, e nessuna ha bisogno che un’altra sia aperta.</p>
 
-<p>Ogni porta accetta i token con nome di <strong>Configurazione › Avanzate › Token</strong>. La prima volta che apri una porta e nessun token può aprirla, l’app ne crea uno. Un token apre solo ciò per cui è spuntato, in <strong>Configurazione › Avanzate › Token › Token › Modifica permessi</strong>. I permessi sono chiusi per argomento, e il campo sopra li filtra per nome o descrizione. Le preimpostazioni riempiono le spunte: <strong>Tutto tranne le rimozioni</strong>, <strong>Solo lettura</strong>, <strong>Estensione del browser</strong>, che spunta esattamente ciò che l'estensione del browser usa, <strong>Monitoraggio</strong>, che spunta solo <strong>metrics</strong>, e <strong>Niente</strong>.</p>
+<p>Ogni porta accetta i token con nome di <strong>Configurazione › Avanzate › Token</strong>. La prima volta che apri una porta e nessun token può aprirla, l’app ne crea uno. Un token apre solo ciò per cui è spuntato, in <strong>Configurazione › Avanzate › Token › Token › Modifica permessi</strong>. I permessi sono chiusi per argomento, e il campo sopra li filtra per nome o descrizione. Le preimpostazioni riempiono le spunte: <strong>Tutto tranne le rimozioni</strong>, <strong>Solo lettura</strong>, <strong>Estensione del browser</strong>, che spunta esattamente ciò che l'estensione del browser usa, <strong>Monitoraggio</strong>, che spunta solo <strong>metrics</strong>, <strong>E-reader</strong>, che spunta solo <strong>opds_catalogue</strong> (vedi <a href="#e-reader-catalogue-premium-only">Catalogo per e-reader</a>), e <strong>Niente</strong>.</p>
 
 <p>La porta Metriche accetta solo un token di Monitoraggio: un token con il permesso <strong>metrics</strong> e nessun altro. Rifiuta un token con qualsiasi altro permesso, perché un sistema di monitoraggio tiene il suo token in chiaro nella sua configurazione. Un token di Monitoraggio non apre nulla alle porte REST API e MCP. Se avevi un token per Metriche da una versione precedente, ora è un token chiamato <strong>Monitoraggio</strong> con lo stesso valore, così il tuo sistema di monitoraggio continua a funzionare.</p>
 
 <p><strong>Usa TLS (HTTPS)</strong>, sotto le tre porte, è spento per impostazione predefinita e passa tutte e tre a HTTPS in un colpo solo. La prima volta, l’app crea un certificato per questo dispositivo, con il suo nome host e i suoi indirizzi, e conserva la chiave insieme agli altri segreti. I client devono allora usare <code>https://</code> e fidarsi di quel certificato: la pagina mostra la sua impronta SHA-256, con un pulsante per copiarla, così un client può fissarla. <strong>Nuovo certificato</strong> ne crea un altro, e ogni client che aveva fissato la vecchia impronta deve ricevere quella nuova. Il wrapper MCP da riga di comando prende il certificato da solo; riavvia il suo client dopo un nuovo certificato.</p>
 
 <p>Il lettore da terminale non è una di queste porte. Apre direttamente il file della libreria, non richiede porte aperte ed è gratuito.</p>
+
+<h2 id="e-reader-catalogue-premium-only">Catalogo per e-reader (solo Premium)</h2>
+
+<p>Un e-reader con un catalogo OPDS può sfogliare la libreria e scaricare articoli come libri EPUB sulla rete di casa, senza niente installato sopra. Il catalogo fa parte della REST API: c’è finché quella porta è aperta, per un token con il permesso <strong>opds_catalogue</strong>. La sua pagina, <strong>Configurazione › Avanzate › E-reader</strong>, ha l’interruttore, l’indirizzo e i token in un posto solo.</p>
+
+<ol>
+<li>Accendi <strong>Configurazione › Avanzate › E-reader › Catalogo per e-reader</strong>. Questo apre la porta REST API e, se rispondeva su <strong>Solo questo computer</strong>, che l’e-reader non raggiunge, la sposta su <strong>Ogni interfaccia</strong>. Le altre rotte della porta sono allora raggiungibili anche dalla rete, ognuna sempre solo per un token spuntato per lei.</li>
+<li>Premi <strong>Apri Token</strong>, crea lì un token e premi il preset <strong>E-reader</strong>, che spunta solo <strong>opds_catalogue</strong>. Un token tenuto su un e-reader apre allora la libreria in lettura e nient’altro. Tornati sulla pagina E-reader, <strong>Token per l'e-reader</strong> elenca i nomi dei token che aprono il catalogo, mai i loro valori.</li>
+<li>La pagina mostra l’indirizzo, per esempio <code>http://192.168.1.20:8765/opds</code>, con un pulsante <strong>Copia</strong>. Aggiungilo come catalogo sull’e-reader. L’e-reader chiede un nome utente, che può essere qualsiasi, e una password, che è il token.</li>
+</ol>
+
+<p>Il catalogo comincia con <strong>Da leggere</strong>, <strong>Elenchi</strong>, <strong>Gruppi</strong>, <strong>Fonti</strong>, <strong>Etichette</strong> e una ricerca. Un gruppo con dentro altri gruppi si apre su di essi, con una voce per tutto ciò che contiene. Ogni elenco di articoli parte dai più recenti, cinquanta per pagina. La sua prima voce li scarica tutti come un libro, e ogni articolo sotto si scarica come un libro a sé. I libri vengono fatti quando vengono chiesti, come in <a href="guide-keeping-things.html#export-as-a-book">Esportare come libro</a>, con il riassunto, i punti chiave e il testo dell’articolo. Un download non segna niente come letto. Ogni nome di file finisce con l’id dell’articolo tra parentesi quadre, come <code>[sr-…].epub</code>, quindi lascia i nomi come sono.</p>
+
+<p>Su HTTP semplice il token attraversa la rete di casa in chiaro, e chiunque ascolti su quella rete può leggere lui e gli articoli. <strong>Usa TLS (HTTPS)</strong> lo impedisce, ma molti e-reader rifiutano un certificato che non è stato dato loro. Su una rete di cui non ti fidi, chiudi la porta quando hai finito.</p>
 
 <h2 id="your-data">I tuoi dati</h2>
 
@@ -117,7 +131,7 @@
   <a href="../privacy.html">Privacy</a> ·
   <a href="../eula.html">Licenza</a> ·
   <a href="../terms.html">Termini</a></p>
-  <p>Descrive SummaReader 0.171.0, pubblicato il 31 dicembre 2026.</p>
+  <p>Descrive SummaReader 0.172.0, pubblicato il 1 gennaio 2027.</p>
 </footer>
 
 </main>

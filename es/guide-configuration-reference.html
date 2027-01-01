@@ -89,13 +89,27 @@
 
 <p>Tres puertas, cada una con su propio puerto, su propia elección de las direcciones en las que responde y su propio interruptor: la <strong>API REST</strong>, por la que una extensión del navegador u otro programa mete algo; <strong>Métricas</strong>, para un sistema de monitorización; y <strong>MCP</strong>, en la que responde un modelo. Empiezan en 8765, 8766 y 8767, y ninguna necesita que otra esté abierta.</p>
 
-<p>Cada puerta acepta los tokens con nombre de <strong>Configuración › Avanzado › Tokens</strong>. La primera vez que abres una puerta y ningún token puede abrirla, la aplicación crea uno. Un token abre solo lo que tiene marcado, en <strong>Configuración › Avanzado › Tokens › Tokens › Editar permisos</strong>. Los permisos están plegados por tema, y el campo de encima los filtra por nombre o descripción. Los ajustes rápidos rellenan las marcas: <strong>Todo menos borrar</strong>, <strong>Solo lectura</strong>, <strong>Extensión del navegador</strong>, que marca exactamente lo que usa la extensión del navegador, <strong>Supervisión</strong>, que marca solo <strong>metrics</strong>, y <strong>Nada</strong>.</p>
+<p>Cada puerta acepta los tokens con nombre de <strong>Configuración › Avanzado › Tokens</strong>. La primera vez que abres una puerta y ningún token puede abrirla, la aplicación crea uno. Un token abre solo lo que tiene marcado, en <strong>Configuración › Avanzado › Tokens › Tokens › Editar permisos</strong>. Los permisos están plegados por tema, y el campo de encima los filtra por nombre o descripción. Los ajustes rápidos rellenan las marcas: <strong>Todo menos borrar</strong>, <strong>Solo lectura</strong>, <strong>Extensión del navegador</strong>, que marca exactamente lo que usa la extensión del navegador, <strong>Supervisión</strong>, que marca solo <strong>metrics</strong>, <strong>Lector electrónico</strong>, que marca solo <strong>opds_catalogue</strong> (ver <a href="#e-reader-catalogue-premium-only">Catálogo para el lector electrónico</a>), y <strong>Nada</strong>.</p>
 
 <p>La puerta Métricas acepta solo un token de Supervisión: un token con el permiso <strong>metrics</strong> y ningún otro. Rechaza un token con cualquier otro permiso, porque un sistema de monitorización guarda su token como texto sin cifrar en su configuración. Un token de Supervisión no abre nada en las puertas API REST y MCP. Si tenías un token de Métricas de una versión anterior, ahora es un token llamado <strong>Supervisión</strong> con el mismo valor, así que tu sistema de monitorización sigue funcionando.</p>
 
 <p><strong>Usar TLS (HTTPS)</strong>, debajo de las tres puertas, está apagado por defecto y cambia las tres a HTTPS a la vez. La primera vez, la aplicación crea un certificado para este dispositivo, con su nombre de host y sus direcciones, y guarda la clave con los demás secretos. A partir de ahí, los clientes deben usar <code>https://</code> y confiar en ese certificado: la página muestra su huella SHA-256, con un botón para copiarla, para que un cliente pueda fijarla. <strong>Certificado nuevo</strong> crea otro, y a cada cliente que fijó la huella antigua hay que darle la nueva. El envoltorio de línea de comandos de MCP recoge el certificado por sí solo; reinicia su cliente después de un certificado nuevo.</p>
 
 <p>El lector de terminal no es una de estas puertas. Abre directamente el archivo de la biblioteca, no necesita ninguna puerta abierta ni ningún puerto, y es gratuito.</p>
+
+<h2 id="e-reader-catalogue-premium-only">Catálogo para el lector electrónico (solo Premium)</h2>
+
+<p>Un lector electrónico con catálogo OPDS puede recorrer la biblioteca y descargar artículos como libros EPUB por tu red doméstica, sin tener nada instalado. El catálogo forma parte de la API REST: está ahí mientras esa puerta está abierta, para un token con el permiso <strong>opds_catalogue</strong>. Su página, <strong>Configuración › Avanzado › Lector electrónico</strong>, reúne el interruptor, la dirección y los tokens.</p>
+
+<ol>
+<li>Activa <strong>Configuración › Avanzado › Lector electrónico › Catálogo para el lector electrónico</strong>. Esto abre la puerta API REST y, si respondía en <strong>Solo este ordenador</strong>, al que el lector no llega, la pasa a <strong>Todas las interfaces</strong>. Las demás rutas de la puerta quedan entonces también accesibles desde la red, cada una solo para un token marcado para ella.</li>
+<li>Pulsa <strong>Abrir Tokens</strong>, crea allí un token y pulsa el ajuste <strong>Lector electrónico</strong>, que marca solo <strong>opds_catalogue</strong>. Un token guardado en un lector abre entonces la biblioteca para leer y nada más. De vuelta en la página Lector electrónico, <strong>Tokens para el lector electrónico</strong> muestra los nombres de los tokens que abren el catálogo, nunca sus valores.</li>
+<li>La página muestra la dirección, por ejemplo <code>http://192.168.1.20:8765/opds</code>, con un botón <strong>Copiar</strong>. Añádela como catálogo en el lector. El lector pide un nombre de usuario, que puede ser cualquiera, y una contraseña, que es el token.</li>
+</ol>
+
+<p>El catálogo empieza con <strong>Sin leer</strong>, <strong>Listas</strong>, <strong>Grupos</strong>, <strong>Fuentes</strong>, <strong>Etiquetas</strong> y una búsqueda. Un grupo con grupos dentro se abre en ellos, con una entrada para todo lo que contiene. Cada lista de artículos va de los más nuevos a los más antiguos, cincuenta por página. Su primera entrada los descarga todos como un libro, y cada artículo debajo se descarga como un libro propio. Los libros se hacen cuando se piden, igual que en <a href="guide-keeping-things.html#export-as-a-book">Exportar como libro</a>, con el resumen, los puntos clave y el texto del artículo. Una descarga no marca nada como leído. Cada nombre de archivo termina con el id del artículo entre corchetes, como <code>[sr-…].epub</code>, así que deja los nombres como están.</p>
+
+<p>Por HTTP sin cifrar, el token cruza tu red doméstica en claro, y cualquiera que escuche en esa red puede leerlo a él y a los artículos. <strong>Usar TLS (HTTPS)</strong> lo evita, pero muchos lectores rechazan un certificado que no se les ha dado. En una red de la que no te fías, cierra la puerta al terminar.</p>
 
 <h2 id="your-data">Tus datos</h2>
 
@@ -117,7 +131,7 @@
   <a href="../privacy.html">Privacidad</a> ·
   <a href="../eula.html">Licencia</a> ·
   <a href="../terms.html">Condiciones</a></p>
-  <p>Describe SummaReader 0.171.0, publicado el 31 de diciembre de 2026.</p>
+  <p>Describe SummaReader 0.172.0, publicado el 1 de enero de 2027.</p>
 </footer>
 
 </main>

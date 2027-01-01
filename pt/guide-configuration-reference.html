@@ -89,13 +89,27 @@
 
 <p>Três portas, cada uma com a sua porta de rede, a sua escolha dos endereços em que responde e o seu interruptor: a <strong>API REST</strong>, por onde uma extensão do navegador ou outro programa introduz coisas, <strong>Métricas</strong> para um sistema de monitorização, e <strong>MCP</strong>, em que um modelo responde. Começam em 8765, 8766 e 8767, e nenhuma precisa de outra aberta.</p>
 
-<p>Cada porta aceita os tokens com nome de <strong>Configuração › Avançado › Tokens</strong>. Da primeira vez que abre uma porta e nenhum token a pode abrir, a aplicação cria um. Um token abre só aquilo para que está marcado, em <strong>Configuração › Avançado › Tokens › Tokens › Editar permissões</strong>. As permissões estão recolhidas por tema, e o campo acima filtra-as por nome ou descrição. As predefinições preenchem as marcas: <strong>Tudo menos remoções</strong>, <strong>Só leitura</strong>, <strong>Extensão do navegador</strong>, que marca exatamente o que a extensão do navegador usa, <strong>Monitorização</strong>, que marca só <strong>metrics</strong>, e <strong>Nada</strong>.</p>
+<p>Cada porta aceita os tokens com nome de <strong>Configuração › Avançado › Tokens</strong>. Da primeira vez que abre uma porta e nenhum token a pode abrir, a aplicação cria um. Um token abre só aquilo para que está marcado, em <strong>Configuração › Avançado › Tokens › Tokens › Editar permissões</strong>. As permissões estão recolhidas por tema, e o campo acima filtra-as por nome ou descrição. As predefinições preenchem as marcas: <strong>Tudo menos remoções</strong>, <strong>Só leitura</strong>, <strong>Extensão do navegador</strong>, que marca exatamente o que a extensão do navegador usa, <strong>Monitorização</strong>, que marca só <strong>metrics</strong>, <strong>Leitor de e-books</strong>, que marca só <strong>opds_catalogue</strong> (ver <a href="#e-reader-catalogue-premium-only">Catálogo para leitor de e-books</a>), e <strong>Nada</strong>.</p>
 
 <p>A porta Métricas aceita só um token de Monitorização: um token com a permissão <strong>metrics</strong> e nenhuma outra. Recusa um token com qualquer outra permissão, porque um sistema de monitorização guarda o seu token como texto simples na sua configuração. Um token de Monitorização não abre nada nas portas API REST e MCP. Se tinha um token de Métricas de uma versão anterior, é agora um token chamado <strong>Monitorização</strong> com o mesmo valor, por isso o seu sistema de monitorização continua a funcionar.</p>
 
 <p><strong>Usar TLS (HTTPS)</strong>, por baixo das três portas, está desligado por omissão e passa as três para HTTPS de uma vez. Da primeira vez, a aplicação cria um certificado para este dispositivo, com o nome do anfitrião e os seus endereços, e guarda a chave junto dos outros segredos. Os clientes têm então de usar <code>https://</code> e confiar nesse certificado: a página mostra a impressão digital SHA-256, com um botão para a copiar, para que um cliente a possa fixar. <strong>Certificado novo</strong> cria outro, e todos os clientes que fixaram a impressão digital antiga têm de receber a nova. O wrapper de linha de comandos do MCP apanha o certificado sozinho; reinicie o cliente dele depois de um novo certificado.</p>
 
 <p>O leitor de terminal não é uma destas portas. Abre diretamente o ficheiro da biblioteca, não precisa de nenhuma porta aberta e é gratuito.</p>
+
+<h2 id="e-reader-catalogue-premium-only">Catálogo para leitor de e-books (só Premium)</h2>
+
+<p>Um leitor de e-books com catálogo OPDS pode percorrer a biblioteca e descarregar artigos como livros EPUB pela rede de casa, sem nada instalado nele. O catálogo faz parte da API REST: existe enquanto essa porta estiver aberta, para um token com a permissão <strong>opds_catalogue</strong>. A sua página, <strong>Configuração › Avançado › Leitor de e-books</strong>, junta o interruptor, o endereço e os tokens.</p>
+
+<ol>
+<li>Ligue <strong>Configuração › Avançado › Leitor de e-books › Catálogo para leitor de e-books</strong>. Isto abre a porta API REST e, se respondia em <strong>Só este computador</strong>, a que o leitor não chega, passa-a para <strong>Todas as interfaces</strong>. As outras rotas da porta ficam então também acessíveis a partir da rede, cada uma só para um token marcado para ela.</li>
+<li>Prima <strong>Abrir Tokens</strong>, crie lá um token e prima a predefinição <strong>Leitor de e-books</strong>, que marca só <strong>opds_catalogue</strong>. Um token guardado num leitor abre então a biblioteca para leitura e mais nada. De volta à página Leitor de e-books, <strong>Tokens para o leitor de e-books</strong> mostra os nomes dos tokens que abrem o catálogo, nunca os seus valores.</li>
+<li>A página mostra o endereço, por exemplo <code>http://192.168.1.20:8765/opds</code>, com um botão <strong>Copiar</strong>. Acrescente-o como catálogo no leitor. O leitor pede um nome de utilizador, que pode ser qualquer um, e uma palavra-passe, que é o token.</li>
+</ol>
+
+<p>O catálogo começa com <strong>Por ler</strong>, <strong>Listas</strong>, <strong>Grupos</strong>, <strong>Fontes</strong>, <strong>Etiquetas</strong> e uma pesquisa. Um grupo com grupos dentro abre-se para eles, com uma entrada para tudo o que contém. Cada lista de artigos vai dos mais recentes para os mais antigos, cinquenta por página. A primeira entrada descarrega-os todos como um livro, e cada artigo abaixo descarrega-se como um livro próprio. Os livros são feitos quando pedidos, tal como em <a href="guide-keeping-things.html#export-as-a-book">Exportar como livro</a>, com o resumo, os pontos-chave e o texto do artigo. Uma descarga não marca nada como lido. Cada nome de ficheiro termina com o id do artigo entre parênteses retos, como <code>[sr-…].epub</code>, por isso deixe os nomes como estão.</p>
+
+<p>Por HTTP simples, o token atravessa a rede de casa às claras, e quem estiver à escuta nessa rede pode lê-lo a ele e aos artigos. <strong>Usar TLS (HTTPS)</strong> impede isso, mas muitos leitores recusam um certificado que não lhes foi dado. Numa rede em que não confia, feche a porta quando terminar.</p>
 
 <h2 id="your-data">Os seus dados</h2>
 
@@ -117,7 +131,7 @@
   <a href="../privacy.html">Privacidade</a> ·
   <a href="../eula.html">Licença</a> ·
   <a href="../terms.html">Termos</a></p>
-  <p>Descreve o SummaReader 0.171.0, publicado a 31 de dezembro de 2026.</p>
+  <p>Descreve o SummaReader 0.172.0, publicado a 1 de janeiro de 2027.</p>
 </footer>
 
 </main>
